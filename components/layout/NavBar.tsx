@@ -24,6 +24,8 @@ const NAV_LINKS = [
   { href: "/forum", label: "Forum" },
   { href: "/situations", label: "Situations" },
   { href: "/timeline", label: "Timeline" },
+  { href: "/master-timeline", label: "Master Timeline" },
+  { href: "/information", label: "Information" },
   { href: "/lore-graph", label: "Lore Graph" },
   { href: "/search", label: "Search" },
 ] as const;
