@@ -1,0 +1,180 @@
+{
+ "schemaVersion": 1,
+ "windowSY": [
+  351,
+  415
+ ],
+ "params": {
+  "successBase": {
+   "war": 0.45,
+   "diplomacy": 0.65,
+   "economy": 0.7,
+   "politics": 0.6,
+   "league": 0.5,
+   "culture": 0.75,
+   "construction": 0.8,
+   "research": 0.65,
+   "other": 0.65
+  },
+  "costPctGdp": {
+   "war": 0.06,
+   "diplomacy": 0.005,
+   "economy": 0.02,
+   "politics": 0.01,
+   "league": 0.015,
+   "culture": 0.008,
+   "construction": 0.04,
+   "research": 0.012,
+   "other": 0.01
+  }
+ },
+ "feedReplayed": 471,
+ "eventsReplayed": 238,
+ "predictedSuccessRateOverall": 0.622,
+ "recordedCompletionRate": 1,
+ "byCategory": {
+  "politics": {
+   "n": 86,
+   "predictedSuccess": 60,
+   "predictedSuccessRate": 0.698
+  },
+  "war": {
+   "n": 114,
+   "predictedSuccess": 45,
+   "predictedSuccessRate": 0.395
+  },
+  "economy": {
+   "n": 11,
+   "predictedSuccess": 6,
+   "predictedSuccessRate": 0.545
+  },
+  "other": {
+   "n": 134,
+   "predictedSuccess": 92,
+   "predictedSuccessRate": 0.687
+  },
+  "construction": {
+   "n": 50,
+   "predictedSuccess": 44,
+   "predictedSuccessRate": 0.88
+  },
+  "culture": {
+   "n": 30,
+   "predictedSuccess": 28,
+   "predictedSuccessRate": 0.933
+  },
+  "diplomacy": {
+   "n": 21,
+   "predictedSuccess": 13,
+   "predictedSuccessRate": 0.619
+  },
+  "research": {
+   "n": 34,
+   "predictedSuccess": 25,
+   "predictedSuccessRate": 0.735
+  },
+  "league": {
+   "n": 229,
+   "predictedSuccess": 128,
+   "predictedSuccessRate": 0.559
+  }
+ },
+ "championshipTitles": {
+  "Creamers": 1,
+  "Monkeys": 2,
+  "Brothers": 2,
+  "Conquistadors": 3,
+  "Trailblazers": 1,
+  "Cruisers": 1,
+  "CJ City Cruisers": 1,
+  "Brothers 31-28 Cavaliers, double OT": 1,
+  "Brothers back-to-back": 1,
+  "Brothers threepeat": 1,
+  "Chess City Cavaliers 17-14 OT": 1,
+  "Ghasts": 1,
+  "Mos Eisley Monkeys": 1,
+  "disputed — Corals and Creamers both claim it": 1,
+  "Corals": 1,
+  "playoffs begin, no champion crowned": 1
+ },
+ "costFeasibility": [
+  {
+   "category": "war",
+   "costPctGdp": 0.06,
+   "withinTreasuryBandLow2pct": false,
+   "withinTreasuryBandHigh8pct": true
+  },
+  {
+   "category": "diplomacy",
+   "costPctGdp": 0.005,
+   "withinTreasuryBandLow2pct": true,
+   "withinTreasuryBandHigh8pct": true
+  },
+  {
+   "category": "economy",
+   "costPctGdp": 0.02,
+   "withinTreasuryBandLow2pct": true,
+   "withinTreasuryBandHigh8pct": true
+  },
+  {
+   "category": "politics",
+   "costPctGdp": 0.01,
+   "withinTreasuryBandLow2pct": true,
+   "withinTreasuryBandHigh8pct": true
+  },
+  {
+   "category": "league",
+   "costPctGdp": 0.015,
+   "withinTreasuryBandLow2pct": true,
+   "withinTreasuryBandHigh8pct": true
+  },
+  {
+   "category": "culture",
+   "costPctGdp": 0.008,
+   "withinTreasuryBandLow2pct": true,
+   "withinTreasuryBandHigh8pct": true
+  },
+  {
+   "category": "construction",
+   "costPctGdp": 0.04,
+   "withinTreasuryBandLow2pct": false,
+   "withinTreasuryBandHigh8pct": true
+  },
+  {
+   "category": "research",
+   "costPctGdp": 0.012,
+   "withinTreasuryBandLow2pct": true,
+   "withinTreasuryBandHigh8pct": true
+  },
+  {
+   "category": "other",
+   "costPctGdp": 0.01,
+   "withinTreasuryBandLow2pct": true,
+   "withinTreasuryBandHigh8pct": true
+  }
+ ],
+ "findings": [
+  "Survivorship bias dominates: every replayed item is recorded history, so recorded completion is 100% by construction; predicted success <100% measures rule harshness, not model error alone.",
+  "League outcomes must stay mirrored, never GM-invented (spec) — backtest treats championships as recorded anchors, not predictions.",
+  "War/construction costs (6%/4% GDP) exceed the low treasury band (2% GDP): historically such actions happened anyway, implying debt/allied financing or treasury bands are too low.",
+  "Category mix shows politics/league dominance in feed era; economy actions under-posted relative to GDP weight — research/survey data needed, not just feed."
+ ],
+ "tunedProposal": {
+  "successBase": {
+   "war": 0.5,
+   "diplomacy": 0.7,
+   "economy": 0.72,
+   "politics": 0.65,
+   "league": null,
+   "culture": 0.78,
+   "construction": 0.82,
+   "research": 0.68,
+   "other": 0.68
+  },
+  "treasuryBandPctGdp": [
+   3,
+   12
+  ],
+  "note": "Proposal only — CJ approval required before canon parameter changes. League excluded (mirrored)."
+ }
+}

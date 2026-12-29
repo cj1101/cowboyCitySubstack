@@ -49,6 +49,13 @@ export const datasets = {
       borderPolygon: r.cities.find((c) => c.cityId === b.cityId)?.border.polygon ?? null,
     }));
   },
+  institutions: () => readJson("lib/world/economy.json").institutions,
+  "trade-routes": () => readJson("lib/world/economy.json").tradeRoutes,
+  "material-flows": () => readJson("lib/world/economy.json").materialFlows,
+  workflows: () => readJson("lib/world/economy.json").workflows,
+  residuals: () => readJson("lib/world/economy.json").residuals,
+  history: () => readJson("lib/world/history.json").observations,
+  backtest: () => [readJson("lib/world/backtest.json")],
   compatibility: () =>
     Object.entries(readJson("lib/world/world-state.json").compatibility).flatMap(([a, row]) =>
       Object.entries(row).map(([b, score]) => ({ cityA: a, cityB: b, compatibility: score }))),
