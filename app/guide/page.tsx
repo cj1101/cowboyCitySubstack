@@ -87,6 +87,13 @@ const ACTIONS: Action[] = [
   { name: "Press, pamphlets & propaganda", category: "Culture & Media", visibility: "Either", effort: "Days", how: "Publish newspapers, fund pamphleteers, spread a narrative — true, spun, or false. The GM tracks reach and credibility; exposed lies cost more than silence.", example: "“Publish a pamphlet on the tariff's benefits, signed by merchants.”", stakes: "The Manifesto of the Recumbent moved a civilization. Words are actions here." },
   { name: "Arts, faith & movements", category: "Culture & Media", visibility: "Public", effort: "Years", how: "Patronize artists, temples, schools of thought — or suppress them. Movements like the Cult of Concrete grow from patronage and grievance alike.", example: "“Endow a school of builders; open to all cities.”", stakes: "You can fund a movement; you cannot fully steer it." },
   { name: "Trials & justice", category: "Culture & Media", visibility: "Public", effort: "Months", how: "Prosecute corruption, war crimes, treason — with evidence the GM tracks. The Genevieve trials are the model: internal drama, public record, permanent verdicts.", example: "“Try the former treasurer on the ledger evidence, open court.”", stakes: "Show trials convict the regime in the eyes of the realm." },
+  { name: "Buy / sell on the general marketplace", category: "Economy", visibility: "Either", effort: "Days–weeks", how: "The realm marketplace lists goods, services, and research — grain, kelp energy, timber, iron, shipping, mercenaries, surveys. Prices move with supply, war, and season; the GM quotes before anything binds. Example listings are precedents, not a fixed shop.", example: "“Buy 200 tonnes of Kelpington kelp-energy credits; sell our surplus timber.”", stakes: "Cornering a market works until it doesn't: embargoes, substitutes, and angry neighbors are all priced in eventually." },
+  { name: "Commission a custom item or work", category: "Economy", visibility: "Either", effort: "Weeks–years", how: "Commission anything feasible and fair in-world — a bespoke ship, a machine, a survey, a work of art. The GM prices feasibility against realm-wide tech (one shared tech level; your city differs only in adoption), materials, and craftspeople.", example: "“Commission a shallow-draft survey boat, Vif-speed fittings if the tech allows.”", stakes: "Custom work is where money becomes capability — and where overreach becomes an expensive monument." },
+  { name: "Borrow, lend, default, restructure", category: "Economy", visibility: "Either", effort: "Weeks–years", how: "Cities carry debt, credit ratings, and default risk (see /world). Borrowing is bounded by revenue and credit; interest, collateral, and covenants are logged. Default is a public event: credit collapses, creditors act, and restructuring is a negotiation, not a reset button.", example: "“Issue 50M Rubars of harbor bonds at market rate; offer the pier tolls as collateral.”", stakes: "Cheap credit built half the realm; the other half is still paying for it. Ledgers surface." },
+  { name: "Verify reported stats (fog of war)", category: "Espionage & Secret Actions", visibility: "Secret", effort: "Weeks–months", how: "Public stats are reported-only: GDP, military strength, treasury bands are what the realm believes. Espionage and paid research verify the true figures — or catch a city cooking its books. The GM adjudicates from true state; you act on what you know.", example: "“Quietly verify Nether City's real economy; its GDP is blank in every sheet.” (secret)", stakes: "Acting on reported numbers against a city that lied is how invasions walk into walls." },
+  { name: "Work your internal politics", category: "Elections & Governance", visibility: "Either", effort: "Ongoing", how: "Every city has internal factions — parties, syndicates, castes, movements — with interests that outlast rulers. Court them, split them, fund them, suppress them. Culture matters too: peoples have personalities, and compatibility (see /world) shapes how deals and unions actually feel.", example: "“Court the merchant-traders against the tradition council; promise route protection.”", stakes: "Genevieve's regime fell from inside. The faction you ignore is the one that writes your ending." },
+  { name: "Population policy: births, migration, refugees", category: "Elections & Governance", visibility: "Public", effort: "Years", how: "Population is simulated: births, deaths, migration, and refugee flows respond to housing, food, safety, wages, and war. Open your gates, close them, subsidize families, recruit settlers — the numbers move over years, and so does your tax base and army pool.", example: "“Open refugee housing at the harbor; fast-track citizenship for craftspeople.”", stakes: "Cascadia's population fell to 20% in civil war. People are the economy; treat them as a stat and they leave." },
+  { name: "Respond to a rare world event", category: "Research", visibility: "Public", effort: "Days–years", how: "Random world events happen — plague (the Gleam precedent), earthquake, a portal, a comet — but they are quite uncommon, never filler. When one lands, response speed, stockpiles, and prior preparation decide the damage; the GM rolls the event, you decide the answer.", example: "“Quarantine the harbor, open the granaries, send physicians before the panic spreads.”", stakes: "Rare does not mean fair. The cities that prepared for nothing in particular do best." },
   // Founding
   { name: "Found a new city (new players)", category: "Founding & Expansion", visibility: "Public", effort: "Years", how: "New players may found brand-new cities: pick a site, name it, write its founding charter, meet the City Requirements book, and survive the first years on a village-scale economy (~1.5M Rubars GDP) until trade and population grow. The founding split is the template: Evan City, then Coronado Springs, then Turtle Shores, then CJ City — each began as people leaving to build their own thing.", example: "“Found Lantern Bay on the southeast coast: fishing, a beacon, open charter.”", stakes: "New cities are fragile: neighbors, weather, debt, and being ignored are all existential. They are also how the realm grows." },
   { name: "Claim territory / settle a colony", category: "Founding & Expansion", visibility: "Public", effort: "Years", how: "Existing cities can settle outposts and colonies. Claims need settlers, supply, and either empty land or someone's permission — contested claims are diplomacy or war.", example: "“Settle a timber outpost upriver; 200 settlers, first winter stores.”", stakes: "Colonies demand independence eventually. Plan for the argument." },
@@ -159,6 +166,34 @@ const HOW_TO: { title: string; body: string[] }[] = [
     body: [
       "Conflict and uncertainty are resolved with visible dice rolls, modified by preparation, numbers, terrain, morale — and your decisions, which matter as much as the dice. Anything can happen with reasonable effort, including permanent outcomes: cities fall, characters die, treaties bind, ledgers surface.",
       "The GM narrates within a rules layer: budgets must balance against real GDP, armies must be paid for, and the GM never invents RFL results — the league is outside the sim and mirrored from Instagram. Cascade, by contrast, is inside the sim and fully playable.",
+    ],
+  },
+  {
+    title: "8. Unlimited actions, endless sandbox",
+    body: [
+      "There is no action cap and no win condition. Act as often as you can plan — the only gate is time-sensitive planning: an action that needs a season takes a season, and the realm moves while it resolves. The sandbox is endless; consequences persist and become history.",
+      "Unassigned cities are static NPCs: they hold their state until a ruler claims them or an adjudicated event moves them. Nobody's city drifts while they're away.",
+    ],
+  },
+  {
+    title: "9. Fog of war, debt, and the marketplace",
+    body: [
+      "Stats on /world are reported, private, or fog. Reported GDP (~SY395 snapshot) is what the realm believes; true treasuries, debts, and military strength are verified only by espionage or paid market research — any research, for a Rubar price, quoted before work begins.",
+      "Debt and credit are real: ratings, interest, default risk, public defaults. The general marketplace trades goods, services, and research at moving prices, and custom commissions are priced on feasibility against the realm's shared tech level.",
+    ],
+  },
+  {
+    title: "10. Population, commodities, internal politics, culture",
+    body: [
+      "Population is simulated — births, migration, refugees — and commodities flow between cities that produce and cities that need. Inside your walls, factions pursue their own interests; outside, culture compatibility between peoples shapes whether a deal feels like a partnership or an occupation.",
+      "Random world events are rare. When one hits, preparation you did for other reasons is what saves you.",
+    ],
+  },
+  {
+    title: "11. Simple view, maximal data, export everything",
+    body: [
+      "/world shows a simplified overlay first — GDP, team, stability, credit, vibrancy — with maximal stats one expand away, every figure labeled with visibility, source, and confidence. Unknown is shown as unknown; Nether City's GDP is blank in the source and nobody invents it.",
+      "Export feed, timeline, cities, stats, and the action schema as CSV/JSON from /world, or drive everything from the CLI (scripts/sim-cli.mjs).",
     ],
   },
 ];

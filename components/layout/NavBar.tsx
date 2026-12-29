@@ -20,6 +20,7 @@ const NAV_LINKS = [
   { href: "/", label: "Feed" },
   { href: "/cities", label: "Cities" },
   { href: "/maps", label: "Realm Map" },
+  { href: "/world", label: "World" },
   { href: "/treaties", label: "Treaties" },
   { href: "/forum", label: "Forum" },
   { href: "/situations", label: "Situations" },
@@ -149,7 +150,7 @@ export function NavBar() {
         {user && member && (
           <div className="nav-links hidden md:flex">
             {NAV_LINKS.filter((link) => link.href !== "/" && link.href !== "/search").map((link) => (
-              <Link key={link.href} href={link.href} className={navClass(link.href)}>
+              <Link key={link.href} href={link.href} prefetch={false} className={navClass(link.href)}>
                 {link.label}
               </Link>
             ))}
@@ -228,6 +229,7 @@ export function NavBar() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  prefetch={false}
                   className={`mobile-nav-link ${linkActive(pathname, link.href) ? "text-accent-gold font-bold" : ""}`}
                   onClick={() => setMenuOpen(false)}
                 >
@@ -291,7 +293,7 @@ export function NavBar() {
             const active = linkActive(pathname, link.href);
             const badge = link.href === "/messages" && dms > 0 ? dms : 0;
             return (
-              <Link key={link.href} href={link.href} className={active ? "tabbar-link is-active" : "tabbar-link"}>
+              <Link key={link.href} href={link.href} prefetch={false} className={active ? "tabbar-link is-active" : "tabbar-link"}>
                 <span>{link.label}</span>
                 {badge > 0 && <span className="tabbar-badge">{badge}</span>}
               </Link>

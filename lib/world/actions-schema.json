@@ -1,0 +1,340 @@
+{
+ "schemaVersion": 1,
+ "source": "app/guide/page.tsx action catalog",
+ "submission": {
+  "channel": [
+   "app",
+   "discord",
+   "instagram",
+   "cli-dry-run"
+  ],
+  "fields": [
+   "actorUid",
+   "cityId",
+   "text",
+   "visibility",
+   "clientNonce"
+  ],
+  "unlimited": true
+ },
+ "actions": [
+  {
+   "name": "Open negotiations",
+   "category": "Diplomacy & Treaties",
+   "visibility": "Either",
+   "effort": "Days"
+  },
+  {
+   "name": "Sign a treaty",
+   "category": "Diplomacy & Treaties",
+   "visibility": "Public",
+   "effort": "Weeks"
+  },
+  {
+   "name": "Form / join a bloc or union",
+   "category": "Diplomacy & Treaties",
+   "visibility": "Public",
+   "effort": "Years"
+  },
+  {
+   "name": "Mediate a dispute",
+   "category": "Diplomacy & Treaties",
+   "visibility": "Public",
+   "effort": "Weeks"
+  },
+  {
+   "name": "Issue an ultimatum / embargo",
+   "category": "Diplomacy & Treaties",
+   "visibility": "Public",
+   "effort": "Days"
+  },
+  {
+   "name": "Declare war",
+   "category": "War & Conflict",
+   "visibility": "Public",
+   "effort": "Years"
+  },
+  {
+   "name": "Campaign decisions (the dice layer)",
+   "category": "War & Conflict",
+   "visibility": "Either",
+   "effort": "Per engagement"
+  },
+  {
+   "name": "Siege / blockade",
+   "category": "War & Conflict",
+   "visibility": "Public",
+   "effort": "Months–years"
+  },
+  {
+   "name": "Sue for peace / surrender terms",
+   "category": "War & Conflict",
+   "visibility": "Public",
+   "effort": "Weeks"
+  },
+  {
+   "name": "Raid / border skirmish",
+   "category": "War & Conflict",
+   "visibility": "Either",
+   "effort": "Days–weeks"
+  },
+  {
+   "name": "Set taxes & budget",
+   "category": "Economy",
+   "visibility": "Public",
+   "effort": "Annual"
+  },
+  {
+   "name": "Trade agreement / market access",
+   "category": "Economy",
+   "visibility": "Public",
+   "effort": "Weeks"
+  },
+  {
+   "name": "Invest / lend / borrow",
+   "category": "Economy",
+   "visibility": "Either",
+   "effort": "Weeks"
+  },
+  {
+   "name": "Tariffs, sanctions & smuggling policy",
+   "category": "Economy",
+   "visibility": "Public",
+   "effort": "Days"
+  },
+  {
+   "name": "Mint, devalue, or reform currency",
+   "category": "Economy",
+   "visibility": "Public",
+   "effort": "Months"
+  },
+  {
+   "name": "Build a landmark / district",
+   "category": "Building & Infrastructure",
+   "visibility": "Public",
+   "effort": "Years"
+  },
+  {
+   "name": "Infrastructure: roads, ports, walls, water",
+   "category": "Building & Infrastructure",
+   "visibility": "Public",
+   "effort": "Years"
+  },
+  {
+   "name": "Repair, expand, or demolish",
+   "category": "Building & Infrastructure",
+   "visibility": "Public",
+   "effort": "Months–years"
+  },
+  {
+   "name": "Found a wonder / host a great work",
+   "category": "Building & Infrastructure",
+   "visibility": "Public",
+   "effort": "Decades"
+  },
+  {
+   "name": "Hold an election",
+   "category": "Elections & Governance",
+   "visibility": "Public",
+   "effort": "Months"
+  },
+  {
+   "name": "Campaign: promise, debate, endorse",
+   "category": "Elections & Governance",
+   "visibility": "Public",
+   "effort": "Weeks"
+  },
+  {
+   "name": "Reform the government",
+   "category": "Elections & Governance",
+   "visibility": "Public",
+   "effort": "Years"
+  },
+  {
+   "name": "Decree / emergency powers",
+   "category": "Elections & Governance",
+   "visibility": "Public",
+   "effort": "Days"
+  },
+  {
+   "name": "Succession & appointments",
+   "category": "Elections & Governance",
+   "visibility": "Either",
+   "effort": "Days"
+  },
+  {
+   "name": "Field / fund a Cascade team",
+   "category": "Cascade (in-sim sport)",
+   "visibility": "Public",
+   "effort": "Season"
+  },
+  {
+   "name": "Host a Cascade season / cup",
+   "category": "Cascade (in-sim sport)",
+   "visibility": "Public",
+   "effort": "Years"
+  },
+  {
+   "name": "Recruit, trade, and develop players",
+   "category": "Cascade (in-sim sport)",
+   "visibility": "Either",
+   "effort": "Weeks"
+  },
+  {
+   "name": "RFL: follow, celebrate, trash-talk (mirrored)",
+   "category": "RFL (mirrored only)",
+   "visibility": "Public",
+   "effort": "—"
+  },
+  {
+   "name": "RFL: host watch parties / honor teams",
+   "category": "RFL (mirrored only)",
+   "visibility": "Public",
+   "effort": "Days"
+  },
+  {
+   "name": "Fund research",
+   "category": "Research",
+   "visibility": "Either",
+   "effort": "Years"
+  },
+  {
+   "name": "Paid market research",
+   "category": "Research",
+   "visibility": "Secret",
+   "effort": "Days–weeks"
+  },
+  {
+   "name": "Expedition / exploration",
+   "category": "Research",
+   "visibility": "Either",
+   "effort": "Months–years"
+  },
+  {
+   "name": "Archive & chronicle",
+   "category": "Research",
+   "visibility": "Public",
+   "effort": "Ongoing"
+  },
+  {
+   "name": "Spy network / intelligence",
+   "category": "Espionage & Secret Actions",
+   "visibility": "Secret",
+   "effort": "Months"
+  },
+  {
+   "name": "Sabotage / covert strike",
+   "category": "Espionage & Secret Actions",
+   "visibility": "Secret",
+   "effort": "Weeks"
+  },
+  {
+   "name": "Bribery & blackmail",
+   "category": "Espionage & Secret Actions",
+   "visibility": "Secret",
+   "effort": "Weeks"
+  },
+  {
+   "name": "Counter-intelligence & secrecy hygiene",
+   "category": "Espionage & Secret Actions",
+   "visibility": "Secret",
+   "effort": "Ongoing"
+  },
+  {
+   "name": "Assassination / coup support",
+   "category": "Espionage & Secret Actions",
+   "visibility": "Secret",
+   "effort": "Months"
+  },
+  {
+   "name": "Festivals, holidays & monuments",
+   "category": "Culture & Media",
+   "visibility": "Public",
+   "effort": "Weeks"
+  },
+  {
+   "name": "Press, pamphlets & propaganda",
+   "category": "Culture & Media",
+   "visibility": "Either",
+   "effort": "Days"
+  },
+  {
+   "name": "Arts, faith & movements",
+   "category": "Culture & Media",
+   "visibility": "Public",
+   "effort": "Years"
+  },
+  {
+   "name": "Trials & justice",
+   "category": "Culture & Media",
+   "visibility": "Public",
+   "effort": "Months"
+  },
+  {
+   "name": "Buy / sell on the general marketplace",
+   "category": "Economy",
+   "visibility": "Either",
+   "effort": "Days–weeks"
+  },
+  {
+   "name": "Commission a custom item or work",
+   "category": "Economy",
+   "visibility": "Either",
+   "effort": "Weeks–years"
+  },
+  {
+   "name": "Borrow, lend, default, restructure",
+   "category": "Economy",
+   "visibility": "Either",
+   "effort": "Weeks–years"
+  },
+  {
+   "name": "Verify reported stats (fog of war)",
+   "category": "Espionage & Secret Actions",
+   "visibility": "Secret",
+   "effort": "Weeks–months"
+  },
+  {
+   "name": "Work your internal politics",
+   "category": "Elections & Governance",
+   "visibility": "Either",
+   "effort": "Ongoing"
+  },
+  {
+   "name": "Population policy: births, migration, refugees",
+   "category": "Elections & Governance",
+   "visibility": "Public",
+   "effort": "Years"
+  },
+  {
+   "name": "Respond to a rare world event",
+   "category": "Research",
+   "visibility": "Public",
+   "effort": "Days–years"
+  },
+  {
+   "name": "Found a new city (new players)",
+   "category": "Founding & Expansion",
+   "visibility": "Public",
+   "effort": "Years"
+  },
+  {
+   "name": "Claim territory / settle a colony",
+   "category": "Founding & Expansion",
+   "visibility": "Public",
+   "effort": "Years"
+  },
+  {
+   "name": "Annex / merge / secede",
+   "category": "Founding & Expansion",
+   "visibility": "Public",
+   "effort": "Years"
+  },
+  {
+   "name": "Invite new rulers / grant a charter",
+   "category": "Founding & Expansion",
+   "visibility": "Public",
+   "effort": "Weeks"
+  }
+ ]
+}

@@ -1,0 +1,4161 @@
+{
+ "schemaVersion": 1,
+ "generatedFrom": [
+  "lib/timeline/master-events.json",
+  "lib/instagram/feed-items.json",
+  "app/guide/page.tsx",
+  "chronology GDP snapshot (App. D)"
+ ],
+ "syNow": 415,
+ "gdpAsOfSY": 395,
+ "realmGdpRubarsKnown": 10985000000,
+ "rules": {
+  "actions": "unlimited — time-sensitive planning is the only gate; no action caps",
+  "sandbox": "endless — no win condition, no end date; consequences persist",
+  "npcCities": "unassigned/NPC cities are static; state changes only via adjudicated events",
+  "fogOfWar": "reported stats are what players see; true state is GM-only; espionage/research verifies",
+  "rareEvents": "random world events exist but are quite uncommon; GM-rolled, never filler"
+ },
+ "tech": {
+  "scope": "realm-wide — one shared tech level; cities differ only in adoption",
+  "level": "industrial-computing (Structure Block industry, kelp energy, Checkmate computing, Whisper-Drive)",
+  "evidenced": [
+   "Structure Block (SY379)",
+   "kelp energy cooperative (SY378.6)",
+   "Checkmate Computing (SY389.94)",
+   "Whisper-Drive (SY390)",
+   "vertical farms / iron hubs (Evan City)",
+   "NETO + Rubar/Kelmark currencies (SY409.61)"
+  ],
+  "visibility": "public",
+  "confidence": "medium"
+ },
+ "commoditiesRealm": [
+  "luxury hospitality",
+  "tourism",
+  "leisure coast services",
+  "refugee housing construction",
+  "desert agriculture",
+  "iron (small hubs)",
+  "Rubar currency issuance (SY409.61)",
+  "computing (Checkmate)",
+  "tech empires",
+  "luxury villas / retreat services",
+  "Bay Area market + pier (planned)",
+  "agriculture",
+  "merchant trade routes",
+  "state press",
+  "kelp energy",
+  "Kelmarks currency",
+  "kelp factory administration",
+  "vacation retreat services",
+  "Structure Block origin (SY379)",
+  "infrastructure/wainscoting labor",
+  "smuggling / information (Cartel)",
+  "Yeet Games arenas",
+  "press"
+ ],
+ "populationModel": {
+  "basis": "GDP ÷ 8k–25k Rubars/capita (modeled seed)",
+  "flows": [
+   "births",
+   "deaths",
+   "migration",
+   "refugees"
+  ],
+  "confidence": "low"
+ },
+ "creditModel": {
+  "basis": "scale + recorded stability/legitimacy",
+  "default": "public event; borrowing bounded by revenue + credit",
+  "confidence": "low"
+ },
+ "bluemap": {
+  "url": null,
+  "note": "URL pending CJ — config constant in lib/world/config.ts; embed loads only on click"
+ },
+ "cities": [
+  {
+   "id": "cowboy-city",
+   "name": "Cowboy City",
+   "region": "Original city; West (3B) grind culture, East (700M) communal-artist",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": 3700000000,
+    "team": "Creamers / Circle C Brothers",
+    "titles": 1,
+    "stability": "strained",
+    "creditRating": "BBB",
+    "vibrancy": 86.2
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": 3700000000,
+     "visibility": "reported",
+     "source": "GDP snapshot ~SY395 (chronology App. D)",
+     "confidence": "medium",
+     "note": "Pre-collapse snapshot; current GDP is fog until re-surveyed/researched"
+    },
+    "gdpSharePct": {
+     "value": 33.68,
+     "visibility": "reported",
+     "source": "derived from snapshot",
+     "confidence": "medium"
+    },
+    "populationSimulatedRange": {
+     "value": [
+      148000,
+      462500
+     ],
+     "visibility": "reported",
+     "source": "modeled: GDP ÷ 8k–25k Rubars/capita",
+     "confidence": "low",
+     "note": "Simulated seed only; GM tracks births/migration/refugees from here"
+    },
+    "treasuryBandRubars": {
+     "value": [
+      74000000,
+      296000000
+     ],
+     "visibility": "private",
+     "source": "modeled band 2–8% of GDP; exact is owner+GM only",
+     "confidence": "low"
+    },
+    "annualRevenueBandRubars": {
+     "value": [
+      296000000,
+      666000000
+     ],
+     "visibility": "reported",
+     "source": "modeled tax take 8–18% of GDP",
+     "confidence": "low"
+    },
+    "debtBandRubars": {
+     "value": [
+      0,
+      1295000000
+     ],
+     "visibility": "private",
+     "source": "modeled ceiling 35% of GDP; exact debt/defaults adjudicated in play",
+     "confidence": "low",
+     "note": "Default is a public event when it happens"
+    },
+    "creditRating": {
+     "value": "BBB",
+     "visibility": "reported",
+     "source": "modeled from scale + recorded stability/legitimacy",
+     "confidence": "low"
+    },
+    "defaultRisk": {
+     "value": "moderate",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": 56.5,
+     "visibility": "fog",
+     "source": "modeled from GDP scale; true strength is fog",
+     "confidence": "low",
+     "note": "Struck Cascadia ~SY407; ICTC charges brought SY409"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Struck Cascadia ~SY407; ICTC charges brought SY409"
+    },
+    "legitimacy": {
+     "value": "contested",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "strained",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": "Mayoral (East/West divide)",
+     "visibility": "public",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "ruler": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Current ruler unrecorded"
+    },
+    "foundedSY": {
+     "value": -15,
+     "visibility": "public",
+     "source": "chronology founding/split record",
+     "confidence": "medium"
+    },
+    "urStatus": {
+     "value": "Founding member; Security Council permanent",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": [
+      "luxury hospitality",
+      "tourism"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium",
+     "note": "Only evidenced goods listed; absence = unrecorded, not none"
+    },
+    "internalFactions": {
+     "value": [
+      "West grind establishment",
+      "East communal-artists",
+      "Eastside J's"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium"
+    },
+    "techAdoption": {
+     "value": "high",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.9,
+      "communal": 0.4,
+      "tradition": 0.6,
+      "openness": 0.5,
+      "militarism": 0.6,
+      "leisure": 0.4
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": "Creamers / Circle C Brothers",
+     "visibility": "public",
+     "source": "RFL record (mirrored, never invented)",
+     "confidence": "high"
+    },
+    "rflTitles": {
+     "value": 1,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 86.2,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 36,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 333,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 415.03,
+      "title": "ICTC mandate decision point"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.9,
+    "communal": 0.4,
+    "tradition": 0.6,
+    "openness": 0.5,
+    "militarism": 0.6,
+    "leisure": 0.4
+   }
+  },
+  {
+   "id": "cascadia",
+   "name": "Cascadia",
+   "region": "Southeast coast; seed was CJ City, Gleam epidemic, long silence, reinvention",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": 3300000000,
+    "team": "Cruisers (CJ City origin)",
+    "titles": 2,
+    "stability": "fragile",
+    "creditRating": "BB",
+    "vibrancy": 85.4
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": 3300000000,
+     "visibility": "reported",
+     "source": "GDP snapshot ~SY395 (chronology App. D)",
+     "confidence": "medium",
+     "note": "Pre-collapse snapshot; current GDP is fog until re-surveyed/researched"
+    },
+    "gdpSharePct": {
+     "value": 30.04,
+     "visibility": "reported",
+     "source": "derived from snapshot",
+     "confidence": "medium"
+    },
+    "populationSimulatedRange": {
+     "value": [
+      132000,
+      412500
+     ],
+     "visibility": "reported",
+     "source": "modeled: GDP ÷ 8k–25k Rubars/capita",
+     "confidence": "low",
+     "note": "Simulated seed only; GM tracks births/migration/refugees from here"
+    },
+    "treasuryBandRubars": {
+     "value": [
+      66000000,
+      264000000
+     ],
+     "visibility": "private",
+     "source": "modeled band 2–8% of GDP; exact is owner+GM only",
+     "confidence": "low"
+    },
+    "annualRevenueBandRubars": {
+     "value": [
+      264000000,
+      594000000
+     ],
+     "visibility": "reported",
+     "source": "modeled tax take 8–18% of GDP",
+     "confidence": "low"
+    },
+    "debtBandRubars": {
+     "value": [
+      0,
+      1155000000
+     ],
+     "visibility": "private",
+     "source": "modeled ceiling 35% of GDP; exact debt/defaults adjudicated in play",
+     "confidence": "low",
+     "note": "Default is a public event when it happens"
+    },
+    "creditRating": {
+     "value": "BB",
+     "visibility": "reported",
+     "source": "modeled from scale + recorded stability/legitimacy",
+     "confidence": "low"
+    },
+    "defaultRisk": {
+     "value": "elevated",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": 55.4,
+     "visibility": "fog",
+     "source": "modeled from GDP scale; true strength is fog",
+     "confidence": "low",
+     "note": "Civil war SY407.5, population fell to 20%; armed neutrality precedent SY379"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Civil war SY407.5, population fell to 20%; armed neutrality precedent SY379"
+    },
+    "legitimacy": {
+     "value": "rebuilding",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "fragile",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": "Presidency (post-Genevieve reconstruction)",
+     "visibility": "public",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "ruler": {
+     "value": "Cassian Vance (president, confessed SY410)",
+     "visibility": "reported",
+     "source": "chronology record (dated)",
+     "confidence": "medium"
+    },
+    "foundedSY": {
+     "value": 3,
+     "visibility": "public",
+     "source": "chronology founding/split record",
+     "confidence": "medium"
+    },
+    "urStatus": {
+     "value": "Founding member; Security Council permanent",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": [
+      "leisure coast services",
+      "refugee housing construction"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium",
+     "note": "Only evidenced goods listed; absence = unrecorded, not none"
+    },
+    "internalFactions": {
+     "value": [
+      "Human Anchors",
+      "Vif",
+      "Order of the Baseline (fallen)",
+      "reconstruction government"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium"
+    },
+    "techAdoption": {
+     "value": "high",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.3,
+      "communal": 0.5,
+      "tradition": 0.4,
+      "openness": 0.6,
+      "militarism": 0.4,
+      "leisure": 0.9
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": "Cruisers (CJ City origin)",
+     "visibility": "public",
+     "source": "RFL record (mirrored, never invented)",
+     "confidence": "high"
+    },
+    "rflTitles": {
+     "value": 2,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 85.4,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 41,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 37,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 415,
+      "title": "How to read this timeline — years, founders, and the feed"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.3,
+    "communal": 0.5,
+    "tradition": 0.4,
+    "openness": 0.6,
+    "militarism": 0.4,
+    "leisure": 0.9
+   }
+  },
+  {
+   "id": "evan-city",
+   "name": "Evan City",
+   "region": "Desert oasis; self-sustaining socialist model, vertical farms, small iron hubs",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": 1000000000,
+    "team": "Eddies",
+    "titles": 0,
+    "stability": "stable",
+    "creditRating": "A",
+    "vibrancy": 76.1
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": 1000000000,
+     "visibility": "reported",
+     "source": "GDP snapshot ~SY395 (chronology App. D)",
+     "confidence": "medium",
+     "note": "Pre-collapse snapshot; current GDP is fog until re-surveyed/researched"
+    },
+    "gdpSharePct": {
+     "value": 9.1,
+     "visibility": "reported",
+     "source": "derived from snapshot",
+     "confidence": "medium"
+    },
+    "populationSimulatedRange": {
+     "value": [
+      40000,
+      125000
+     ],
+     "visibility": "reported",
+     "source": "modeled: GDP ÷ 8k–25k Rubars/capita",
+     "confidence": "low",
+     "note": "Simulated seed only; GM tracks births/migration/refugees from here"
+    },
+    "treasuryBandRubars": {
+     "value": [
+      20000000,
+      80000000
+     ],
+     "visibility": "private",
+     "source": "modeled band 2–8% of GDP; exact is owner+GM only",
+     "confidence": "low"
+    },
+    "annualRevenueBandRubars": {
+     "value": [
+      80000000,
+      180000000
+     ],
+     "visibility": "reported",
+     "source": "modeled tax take 8–18% of GDP",
+     "confidence": "low"
+    },
+    "debtBandRubars": {
+     "value": [
+      0,
+      350000000
+     ],
+     "visibility": "private",
+     "source": "modeled ceiling 35% of GDP; exact debt/defaults adjudicated in play",
+     "confidence": "low",
+     "note": "Default is a public event when it happens"
+    },
+    "creditRating": {
+     "value": "A",
+     "visibility": "reported",
+     "source": "modeled from scale + recorded stability/legitimacy",
+     "confidence": "low"
+    },
+    "defaultRisk": {
+     "value": "low",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": 44.1,
+     "visibility": "fog",
+     "source": "modeled from GDP scale; true strength is fog",
+     "confidence": "low",
+     "note": "Chemical attacks + refugee flood SY379; wartime alliance leader"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Chemical attacks + refugee flood SY379; wartime alliance leader"
+    },
+    "legitimacy": {
+     "value": "electoral",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "stable",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": "Mayoral + Senate (Green Wave election SY413.3)",
+     "visibility": "public",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "ruler": {
+     "value": "Mayor Evan Stein (recorded SY400.73; current term unrecorded)",
+     "visibility": "reported",
+     "source": "chronology record (dated)",
+     "confidence": "medium"
+    },
+    "foundedSY": {
+     "value": -1,
+     "visibility": "public",
+     "source": "chronology founding/split record",
+     "confidence": "medium"
+    },
+    "urStatus": {
+     "value": "Founding member; Security Council permanent",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": [
+      "desert agriculture",
+      "iron (small hubs)",
+      "Rubar currency issuance (SY409.61)"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium",
+     "note": "Only evidenced goods listed; absence = unrecorded, not none"
+    },
+    "internalFactions": {
+     "value": [
+      "Green Wave",
+      "Evan City Syndicate (Projects)",
+      "Senate parties"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium"
+    },
+    "techAdoption": {
+     "value": "high",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.4,
+      "communal": 0.9,
+      "tradition": 0.3,
+      "openness": 0.7,
+      "militarism": 0.4,
+      "leisure": 0.6
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": "Eddies",
+     "visibility": "public",
+     "source": "RFL record (mirrored, never invented)",
+     "confidence": "high"
+    },
+    "rflTitles": {
+     "value": 0,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 76.1,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 45,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 70,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 413.3,
+      "title": "Evan City Green Wave election"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.4,
+    "communal": 0.9,
+    "tradition": 0.3,
+    "openness": 0.7,
+    "militarism": 0.4,
+    "leisure": 0.6
+   }
+  },
+  {
+   "id": "chess-city",
+   "name": "Chess City",
+   "region": "Planned Northeast metropolis, giant-square grid, chess-piece towers",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": 1000000000,
+    "team": "Cavaliers",
+    "titles": 1,
+    "stability": "stable",
+    "creditRating": "A",
+    "vibrancy": 59.1
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": 1000000000,
+     "visibility": "reported",
+     "source": "GDP snapshot ~SY395 (chronology App. D)",
+     "confidence": "medium",
+     "note": "Pre-collapse snapshot; current GDP is fog until re-surveyed/researched"
+    },
+    "gdpSharePct": {
+     "value": 9.1,
+     "visibility": "reported",
+     "source": "derived from snapshot",
+     "confidence": "medium"
+    },
+    "populationSimulatedRange": {
+     "value": [
+      40000,
+      125000
+     ],
+     "visibility": "reported",
+     "source": "modeled: GDP ÷ 8k–25k Rubars/capita",
+     "confidence": "low",
+     "note": "Simulated seed only; GM tracks births/migration/refugees from here"
+    },
+    "treasuryBandRubars": {
+     "value": [
+      20000000,
+      80000000
+     ],
+     "visibility": "private",
+     "source": "modeled band 2–8% of GDP; exact is owner+GM only",
+     "confidence": "low"
+    },
+    "annualRevenueBandRubars": {
+     "value": [
+      80000000,
+      180000000
+     ],
+     "visibility": "reported",
+     "source": "modeled tax take 8–18% of GDP",
+     "confidence": "low"
+    },
+    "debtBandRubars": {
+     "value": [
+      0,
+      350000000
+     ],
+     "visibility": "private",
+     "source": "modeled ceiling 35% of GDP; exact debt/defaults adjudicated in play",
+     "confidence": "low",
+     "note": "Default is a public event when it happens"
+    },
+    "creditRating": {
+     "value": "A",
+     "visibility": "reported",
+     "source": "modeled from scale + recorded stability/legitimacy",
+     "confidence": "low"
+    },
+    "defaultRisk": {
+     "value": "low",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": 44.1,
+     "visibility": "fog",
+     "source": "modeled from GDP scale; true strength is fog",
+     "confidence": "low",
+     "note": "Destroyed Checkmate building in SY389.94 crisis — coercive capacity demonstrated"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Destroyed Checkmate building in SY389.94 crisis — coercive capacity demonstrated"
+    },
+    "legitimacy": {
+     "value": "electoral",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "stable",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": "Mayoral (elected SY392.42)",
+     "visibility": "public",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "ruler": {
+     "value": "Mayor Marcus Devereaux (elected SY392.42; later terms unrecorded)",
+     "visibility": "reported",
+     "source": "chronology record (dated)",
+     "confidence": "medium"
+    },
+    "foundedSY": {
+     "value": 378,
+     "visibility": "public",
+     "source": "chronology founding/split record",
+     "confidence": "medium"
+    },
+    "urStatus": {
+     "value": "Founding member; NETO member (SY409.61)",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": [
+      "computing (Checkmate)",
+      "tech empires"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium",
+     "note": "Only evidenced goods listed; absence = unrecorded, not none"
+    },
+    "internalFactions": {
+     "value": [
+      "sustainability bloc",
+      "tech-hub bloc",
+      "accessibility bloc",
+      "Thorne interests"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium"
+    },
+    "techAdoption": {
+     "value": "high",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.7,
+      "communal": 0.4,
+      "tradition": 0.3,
+      "openness": 0.6,
+      "militarism": 0.5,
+      "leisure": 0.3
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": "Cavaliers",
+     "visibility": "public",
+     "source": "RFL record (mirrored, never invented)",
+     "confidence": "high"
+    },
+    "rflTitles": {
+     "value": 1,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 59.1,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 16,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 14,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 409.61,
+      "title": "NETO + Rubar"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.7,
+    "communal": 0.4,
+    "tradition": 0.3,
+    "openness": 0.6,
+    "militarism": 0.5,
+    "leisure": 0.3
+   }
+  },
+  {
+   "id": "turtle-shores",
+   "name": "Turtle Shores",
+   "region": "Exclusive oceanfront retreat; quietest, safest city",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": 600000000,
+    "team": "Trailblazers",
+    "titles": 1,
+    "stability": "stable (quietest/safest per record)",
+    "creditRating": "A",
+    "vibrancy": 46.6
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": 600000000,
+     "visibility": "reported",
+     "source": "GDP snapshot ~SY395 (chronology App. D)",
+     "confidence": "medium",
+     "note": "Pre-collapse snapshot; current GDP is fog until re-surveyed/researched"
+    },
+    "gdpSharePct": {
+     "value": 5.46,
+     "visibility": "reported",
+     "source": "derived from snapshot",
+     "confidence": "medium"
+    },
+    "populationSimulatedRange": {
+     "value": [
+      24000,
+      75000
+     ],
+     "visibility": "reported",
+     "source": "modeled: GDP ÷ 8k–25k Rubars/capita",
+     "confidence": "low",
+     "note": "Simulated seed only; GM tracks births/migration/refugees from here"
+    },
+    "treasuryBandRubars": {
+     "value": [
+      12000000,
+      48000000
+     ],
+     "visibility": "private",
+     "source": "modeled band 2–8% of GDP; exact is owner+GM only",
+     "confidence": "low"
+    },
+    "annualRevenueBandRubars": {
+     "value": [
+      48000000,
+      108000000
+     ],
+     "visibility": "reported",
+     "source": "modeled tax take 8–18% of GDP",
+     "confidence": "low"
+    },
+    "debtBandRubars": {
+     "value": [
+      0,
+      210000000
+     ],
+     "visibility": "private",
+     "source": "modeled ceiling 35% of GDP; exact debt/defaults adjudicated in play",
+     "confidence": "low",
+     "note": "Default is a public event when it happens"
+    },
+    "creditRating": {
+     "value": "A",
+     "visibility": "reported",
+     "source": "modeled from scale + recorded stability/legitimacy",
+     "confidence": "low"
+    },
+    "defaultRisk": {
+     "value": "low",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": 39.3,
+     "visibility": "fog",
+     "source": "modeled from GDP scale; true strength is fog",
+     "confidence": "low",
+     "note": "Sheltered refugees SY385.6; no recorded campaigns"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Sheltered refugees SY385.6; no recorded campaigns"
+    },
+    "legitimacy": {
+     "value": "unrecorded",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "stable (quietest/safest per record)",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": "Mayoral (founded by Mayor Wesley)",
+     "visibility": "public",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "ruler": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Current ruler unrecorded"
+    },
+    "foundedSY": {
+     "value": 2,
+     "visibility": "public",
+     "source": "chronology founding/split record",
+     "confidence": "medium"
+    },
+    "urStatus": {
+     "value": "Founding member; Security Council permanent",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": [
+      "luxury villas / retreat services",
+      "Bay Area market + pier (planned)"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium",
+     "note": "Only evidenced goods listed; absence = unrecorded, not none"
+    },
+    "internalFactions": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Internal politics unrecorded — research/espionage reveals"
+    },
+    "techAdoption": {
+     "value": "high",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.2,
+      "communal": 0.3,
+      "tradition": 0.5,
+      "openness": 0.3,
+      "militarism": 0.2,
+      "leisure": 0.95
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": "Trailblazers",
+     "visibility": "public",
+     "source": "RFL record (mirrored, never invented)",
+     "confidence": "high"
+    },
+    "rflTitles": {
+     "value": 1,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 46.6,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 9,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 11,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 395,
+      "title": "Realm GDP estimated at 11 billion Rubars"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.2,
+    "communal": 0.3,
+    "tradition": 0.5,
+    "openness": 0.3,
+    "militarism": 0.2,
+    "leisure": 0.95
+   }
+  },
+  {
+   "id": "coronado-springs",
+   "name": "Coronado Springs",
+   "region": "Western mountain valley; agricultural, communal, tradition-bound",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": 500000000,
+    "team": "Conquistadors",
+    "titles": 3,
+    "stability": "strained",
+    "creditRating": "B",
+    "vibrancy": 64.2
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": 500000000,
+     "visibility": "reported",
+     "source": "GDP snapshot ~SY395 (chronology App. D)",
+     "confidence": "medium",
+     "note": "Pre-collapse snapshot; current GDP is fog until re-surveyed/researched"
+    },
+    "gdpSharePct": {
+     "value": 4.55,
+     "visibility": "reported",
+     "source": "derived from snapshot",
+     "confidence": "medium"
+    },
+    "populationSimulatedRange": {
+     "value": [
+      20000,
+      62500
+     ],
+     "visibility": "reported",
+     "source": "modeled: GDP ÷ 8k–25k Rubars/capita",
+     "confidence": "low",
+     "note": "Simulated seed only; GM tracks births/migration/refugees from here"
+    },
+    "treasuryBandRubars": {
+     "value": [
+      10000000,
+      40000000
+     ],
+     "visibility": "private",
+     "source": "modeled band 2–8% of GDP; exact is owner+GM only",
+     "confidence": "low"
+    },
+    "annualRevenueBandRubars": {
+     "value": [
+      40000000,
+      90000000
+     ],
+     "visibility": "reported",
+     "source": "modeled tax take 8–18% of GDP",
+     "confidence": "low"
+    },
+    "debtBandRubars": {
+     "value": [
+      0,
+      175000000
+     ],
+     "visibility": "private",
+     "source": "modeled ceiling 35% of GDP; exact debt/defaults adjudicated in play",
+     "confidence": "low",
+     "note": "Default is a public event when it happens"
+    },
+    "creditRating": {
+     "value": "B",
+     "visibility": "reported",
+     "source": "modeled from scale + recorded stability/legitimacy",
+     "confidence": "low"
+    },
+    "defaultRisk": {
+     "value": "high",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": 37.6,
+     "visibility": "fog",
+     "source": "modeled from GDP scale; true strength is fog",
+     "confidence": "low",
+     "note": "Realm War belligerent vs Evan City (SY379–387)"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Realm War belligerent vs Evan City (SY379–387)"
+    },
+    "legitimacy": {
+     "value": "succession-open",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "strained",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": "Mayoral (succession open SY414)",
+     "visibility": "public",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "ruler": {
+     "value": "Vacant/contested — Keaton Johnson stepped down ~SY414, Raylan Cormack frontrunner",
+     "visibility": "reported",
+     "source": "chronology record (dated)",
+     "confidence": "medium"
+    },
+    "foundedSY": {
+     "value": 1,
+     "visibility": "public",
+     "source": "chronology founding/split record",
+     "confidence": "medium"
+    },
+    "urStatus": {
+     "value": "Founding member; Security Council permanent",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": [
+      "agriculture",
+      "merchant trade routes"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium",
+     "note": "Only evidenced goods listed; absence = unrecorded, not none"
+    },
+    "internalFactions": {
+     "value": [
+      "tradition-bound council",
+      "merchant-trader interest (Cormack)"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium"
+    },
+    "techAdoption": {
+     "value": "high",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.6,
+      "communal": 0.7,
+      "tradition": 0.9,
+      "openness": 0.3,
+      "militarism": 0.5,
+      "leisure": 0.3
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": "Conquistadors",
+     "visibility": "public",
+     "source": "RFL record (mirrored, never invented)",
+     "confidence": "high"
+    },
+    "rflTitles": {
+     "value": 3,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 64.2,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 20,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 27,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 414,
+      "title": "Keaton Johnson steps down as Coronado Springs mayor"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.6,
+    "communal": 0.7,
+    "tradition": 0.9,
+    "openness": 0.3,
+    "militarism": 0.5,
+    "leisure": 0.3
+   }
+  },
+  {
+   "id": "heterostine",
+   "name": "Heterostine",
+   "region": "H-Town Tribune is its state paper (SY394.06)",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": 400000000,
+    "team": null,
+    "titles": 0,
+    "stability": "unrecorded",
+    "creditRating": "BBB",
+    "vibrancy": 34.5
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": 400000000,
+     "visibility": "reported",
+     "source": "GDP snapshot ~SY395 (chronology App. D)",
+     "confidence": "medium",
+     "note": "Pre-collapse snapshot; current GDP is fog until re-surveyed/researched"
+    },
+    "gdpSharePct": {
+     "value": 3.64,
+     "visibility": "reported",
+     "source": "derived from snapshot",
+     "confidence": "medium"
+    },
+    "populationSimulatedRange": {
+     "value": [
+      16000,
+      50000
+     ],
+     "visibility": "reported",
+     "source": "modeled: GDP ÷ 8k–25k Rubars/capita",
+     "confidence": "low",
+     "note": "Simulated seed only; GM tracks births/migration/refugees from here"
+    },
+    "treasuryBandRubars": {
+     "value": [
+      8000000,
+      32000000
+     ],
+     "visibility": "private",
+     "source": "modeled band 2–8% of GDP; exact is owner+GM only",
+     "confidence": "low"
+    },
+    "annualRevenueBandRubars": {
+     "value": [
+      32000000,
+      72000000
+     ],
+     "visibility": "reported",
+     "source": "modeled tax take 8–18% of GDP",
+     "confidence": "low"
+    },
+    "debtBandRubars": {
+     "value": [
+      0,
+      140000000
+     ],
+     "visibility": "private",
+     "source": "modeled ceiling 35% of GDP; exact debt/defaults adjudicated in play",
+     "confidence": "low",
+     "note": "Default is a public event when it happens"
+    },
+    "creditRating": {
+     "value": "BBB",
+     "visibility": "reported",
+     "source": "modeled from scale + recorded stability/legitimacy",
+     "confidence": "low"
+    },
+    "defaultRisk": {
+     "value": "moderate",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": 35.5,
+     "visibility": "fog",
+     "source": "modeled from GDP scale; true strength is fog",
+     "confidence": "low"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Unrecorded; espionage/research fills this"
+    },
+    "legitimacy": {
+     "value": "imperial-claim",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "unrecorded",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": "Empire (Emperor Josh, recorded SY394.06)",
+     "visibility": "public",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "ruler": {
+     "value": "Emperor Josh (recorded SY394.06)",
+     "visibility": "reported",
+     "source": "chronology record (dated)",
+     "confidence": "medium"
+    },
+    "foundedSY": {
+     "value": null,
+     "visibility": "public",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "urStatus": {
+     "value": "Backed Cascadia, calls Wythria illegitimate (SY400.15)",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": [
+      "state press"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium",
+     "note": "Only evidenced goods listed; absence = unrecorded, not none"
+    },
+    "internalFactions": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Internal politics unrecorded — research/espionage reveals"
+    },
+    "techAdoption": {
+     "value": "high",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.6,
+      "communal": 0.4,
+      "tradition": 0.8,
+      "openness": 0.2,
+      "militarism": 0.6,
+      "leisure": 0.3
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": null,
+     "visibility": "public",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded RFL team"
+    },
+    "rflTitles": {
+     "value": 0,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 34.5,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 3,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 5,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 400.15,
+      "title": "Heterostine backs Cascadia"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.6,
+    "communal": 0.4,
+    "tradition": 0.8,
+    "openness": 0.2,
+    "militarism": 0.6,
+    "leisure": 0.3
+   }
+  },
+  {
+   "id": "kelpington",
+   "name": "Kelpington",
+   "region": "Coastal kelp-energy cooperative planted by Evan City",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": 300000000,
+    "team": "Corals",
+    "titles": 2,
+    "stability": "strained (unrest SY402.27)",
+    "creditRating": "BB",
+    "vibrancy": 62.8
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": 300000000,
+     "visibility": "reported",
+     "source": "GDP snapshot ~SY395 (chronology App. D)",
+     "confidence": "medium",
+     "note": "Pre-collapse snapshot; current GDP is fog until re-surveyed/researched"
+    },
+    "gdpSharePct": {
+     "value": 2.73,
+     "visibility": "reported",
+     "source": "derived from snapshot",
+     "confidence": "medium"
+    },
+    "populationSimulatedRange": {
+     "value": [
+      12000,
+      37500
+     ],
+     "visibility": "reported",
+     "source": "modeled: GDP ÷ 8k–25k Rubars/capita",
+     "confidence": "low",
+     "note": "Simulated seed only; GM tracks births/migration/refugees from here"
+    },
+    "treasuryBandRubars": {
+     "value": [
+      6000000,
+      24000000
+     ],
+     "visibility": "private",
+     "source": "modeled band 2–8% of GDP; exact is owner+GM only",
+     "confidence": "low"
+    },
+    "annualRevenueBandRubars": {
+     "value": [
+      24000000,
+      54000000
+     ],
+     "visibility": "reported",
+     "source": "modeled tax take 8–18% of GDP",
+     "confidence": "low"
+    },
+    "debtBandRubars": {
+     "value": [
+      0,
+      105000000
+     ],
+     "visibility": "private",
+     "source": "modeled ceiling 35% of GDP; exact debt/defaults adjudicated in play",
+     "confidence": "low",
+     "note": "Default is a public event when it happens"
+    },
+    "creditRating": {
+     "value": "BB",
+     "visibility": "reported",
+     "source": "modeled from scale + recorded stability/legitimacy",
+     "confidence": "low"
+    },
+    "defaultRisk": {
+     "value": "elevated",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": 32.8,
+     "visibility": "fog",
+     "source": "modeled from GDP scale; true strength is fog",
+     "confidence": "low",
+     "note": "Nationalized/seized Checkmate branch SY389.94"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Nationalized/seized Checkmate branch SY389.94"
+    },
+    "legitimacy": {
+     "value": "contested",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "strained (unrest SY402.27)",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": "Worker cooperative origin; later corporatized boom",
+     "visibility": "public",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "ruler": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Current ruler unrecorded"
+    },
+    "foundedSY": {
+     "value": 378.6,
+     "visibility": "public",
+     "source": "chronology founding/split record",
+     "confidence": "medium"
+    },
+    "urStatus": {
+     "value": "Founding member; Security Council permanent",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": [
+      "kelp energy",
+      "Kelmarks currency",
+      "kelp factory administration"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium",
+     "note": "Only evidenced goods listed; absence = unrecorded, not none"
+    },
+    "internalFactions": {
+     "value": [
+      "worker-cooperative origin",
+      "Keaton corporations",
+      "Corals ownership interest"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium"
+    },
+    "techAdoption": {
+     "value": "high",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.7,
+      "communal": 0.7,
+      "tradition": 0.3,
+      "openness": 0.5,
+      "militarism": 0.4,
+      "leisure": 0.4
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": "Corals",
+     "visibility": "public",
+     "source": "RFL record (mirrored, never invented)",
+     "confidence": "high"
+    },
+    "rflTitles": {
+     "value": 2,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 62.8,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 21,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 38,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 415,
+      "title": "How to read this timeline — years, founders, and the feed"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.7,
+    "communal": 0.7,
+    "tradition": 0.3,
+    "openness": 0.5,
+    "militarism": 0.4,
+    "leisure": 0.4
+   }
+  },
+  {
+   "id": "homosrael",
+   "name": "Homosrael",
+   "region": "Small state; Homossad intelligence service recorded",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": 80000000,
+    "team": null,
+    "titles": 0,
+    "stability": "unrecorded",
+    "creditRating": "B",
+    "vibrancy": 22.7
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": 80000000,
+     "visibility": "reported",
+     "source": "GDP snapshot ~SY395 (chronology App. D)",
+     "confidence": "medium",
+     "note": "Pre-collapse snapshot; current GDP is fog until re-surveyed/researched"
+    },
+    "gdpSharePct": {
+     "value": 0.73,
+     "visibility": "reported",
+     "source": "derived from snapshot",
+     "confidence": "medium"
+    },
+    "populationSimulatedRange": {
+     "value": [
+      3200,
+      10000
+     ],
+     "visibility": "reported",
+     "source": "modeled: GDP ÷ 8k–25k Rubars/capita",
+     "confidence": "low",
+     "note": "Simulated seed only; GM tracks births/migration/refugees from here"
+    },
+    "treasuryBandRubars": {
+     "value": [
+      1600000,
+      6400000
+     ],
+     "visibility": "private",
+     "source": "modeled band 2–8% of GDP; exact is owner+GM only",
+     "confidence": "low"
+    },
+    "annualRevenueBandRubars": {
+     "value": [
+      6400000,
+      14400000
+     ],
+     "visibility": "reported",
+     "source": "modeled tax take 8–18% of GDP",
+     "confidence": "low"
+    },
+    "debtBandRubars": {
+     "value": [
+      0,
+      28000000
+     ],
+     "visibility": "private",
+     "source": "modeled ceiling 35% of GDP; exact debt/defaults adjudicated in play",
+     "confidence": "low",
+     "note": "Default is a public event when it happens"
+    },
+    "creditRating": {
+     "value": "B",
+     "visibility": "reported",
+     "source": "modeled from scale + recorded stability/legitimacy",
+     "confidence": "low"
+    },
+    "defaultRisk": {
+     "value": "high",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": 21,
+     "visibility": "fog",
+     "source": "modeled from GDP scale; true strength is fog",
+     "confidence": "low",
+     "note": "Covert-action reputation (leaked orchestration)"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Covert-action reputation (leaked orchestration)"
+    },
+    "legitimacy": {
+     "value": "contested (orchestration/buy-offs leaked SY400.73)",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "unrecorded",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": null,
+     "visibility": "public",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "ruler": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Current ruler unrecorded"
+    },
+    "foundedSY": {
+     "value": null,
+     "visibility": "public",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "urStatus": {
+     "value": "General Assembly lobbying SY393.97 (unanswered)",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No evidenced commodity record"
+    },
+    "internalFactions": {
+     "value": [
+      "Homossad"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium"
+    },
+    "techAdoption": {
+     "value": "medium",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.6,
+      "communal": 0.5,
+      "tradition": 0.6,
+      "openness": 0.3,
+      "militarism": 0.7,
+      "leisure": 0.3
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": null,
+     "visibility": "public",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded RFL team"
+    },
+    "rflTitles": {
+     "value": 0,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 22.7,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 3,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 5,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 400.73,
+      "title": "Mayor Stein breaks with Homosrael"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.6,
+    "communal": 0.5,
+    "tradition": 0.6,
+    "openness": 0.3,
+    "militarism": 0.7,
+    "leisure": 0.3
+   }
+  },
+  {
+   "id": "birch-springs",
+   "name": "Birch Springs",
+   "region": "Western mountain retreat, vacation haven (Evan City planners)",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": 50000000,
+    "team": "Bobcats",
+    "titles": 0,
+    "stability": "stable (beloved haven per record)",
+    "creditRating": "BBB",
+    "vibrancy": 23.5
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": 50000000,
+     "visibility": "reported",
+     "source": "GDP snapshot ~SY395 (chronology App. D)",
+     "confidence": "medium",
+     "note": "Pre-collapse snapshot; current GDP is fog until re-surveyed/researched"
+    },
+    "gdpSharePct": {
+     "value": 0.46,
+     "visibility": "reported",
+     "source": "derived from snapshot",
+     "confidence": "medium"
+    },
+    "populationSimulatedRange": {
+     "value": [
+      2000,
+      6250
+     ],
+     "visibility": "reported",
+     "source": "modeled: GDP ÷ 8k–25k Rubars/capita",
+     "confidence": "low",
+     "note": "Simulated seed only; GM tracks births/migration/refugees from here"
+    },
+    "treasuryBandRubars": {
+     "value": [
+      1000000,
+      4000000
+     ],
+     "visibility": "private",
+     "source": "modeled band 2–8% of GDP; exact is owner+GM only",
+     "confidence": "low"
+    },
+    "annualRevenueBandRubars": {
+     "value": [
+      4000000,
+      9000000
+     ],
+     "visibility": "reported",
+     "source": "modeled tax take 8–18% of GDP",
+     "confidence": "low"
+    },
+    "debtBandRubars": {
+     "value": [
+      0,
+      17500000
+     ],
+     "visibility": "private",
+     "source": "modeled ceiling 35% of GDP; exact debt/defaults adjudicated in play",
+     "confidence": "low",
+     "note": "Default is a public event when it happens"
+    },
+    "creditRating": {
+     "value": "BBB",
+     "visibility": "reported",
+     "source": "modeled from scale + recorded stability/legitimacy",
+     "confidence": "low"
+    },
+    "defaultRisk": {
+     "value": "moderate",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": 17.1,
+     "visibility": "fog",
+     "source": "modeled from GDP scale; true strength is fog",
+     "confidence": "low",
+     "note": "Joined Evan City side SY385.6"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Joined Evan City side SY385.6"
+    },
+    "legitimacy": {
+     "value": "unrecorded",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "stable (beloved haven per record)",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": null,
+     "visibility": "public",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "ruler": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Current ruler unrecorded"
+    },
+    "foundedSY": {
+     "value": 379.3,
+     "visibility": "public",
+     "source": "chronology founding/split record",
+     "confidence": "medium"
+    },
+    "urStatus": {
+     "value": "Founding member",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": [
+      "vacation retreat services"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium",
+     "note": "Only evidenced goods listed; absence = unrecorded, not none"
+    },
+    "internalFactions": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Internal politics unrecorded — research/espionage reveals"
+    },
+    "techAdoption": {
+     "value": "medium",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.3,
+      "communal": 0.6,
+      "tradition": 0.5,
+      "openness": 0.6,
+      "militarism": 0.2,
+      "leisure": 0.8
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": "Bobcats",
+     "visibility": "public",
+     "source": "RFL record (mirrored, never invented)",
+     "confidence": "high"
+    },
+    "rflTitles": {
+     "value": 0,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 23.5,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 6,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 7,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 395.1,
+      "title": "Small-state GDP tail"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.3,
+    "communal": 0.6,
+    "tradition": 0.5,
+    "openness": 0.6,
+    "militarism": 0.2,
+    "leisure": 0.8
+   }
+  },
+  {
+   "id": "pig-kingdom",
+   "name": "Pig Kingdom (United)",
+   "region": "Nether colonies origin; caste decrees in ancient strand",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": 33000000,
+    "team": "Hogs",
+    "titles": 0,
+    "stability": "unrecorded",
+    "creditRating": "B",
+    "vibrancy": 22.4
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": 33000000,
+     "visibility": "reported",
+     "source": "GDP snapshot ~SY395 (chronology App. D)",
+     "confidence": "medium",
+     "note": "Pre-collapse snapshot; current GDP is fog until re-surveyed/researched"
+    },
+    "gdpSharePct": {
+     "value": 0.3,
+     "visibility": "reported",
+     "source": "derived from snapshot",
+     "confidence": "medium"
+    },
+    "populationSimulatedRange": {
+     "value": [
+      1320,
+      4125
+     ],
+     "visibility": "reported",
+     "source": "modeled: GDP ÷ 8k–25k Rubars/capita",
+     "confidence": "low",
+     "note": "Simulated seed only; GM tracks births/migration/refugees from here"
+    },
+    "treasuryBandRubars": {
+     "value": [
+      660000,
+      2640000
+     ],
+     "visibility": "private",
+     "source": "modeled band 2–8% of GDP; exact is owner+GM only",
+     "confidence": "low"
+    },
+    "annualRevenueBandRubars": {
+     "value": [
+      2640000,
+      5940000
+     ],
+     "visibility": "reported",
+     "source": "modeled tax take 8–18% of GDP",
+     "confidence": "low"
+    },
+    "debtBandRubars": {
+     "value": [
+      0,
+      11550000
+     ],
+     "visibility": "private",
+     "source": "modeled ceiling 35% of GDP; exact debt/defaults adjudicated in play",
+     "confidence": "low",
+     "note": "Default is a public event when it happens"
+    },
+    "creditRating": {
+     "value": "B",
+     "visibility": "reported",
+     "source": "modeled from scale + recorded stability/legitimacy",
+     "confidence": "low"
+    },
+    "defaultRisk": {
+     "value": "high",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": 13.9,
+     "visibility": "fog",
+     "source": "modeled from GDP scale; true strength is fog",
+     "confidence": "low",
+     "note": "Ancient military extermination campaigns (SY336 strand)"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Ancient military extermination campaigns (SY336 strand)"
+    },
+    "legitimacy": {
+     "value": "dynastic",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "unrecorded",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": "Monarchy (King Swineheart strand, Blazemburg Years unpinned)",
+     "visibility": "public",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "ruler": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Current ruler unrecorded"
+    },
+    "foundedSY": {
+     "value": null,
+     "visibility": "public",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "urStatus": {
+     "value": "Founding member (United Pig Kingdom)",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No evidenced commodity record"
+    },
+    "internalFactions": {
+     "value": [
+      "Hoglin ruling caste (ancient)",
+      "Pig administrative caste (ancient)"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium"
+    },
+    "techAdoption": {
+     "value": "medium",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.6,
+      "communal": 0.4,
+      "tradition": 0.9,
+      "openness": 0.2,
+      "militarism": 0.8,
+      "leisure": 0.2
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": "Hogs",
+     "visibility": "public",
+     "source": "RFL record (mirrored, never invented)",
+     "confidence": "high"
+    },
+    "rflTitles": {
+     "value": 0,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 22.4,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 8,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 6,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 395.1,
+      "title": "Small-state GDP tail"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.6,
+    "communal": 0.4,
+    "tradition": 0.9,
+    "openness": 0.2,
+    "militarism": 0.8,
+    "leisure": 0.2
+   }
+  },
+  {
+   "id": "wythria",
+   "name": "Wythria",
+   "region": "Winter Region",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": 12000000,
+    "team": "Archangels",
+    "titles": 0,
+    "stability": "unrecorded",
+    "creditRating": "CCC",
+    "vibrancy": 13.2
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": 12000000,
+     "visibility": "reported",
+     "source": "GDP snapshot ~SY395 (chronology App. D)",
+     "confidence": "medium",
+     "note": "Pre-collapse snapshot; current GDP is fog until re-surveyed/researched"
+    },
+    "gdpSharePct": {
+     "value": 0.11,
+     "visibility": "reported",
+     "source": "derived from snapshot",
+     "confidence": "medium"
+    },
+    "populationSimulatedRange": {
+     "value": [
+      480,
+      1500
+     ],
+     "visibility": "reported",
+     "source": "modeled: GDP ÷ 8k–25k Rubars/capita",
+     "confidence": "low",
+     "note": "Simulated seed only; GM tracks births/migration/refugees from here"
+    },
+    "treasuryBandRubars": {
+     "value": [
+      240000,
+      960000
+     ],
+     "visibility": "private",
+     "source": "modeled band 2–8% of GDP; exact is owner+GM only",
+     "confidence": "low"
+    },
+    "annualRevenueBandRubars": {
+     "value": [
+      960000,
+      2160000
+     ],
+     "visibility": "reported",
+     "source": "modeled tax take 8–18% of GDP",
+     "confidence": "low"
+    },
+    "debtBandRubars": {
+     "value": [
+      0,
+      4200000
+     ],
+     "visibility": "private",
+     "source": "modeled ceiling 35% of GDP; exact debt/defaults adjudicated in play",
+     "confidence": "low",
+     "note": "Default is a public event when it happens"
+    },
+    "creditRating": {
+     "value": "CCC",
+     "visibility": "reported",
+     "source": "modeled from scale + recorded stability/legitimacy",
+     "confidence": "low"
+    },
+    "defaultRisk": {
+     "value": "high",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": 7.5,
+     "visibility": "fog",
+     "source": "modeled from GDP scale; true strength is fog",
+     "confidence": "low"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Unrecorded; espionage/research fills this"
+    },
+    "legitimacy": {
+     "value": "disputed",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "unrecorded",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": null,
+     "visibility": "public",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "ruler": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Current ruler unrecorded"
+    },
+    "foundedSY": {
+     "value": null,
+     "visibility": "public",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "urStatus": {
+     "value": "General Assembly lobbying SY393.97; legitimacy disputed by Heterostine",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No evidenced commodity record"
+    },
+    "internalFactions": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Internal politics unrecorded — research/espionage reveals"
+    },
+    "techAdoption": {
+     "value": "medium",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.6,
+      "communal": 0.5,
+      "tradition": 0.6,
+      "openness": 0.4,
+      "militarism": 0.4,
+      "leisure": 0.3
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": "Archangels",
+     "visibility": "public",
+     "source": "RFL record (mirrored, never invented)",
+     "confidence": "high"
+    },
+    "rflTitles": {
+     "value": 0,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 13.2,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 6,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 2,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 400.15,
+      "title": "Heterostine backs Cascadia"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.6,
+    "communal": 0.5,
+    "tradition": 0.6,
+    "openness": 0.4,
+    "militarism": 0.4,
+    "leisure": 0.3
+   }
+  },
+  {
+   "id": "smurf-village",
+   "name": "Smurf Village",
+   "region": "Neutral ground: two Peace Treaties signed here (SY312, Realm War)",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": 10000000,
+    "team": "Stingers",
+    "titles": 0,
+    "stability": "fragile (organized Smurf civilization effectively ceased ~SY410 per record)",
+    "creditRating": "CCC",
+    "vibrancy": 16.4
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": 10000000,
+     "visibility": "reported",
+     "source": "GDP snapshot ~SY395 (chronology App. D)",
+     "confidence": "medium",
+     "note": "Pre-collapse snapshot; current GDP is fog until re-surveyed/researched"
+    },
+    "gdpSharePct": {
+     "value": 0.09,
+     "visibility": "reported",
+     "source": "derived from snapshot",
+     "confidence": "medium"
+    },
+    "populationSimulatedRange": {
+     "value": [
+      400,
+      1250
+     ],
+     "visibility": "reported",
+     "source": "modeled: GDP ÷ 8k–25k Rubars/capita",
+     "confidence": "low",
+     "note": "Simulated seed only; GM tracks births/migration/refugees from here"
+    },
+    "treasuryBandRubars": {
+     "value": [
+      200000,
+      800000
+     ],
+     "visibility": "private",
+     "source": "modeled band 2–8% of GDP; exact is owner+GM only",
+     "confidence": "low"
+    },
+    "annualRevenueBandRubars": {
+     "value": [
+      800000,
+      1800000
+     ],
+     "visibility": "reported",
+     "source": "modeled tax take 8–18% of GDP",
+     "confidence": "low"
+    },
+    "debtBandRubars": {
+     "value": [
+      0,
+      3500000
+     ],
+     "visibility": "private",
+     "source": "modeled ceiling 35% of GDP; exact debt/defaults adjudicated in play",
+     "confidence": "low",
+     "note": "Default is a public event when it happens"
+    },
+    "creditRating": {
+     "value": "CCC",
+     "visibility": "reported",
+     "source": "modeled from scale + recorded stability/legitimacy",
+     "confidence": "low"
+    },
+    "defaultRisk": {
+     "value": "high",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": 6.6,
+     "visibility": "fog",
+     "source": "modeled from GDP scale; true strength is fog",
+     "confidence": "low"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Unrecorded; espionage/research fills this"
+    },
+    "legitimacy": {
+     "value": "communal",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "fragile (organized Smurf civilization effectively ceased ~SY410 per record)",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": "Clan/communal (clan warfare ended SY312 treaty)",
+     "visibility": "public",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "ruler": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Current ruler unrecorded"
+    },
+    "foundedSY": {
+     "value": null,
+     "visibility": "public",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "urStatus": {
+     "value": "Founding member",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": [
+      "Structure Block origin (SY379)",
+      "infrastructure/wainscoting labor"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium",
+     "note": "Only evidenced goods listed; absence = unrecorded, not none"
+    },
+    "internalFactions": {
+     "value": [
+      "Smurf clans"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium"
+    },
+    "techAdoption": {
+     "value": "medium",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.7,
+      "communal": 0.95,
+      "tradition": 0.6,
+      "openness": 0.5,
+      "militarism": 0.1,
+      "leisure": 0.4
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": "Stingers",
+     "visibility": "public",
+     "source": "RFL record (mirrored, never invented)",
+     "confidence": "high"
+    },
+    "rflTitles": {
+     "value": 0,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 16.4,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 9,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 4,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 395.1,
+      "title": "Small-state GDP tail"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.7,
+    "communal": 0.95,
+    "tradition": 0.6,
+    "openness": 0.5,
+    "militarism": 0.1,
+    "leisure": 0.4
+   }
+  },
+  {
+   "id": "nether-city",
+   "name": "Nether City",
+   "region": "Nether; exists before league founding ~SY365; Blazemburg offset unpinned",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": null,
+    "team": "Ghasts",
+    "titles": 1,
+    "stability": "unrecorded",
+    "creditRating": null,
+    "vibrancy": 26
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Blank/unrecorded in source — never invent (Nether rule)"
+    },
+    "gdpSharePct": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "populationSimulatedRange": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No GDP basis; population unrecorded"
+    },
+    "treasuryBandRubars": {
+     "value": null,
+     "visibility": "private",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "annualRevenueBandRubars": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "debtBandRubars": {
+     "value": null,
+     "visibility": "private",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "creditRating": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "defaultRisk": {
+     "value": "unknown",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Armed Evan City SY385.6"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Armed Evan City SY385.6"
+    },
+    "legitimacy": {
+     "value": "unrecorded",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "unrecorded",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": "Colonial administration origin (Pig Kingdom strand)",
+     "visibility": "public",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "ruler": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Current ruler unrecorded"
+    },
+    "foundedSY": {
+     "value": null,
+     "visibility": "public",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "urStatus": {
+     "value": "Founding member; Security Council seat lobbied SY393.97",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No evidenced commodity record"
+    },
+    "internalFactions": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Internal politics unrecorded — research/espionage reveals"
+    },
+    "techAdoption": {
+     "value": "unknown",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.6,
+      "communal": 0.3,
+      "tradition": 0.7,
+      "openness": 0.2,
+      "militarism": 0.7,
+      "leisure": 0.2
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": "Ghasts",
+     "visibility": "public",
+     "source": "RFL record (mirrored, never invented)",
+     "confidence": "high"
+    },
+    "rflTitles": {
+     "value": 1,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 26,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 16,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 9,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 400.73,
+      "title": "Mayor Stein breaks with Homosrael"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.6,
+    "communal": 0.3,
+    "tradition": 0.7,
+    "openness": 0.2,
+    "militarism": 0.7,
+    "leisure": 0.2
+   }
+  },
+  {
+   "id": "mos-eisley",
+   "name": "Mos Eisley",
+   "region": "Barren desert haven for rogues and free spirits",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": null,
+    "team": "Monkeys",
+    "titles": 3,
+    "stability": "volatile",
+    "creditRating": null,
+    "vibrancy": 22
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Blank/unrecorded in source — never invent (Nether rule)"
+    },
+    "gdpSharePct": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "populationSimulatedRange": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No GDP basis; population unrecorded"
+    },
+    "treasuryBandRubars": {
+     "value": null,
+     "visibility": "private",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "annualRevenueBandRubars": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "debtBandRubars": {
+     "value": null,
+     "visibility": "private",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "creditRating": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "defaultRisk": {
+     "value": "unknown",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Cartel covert capacity; Whisper-Drive monopoly (SY390)"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Cartel covert capacity; Whisper-Drive monopoly (SY390)"
+    },
+    "legitimacy": {
+     "value": "none-by-design",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "volatile",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": "None — no mayor, council, or charter (pure individualism)",
+     "visibility": "public",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "ruler": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Current ruler unrecorded"
+    },
+    "foundedSY": {
+     "value": 2.2,
+     "visibility": "public",
+     "source": "chronology founding/split record",
+     "confidence": "medium"
+    },
+    "urStatus": {
+     "value": "Founding member",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": [
+      "smuggling / information (Cartel)",
+      "Yeet Games arenas"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium",
+     "note": "Only evidenced goods listed; absence = unrecorded, not none"
+    },
+    "internalFactions": {
+     "value": [
+      "Mos Eisley Cartel"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium"
+    },
+    "techAdoption": {
+     "value": "unknown",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.4,
+      "communal": 0.1,
+      "tradition": 0.2,
+      "openness": 0.8,
+      "militarism": 0.5,
+      "leisure": 0.7
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": "Monkeys",
+     "visibility": "public",
+     "source": "RFL record (mirrored, never invented)",
+     "confidence": "high"
+    },
+    "rflTitles": {
+     "value": 3,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 22,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 12,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 11,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 409.52,
+      "title": "Cassian Vance's confession"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.4,
+    "communal": 0.1,
+    "tradition": 0.2,
+    "openness": 0.8,
+    "militarism": 0.5,
+    "leisure": 0.7
+   }
+  },
+  {
+   "id": "h-town",
+   "name": "H-Town",
+   "region": "H-Town Tribune / Heterostine state paper link recorded; GDP unrecorded",
+   "control": "unassigned",
+   "npcStaticWhileUnassigned": true,
+   "simple": {
+    "gdpRubars": null,
+    "team": "Samurais",
+    "titles": 0,
+    "stability": "unrecorded",
+    "creditRating": null,
+    "vibrancy": 14
+   },
+   "stats": {
+    "gdpRubars": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Blank/unrecorded in source — never invent (Nether rule)"
+    },
+    "gdpSharePct": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "populationSimulatedRange": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No GDP basis; population unrecorded"
+    },
+    "treasuryBandRubars": {
+     "value": null,
+     "visibility": "private",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "annualRevenueBandRubars": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "debtBandRubars": {
+     "value": null,
+     "visibility": "private",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "creditRating": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "defaultRisk": {
+     "value": "unknown",
+     "visibility": "reported",
+     "source": "modeled with credit rating",
+     "confidence": "low"
+    },
+    "militaryIndex": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Agent implicated in SY400.79 assassination (slides)"
+    },
+    "militaryReadiness": {
+     "value": null,
+     "visibility": "fog",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Agent implicated in SY400.79 assassination (slides)"
+    },
+    "legitimacy": {
+     "value": "unrecorded",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "approval": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "No recorded polling except Cascadia SY387.75 (58.4% Census of Desire, historical)"
+    },
+    "stability": {
+     "value": "unrecorded",
+     "visibility": "reported",
+     "source": "chronology record",
+     "confidence": "medium"
+    },
+    "government": {
+     "value": null,
+     "visibility": "public",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "ruler": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Current ruler unrecorded"
+    },
+    "foundedSY": {
+     "value": null,
+     "visibility": "public",
+     "source": "unrecorded",
+     "confidence": "unknown"
+    },
+    "urStatus": {
+     "value": "Unrecorded",
+     "visibility": "public",
+     "source": "UR Charter SY391.52 + later record",
+     "confidence": "medium"
+    },
+    "commodities": {
+     "value": [
+      "press"
+     ],
+     "visibility": "reported",
+     "source": "evidenced in chronology",
+     "confidence": "medium",
+     "note": "Only evidenced goods listed; absence = unrecorded, not none"
+    },
+    "internalFactions": {
+     "value": null,
+     "visibility": "reported",
+     "source": "unrecorded",
+     "confidence": "unknown",
+     "note": "Internal politics unrecorded — research/espionage reveals"
+    },
+    "techAdoption": {
+     "value": "unknown",
+     "visibility": "reported",
+     "source": "modeled; tech level itself is realm-wide (see world.tech)",
+     "confidence": "low"
+    },
+    "cultureTraits": {
+     "value": {
+      "grind": 0.6,
+      "communal": 0.4,
+      "tradition": 0.5,
+      "openness": 0.4,
+      "militarism": 0.5,
+      "leisure": 0.4
+     },
+     "visibility": "reported",
+     "source": "modeled reading of recorded city character",
+     "confidence": "low",
+     "note": "grind/communal/tradition/openness/militarism/leisure 0..1"
+    },
+    "rflTeam": {
+     "value": "Samurais",
+     "visibility": "public",
+     "source": "RFL record (mirrored, never invented)",
+     "confidence": "high"
+    },
+    "rflTitles": {
+     "value": 0,
+     "visibility": "public",
+     "source": "Super Block record S1–S20 (SB18 disputed, SB20 uncrowned)",
+     "confidence": "high"
+    },
+    "vibrancyIndex": {
+     "value": 14,
+     "visibility": "public",
+     "source": "derived: GDP scale + chronology/feed activity",
+     "confidence": "low"
+    },
+    "eventMentions": {
+     "value": 4,
+     "visibility": "public",
+     "source": "master timeline (316 events)",
+     "confidence": "high"
+    },
+    "feedMentions": {
+     "value": 15,
+     "visibility": "public",
+     "source": "Instagram backfill (476 posts)",
+     "confidence": "high"
+    },
+    "latestRecordedEvent": {
+     "value": {
+      "sy": 400.79,
+      "title": "Marvin Luke Queen III assassination"
+     },
+     "visibility": "public",
+     "source": "master timeline",
+     "confidence": "high"
+    }
+   },
+   "culture": {
+    "grind": 0.6,
+    "communal": 0.4,
+    "tradition": 0.5,
+    "openness": 0.4,
+    "militarism": 0.5,
+    "leisure": 0.4
+   }
+  }
+ ],
+ "compatibility": {
+  "cowboy-city": {
+   "cascadia": 0.717,
+   "evan-city": 0.683,
+   "chess-city": 0.867,
+   "turtle-shores": 0.658,
+   "coronado-springs": 0.783,
+   "heterostine": 0.85,
+   "kelpington": 0.833,
+   "homosrael": 0.867,
+   "birch-springs": 0.7,
+   "pig-kingdom": 0.783,
+   "wythria": 0.867,
+   "smurf-village": 0.792,
+   "nether-city": 0.817,
+   "mos-eisley": 0.683,
+   "h-town": 0.9
+  },
+  "cascadia": {
+   "cowboy-city": 0.717,
+   "evan-city": 0.833,
+   "chess-city": 0.783,
+   "turtle-shores": 0.842,
+   "coronado-springs": 0.667,
+   "heterostine": 0.667,
+   "kelpington": 0.783,
+   "homosrael": 0.717,
+   "birch-springs": 0.917,
+   "pig-kingdom": 0.6,
+   "wythria": 0.783,
+   "smurf-village": 0.675,
+   "nether-city": 0.633,
+   "mos-eisley": 0.8,
+   "h-town": 0.783
+  },
+  "evan-city": {
+   "cowboy-city": 0.683,
+   "cascadia": 0.833,
+   "chess-city": 0.783,
+   "turtle-shores": 0.675,
+   "coronado-springs": 0.7,
+   "heterostine": 0.633,
+   "kelpington": 0.85,
+   "homosrael": 0.683,
+   "birch-springs": 0.817,
+   "pig-kingdom": 0.567,
+   "wythria": 0.75,
+   "smurf-village": 0.775,
+   "nether-city": 0.6,
+   "mos-eisley": 0.8,
+   "h-town": 0.75
+  },
+  "chess-city": {
+   "cowboy-city": 0.867,
+   "cascadia": 0.783,
+   "evan-city": 0.783,
+   "turtle-shores": 0.658,
+   "coronado-springs": 0.783,
+   "heterostine": 0.817,
+   "kelpington": 0.9,
+   "homosrael": 0.833,
+   "birch-springs": 0.733,
+   "pig-kingdom": 0.75,
+   "wythria": 0.867,
+   "smurf-village": 0.758,
+   "nether-city": 0.783,
+   "mos-eisley": 0.783,
+   "h-town": 0.9
+  },
+  "turtle-shores": {
+   "cowboy-city": 0.658,
+   "cascadia": 0.842,
+   "evan-city": 0.675,
+   "chess-city": 0.658,
+   "coronado-springs": 0.642,
+   "heterostine": 0.675,
+   "kelpington": 0.658,
+   "homosrael": 0.692,
+   "birch-springs": 0.858,
+   "pig-kingdom": 0.608,
+   "wythria": 0.725,
+   "smurf-village": 0.65,
+   "nether-city": 0.675,
+   "mos-eisley": 0.708,
+   "h-town": 0.758
+  },
+  "coronado-springs": {
+   "cowboy-city": 0.783,
+   "cascadia": 0.667,
+   "evan-city": 0.7,
+   "chess-city": 0.783,
+   "turtle-shores": 0.642,
+   "heterostine": 0.9,
+   "kelpington": 0.817,
+   "homosrael": 0.883,
+   "birch-springs": 0.683,
+   "pig-kingdom": 0.867,
+   "wythria": 0.883,
+   "smurf-village": 0.775,
+   "nether-city": 0.833,
+   "mos-eisley": 0.6,
+   "h-town": 0.85
+  },
+  "heterostine": {
+   "cowboy-city": 0.85,
+   "cascadia": 0.667,
+   "evan-city": 0.633,
+   "chess-city": 0.817,
+   "turtle-shores": 0.675,
+   "coronado-springs": 0.9,
+   "kelpington": 0.75,
+   "homosrael": 0.917,
+   "birch-springs": 0.65,
+   "pig-kingdom": 0.933,
+   "wythria": 0.883,
+   "smurf-village": 0.708,
+   "nether-city": 0.933,
+   "mos-eisley": 0.633,
+   "h-town": 0.883
+  },
+  "kelpington": {
+   "cowboy-city": 0.833,
+   "cascadia": 0.783,
+   "evan-city": 0.85,
+   "chess-city": 0.9,
+   "turtle-shores": 0.658,
+   "coronado-springs": 0.817,
+   "heterostine": 0.75,
+   "homosrael": 0.8,
+   "birch-springs": 0.767,
+   "pig-kingdom": 0.683,
+   "wythria": 0.867,
+   "smurf-village": 0.858,
+   "nether-city": 0.717,
+   "mos-eisley": 0.717,
+   "h-town": 0.867
+  },
+  "homosrael": {
+   "cowboy-city": 0.867,
+   "cascadia": 0.717,
+   "evan-city": 0.683,
+   "chess-city": 0.833,
+   "turtle-shores": 0.692,
+   "coronado-springs": 0.883,
+   "heterostine": 0.917,
+   "kelpington": 0.8,
+   "birch-springs": 0.7,
+   "pig-kingdom": 0.883,
+   "wythria": 0.933,
+   "smurf-village": 0.758,
+   "nether-city": 0.917,
+   "mos-eisley": 0.65,
+   "h-town": 0.9
+  },
+  "birch-springs": {
+   "cowboy-city": 0.7,
+   "cascadia": 0.917,
+   "evan-city": 0.817,
+   "chess-city": 0.733,
+   "turtle-shores": 0.858,
+   "coronado-springs": 0.683,
+   "heterostine": 0.65,
+   "kelpington": 0.767,
+   "homosrael": 0.7,
+   "pig-kingdom": 0.583,
+   "wythria": 0.767,
+   "smurf-village": 0.758,
+   "nether-city": 0.617,
+   "mos-eisley": 0.75,
+   "h-town": 0.767
+  },
+  "pig-kingdom": {
+   "cowboy-city": 0.783,
+   "cascadia": 0.6,
+   "evan-city": 0.567,
+   "chess-city": 0.75,
+   "turtle-shores": 0.608,
+   "coronado-springs": 0.867,
+   "heterostine": 0.933,
+   "kelpington": 0.683,
+   "homosrael": 0.883,
+   "birch-springs": 0.583,
+   "wythria": 0.817,
+   "smurf-village": 0.642,
+   "nether-city": 0.933,
+   "mos-eisley": 0.567,
+   "h-town": 0.817
+  },
+  "wythria": {
+   "cowboy-city": 0.867,
+   "cascadia": 0.783,
+   "evan-city": 0.75,
+   "chess-city": 0.867,
+   "turtle-shores": 0.725,
+   "coronado-springs": 0.883,
+   "heterostine": 0.883,
+   "kelpington": 0.867,
+   "homosrael": 0.933,
+   "birch-springs": 0.767,
+   "pig-kingdom": 0.817,
+   "smurf-village": 0.825,
+   "nether-city": 0.85,
+   "mos-eisley": 0.683,
+   "h-town": 0.933
+  },
+  "smurf-village": {
+   "cowboy-city": 0.792,
+   "cascadia": 0.675,
+   "evan-city": 0.775,
+   "chess-city": 0.758,
+   "turtle-shores": 0.65,
+   "coronado-springs": 0.775,
+   "heterostine": 0.708,
+   "kelpington": 0.858,
+   "homosrael": 0.758,
+   "birch-springs": 0.758,
+   "pig-kingdom": 0.642,
+   "wythria": 0.825,
+   "nether-city": 0.675,
+   "mos-eisley": 0.575,
+   "h-town": 0.792
+  },
+  "nether-city": {
+   "cowboy-city": 0.817,
+   "cascadia": 0.633,
+   "evan-city": 0.6,
+   "chess-city": 0.783,
+   "turtle-shores": 0.675,
+   "coronado-springs": 0.833,
+   "heterostine": 0.933,
+   "kelpington": 0.717,
+   "homosrael": 0.917,
+   "birch-springs": 0.617,
+   "pig-kingdom": 0.933,
+   "wythria": 0.85,
+   "smurf-village": 0.675,
+   "mos-eisley": 0.633,
+   "h-town": 0.85
+  },
+  "mos-eisley": {
+   "cowboy-city": 0.683,
+   "cascadia": 0.8,
+   "evan-city": 0.8,
+   "chess-city": 0.783,
+   "turtle-shores": 0.708,
+   "coronado-springs": 0.6,
+   "heterostine": 0.633,
+   "kelpington": 0.717,
+   "homosrael": 0.65,
+   "birch-springs": 0.75,
+   "pig-kingdom": 0.567,
+   "wythria": 0.683,
+   "smurf-village": 0.575,
+   "nether-city": 0.633,
+   "h-town": 0.75
+  },
+  "h-town": {
+   "cowboy-city": 0.9,
+   "cascadia": 0.783,
+   "evan-city": 0.75,
+   "chess-city": 0.9,
+   "turtle-shores": 0.758,
+   "coronado-springs": 0.85,
+   "heterostine": 0.883,
+   "kelpington": 0.867,
+   "homosrael": 0.9,
+   "birch-springs": 0.767,
+   "pig-kingdom": 0.817,
+   "wythria": 0.933,
+   "smurf-village": 0.792,
+   "nether-city": 0.85,
+   "mos-eisley": 0.75
+  }
+ },
+ "chatter": [
+  {
+   "cityId": "cowboy-city",
+   "text": "Market talk in Cowboy City: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "cowboy-city",
+   "text": "Someone's chalked the Creamers / Circle C Brothers fixtures by the notice board again — 1 title in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "cowboy-city",
+   "text": "Word is the city feels strained these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "cascadia",
+   "text": "Market talk in Cascadia: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "cascadia",
+   "text": "Someone's chalked the Cruisers (CJ City origin) fixtures by the notice board again — 2 titles in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "cascadia",
+   "text": "Word is the city feels fragile these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "evan-city",
+   "text": "Market talk in Evan City: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "evan-city",
+   "text": "Someone's chalked the Eddies fixtures by the notice board again — 0 titles in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "evan-city",
+   "text": "Word is the city feels stable these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "chess-city",
+   "text": "Market talk in Chess City: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "chess-city",
+   "text": "Someone's chalked the Cavaliers fixtures by the notice board again — 1 title in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "chess-city",
+   "text": "Word is the city feels stable these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "turtle-shores",
+   "text": "Market talk in Turtle Shores: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "turtle-shores",
+   "text": "Someone's chalked the Trailblazers fixtures by the notice board again — 1 title in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "turtle-shores",
+   "text": "Word is the city feels stable these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "coronado-springs",
+   "text": "Market talk in Coronado Springs: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "coronado-springs",
+   "text": "Someone's chalked the Conquistadors fixtures by the notice board again — 3 titles in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "coronado-springs",
+   "text": "Word is the city feels strained these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "heterostine",
+   "text": "Market talk in Heterostine: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "heterostine",
+   "text": "No home team to argue about in Heterostine; the realm's results still get read aloud.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "heterostine",
+   "text": "Word is the city feels unrecorded these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "kelpington",
+   "text": "Market talk in Kelpington: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "kelpington",
+   "text": "Someone's chalked the Corals fixtures by the notice board again — 2 titles in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "kelpington",
+   "text": "Word is the city feels strained these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "homosrael",
+   "text": "Market talk in Homosrael: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "homosrael",
+   "text": "No home team to argue about in Homosrael; the realm's results still get read aloud.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "homosrael",
+   "text": "Word is the city feels unrecorded these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "birch-springs",
+   "text": "Market talk in Birch Springs: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "birch-springs",
+   "text": "Someone's chalked the Bobcats fixtures by the notice board again — 0 titles in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "birch-springs",
+   "text": "Word is the city feels stable these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "pig-kingdom",
+   "text": "Market talk in Pig Kingdom (United): traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "pig-kingdom",
+   "text": "Someone's chalked the Hogs fixtures by the notice board again — 0 titles in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "pig-kingdom",
+   "text": "Word is the city feels unrecorded these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "wythria",
+   "text": "Market talk in Wythria: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "wythria",
+   "text": "Someone's chalked the Archangels fixtures by the notice board again — 0 titles in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "wythria",
+   "text": "Word is the city feels unrecorded these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "smurf-village",
+   "text": "Market talk in Smurf Village: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "smurf-village",
+   "text": "Someone's chalked the Stingers fixtures by the notice board again — 0 titles in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "smurf-village",
+   "text": "Word is the city feels fragile these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "nether-city",
+   "text": "Market talk in Nether City: nobody quotes an official GDP figure, and outsiders notice.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "nether-city",
+   "text": "Someone's chalked the Ghasts fixtures by the notice board again — 1 title in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "nether-city",
+   "text": "Word is the city feels unrecorded these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "mos-eisley",
+   "text": "Market talk in Mos Eisley: nobody quotes an official GDP figure, and outsiders notice.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "mos-eisley",
+   "text": "Someone's chalked the Monkeys fixtures by the notice board again — 3 titles in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "mos-eisley",
+   "text": "Word is the city feels volatile these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "h-town",
+   "text": "Market talk in H-Town: nobody quotes an official GDP figure, and outsiders notice.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "h-town",
+   "text": "Someone's chalked the Samurais fixtures by the notice board again — 0 titles in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "h-town",
+   "text": "Word is the city feels unrecorded these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  }
+ ]
+}
