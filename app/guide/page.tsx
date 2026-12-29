@@ -73,6 +73,7 @@ const ACTIONS: Action[] = [
   { name: "RFL: host watch parties / honor teams", category: "RFL (mirrored only)", visibility: "Public", effort: "Days", how: "Civic rituals around mirrored results: statues, renamed streets, holidays. These are sim actions with real approval/culture effects; the match itself is not simulated.", example: "“Declare a holiday for the Cavaliers' first title (SB15, 17–14 OT).”", stakes: "Honoring the wrong champion in a disputed season (SB18: Corals vs Creamers) is a diplomatic statement." },
   // Research
   { name: "Fund research", category: "Research", visibility: "Either", effort: "Years", how: "Pick a field — agriculture, medicine, engineering, navigation, the Gleam, Momentum — fund scholars, wait. Breakthroughs are rolled against funding and time; most progress is incremental, occasionally it isn't.", example: "“Fund physicians to study the Gleam; publish findings openly.”", stakes: "The Gleam epidemic shaped ancient Cascadia. Knowledge can save a city or arm a rival if it leaks." },
+  { name: "Paid market research", category: "Research", visibility: "Secret", effort: "Days–weeks", how: "Commission any research for a Rubar price — market size, prices, demand, rivals, feasibility of a venture. The GM/fabric runs it, quotes the price before work begins, and delivers the report privately to the buyer; it stays private unless you choose to share it (marking the action public shares it).", example: "“Commission market research on kelp prices and demand in Turtle Shores; quote me in Rubars.” (secret)", stakes: "You pay for knowledge others don't have — and a leaked report tells rivals exactly what you're planning." },
   { name: "Expedition / exploration", category: "Research", visibility: "Either", effort: "Months–years", how: "Send ships, surveyors, or delvers: map coasts, find resources, recover relics. The GM rolls weather, encounters, and what is actually out there — within what the lore supports.", example: "“Survey the southeast coast for a harbor site.”", stakes: "Expeditions don't always come back. What they bring back can start a rush or a war." },
   { name: "Archive & chronicle", category: "Research", visibility: "Public", effort: "Ongoing", how: "Commission histories, preserve records, fund the timeline. Cities that keep records argue from evidence; cities that don't, argue from memory.", example: "“Fund a city archive; copy the treaty chest.”", stakes: "Realm History Chapters 6–12 are outline-only — gaps in the record are where disputes breed." },
   // Espionage
@@ -189,7 +190,8 @@ export default function GuidePage() {
             Short version first, then the deep catalog of everything you can attempt.
           </p>
           <p className="text-text-muted mt-2 text-sm">
-            Companion pages: <Link href="/master-timeline" className="hover:text-accent-gold underline">Master Timeline</Link>,{" "}
+            Companion pages: <Link href="/play" className="hover:text-accent-gold underline">Prompt Shell (act now)</Link>,{" "}
+            <Link href="/master-timeline" className="hover:text-accent-gold underline">Master Timeline</Link>,{" "}
             <Link href="/instagram" className="hover:text-accent-gold underline">Instagram feed</Link>,{" "}
             <Link href="/treaties" className="hover:text-accent-gold underline">Treaties</Link>,{" "}
             <Link href="/information" className="hover:text-accent-gold underline">Information</Link>.

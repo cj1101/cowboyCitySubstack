@@ -27,6 +27,7 @@ const NAV_LINKS = [
   { href: "/master-timeline", label: "Master Timeline" },
   { href: "/instagram", label: "Instagram" },
   { href: "/information", label: "Information" },
+  { href: "/play", label: "Play" },
   { href: "/guide", label: "GM Guide" },
   { href: "/lore-graph", label: "Lore Graph" },
   { href: "/search", label: "Search" },
