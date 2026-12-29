@@ -130,7 +130,7 @@ const HOW_TO: { title: string; body: string[] }[] = [
     title: "2. The prompt shell: say what you do",
     body: [
       "There is one way to act: plain language. Type what your city does — “offer Kelpington a trade pact”, “build a lighthouse”, “raid the depot, no banners” — and the Game Master (GM) adjudicates it against the rules, the numbers, and the dice.",
-      "When your words imply something formal, the shell offers a structured suggestion: a deal becomes a treaty draft, a promise becomes a logged commitment, a budget becomes a budget. You confirm or edit before anything binds.",
+      "When your words imply something formal, the shell offers a structured suggestion: a deal becomes a treaty draft, a promise becomes a logged commitment, a budget becomes a budget. The GM then restates what it understood and asks follow-up questions about anything unclear — target, cost, visibility, timing. Nothing enters the simulation until you confirm the exact restatement; no drift, no guessing. The same applies to Instagram posts: the GM DMs the author until it's confirmed.",
       "Messages to other rulers go through the same shell and can travel by Instagram DM; automated messages from @real_cascadia are labeled as bot/situation messages, and replies flow back into the app.",
     ],
   },

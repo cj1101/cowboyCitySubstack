@@ -41,6 +41,7 @@ import {
 } from "./intake";
 import type { CostBand, ShellSuggestion, ShellVisibility } from "./suggestions";
 import type { PlayActionView } from "./types";
+import type { ClarificationThread } from "./clarification";
 
 export { newClientRequestId };
 
@@ -62,6 +63,9 @@ export interface ShellDraft {
   visibility: ShellVisibility;
   /** Accepted structured suggestion, or null for plain free text. */
   suggestion: ShellSuggestion | null;
+  /** No-drift clarification thread (GM-DESIGN §5.4): the action may
+   * only submit with humanConfirmed=true on the exact restatement. */
+  clarification: ClarificationThread;
 }
 
 /** The structured metadata recorded on the action doc. */
@@ -91,6 +95,10 @@ export interface ShellStructuredAction {
   knowledgeEffect: "none" | "verify-reported" | "private-report";
   /** Stub marker: no GM/AI resolution has run on this action. */
   gmStatus: "pending-gm";
+  /** Confirmed clarification thread carried verbatim: restatement,
+   * follow-up Q&A, no-drift checklist, origin (app|instagram|discord).
+   * The GM adjudicates the confirmed restatement, not a re-reading. */
+  clarification: ClarificationThread;
 }
 
 export function buildShellStructuredAction(draft: ShellDraft): ShellStructuredAction {
@@ -117,6 +125,7 @@ export function buildShellStructuredAction(draft: ShellDraft): ShellStructuredAc
           ? "verify-reported"
           : "none",
     gmStatus: "pending-gm",
+    clarification: draft.clarification,
   };
 }
 
@@ -128,6 +137,11 @@ export function buildShellStructuredAction(draft: ShellDraft): ShellStructuredAc
 export async function submitShellAction(
   draft: ShellDraft
 ): Promise<{ actionId: string }> {
+  if (!draft.clarification.humanConfirmed || draft.clarification.status !== "confirmed") {
+    throw new Error(
+      "No-drift protocol: the restated action must be explicitly confirmed by the player before it enters the simulation."
+    );
+  }
   return submitPlayAction({
     uid: draft.uid,
     clientRequestId: draft.clientRequestId,

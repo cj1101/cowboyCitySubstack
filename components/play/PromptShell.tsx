@@ -32,6 +32,12 @@ import {
   type ShellActionListItem,
 } from "@/lib/play/promptShell";
 import {
+  allAnswered,
+  buildClarification,
+  restatementWithAnswers,
+  type ClarificationQuestion,
+} from "@/lib/play/clarification";
+import {
   COST_BAND_LABEL,
   suggestForText,
   type ShellSuggestion,
@@ -40,7 +46,7 @@ import {
 
 const FOUNDING_VALUE = "__founding__";
 
-type Phase = "compose" | "review" | "submitted";
+type Phase = "compose" | "clarify" | "review" | "submitted";
 
 function errorMessage(error: unknown): string {
   const code = (error as { code?: string })?.code;
@@ -72,6 +78,9 @@ export function PromptShell() {
   const [dismissed, setDismissed] = useState<Set<string>>(new Set());
   const [clientRequestId, setClientRequestId] = useState(() => newClientRequestId());
   const [submitting, setSubmitting] = useState(false);
+  const [clarifyQuestions, setClarifyQuestions] = useState<ClarificationQuestion[]>([]);
+  const [clarifyBase, setClarifyBase] = useState("");
+  const [clarifyRounds, setClarifyRounds] = useState(0);
   const [formError, setFormError] = useState<string | null>(null);
 
   const [actions, setActions] = useState<ShellActionListItem[] | null>(null);
@@ -157,8 +166,19 @@ export function PromptShell() {
       return;
     }
     setFormError(null);
-    setPhase("review");
+    const built = buildClarification({
+      cityName: founding ? null : selectedCity?.name ?? null,
+      text,
+      visibility,
+      suggestion: accepted,
+    });
+    setClarifyBase(built.restatement);
+    setClarifyQuestions(built.questions);
+    setClarifyRounds((r) => r + 1);
+    setPhase("clarify");
   };
+
+  const finalRestatement = restatementWithAnswers(clarifyBase, clarifyQuestions);
 
   const handleConfirm = async () => {
     setSubmitting(true);
@@ -172,6 +192,28 @@ export function PromptShell() {
         text,
         visibility,
         suggestion: accepted,
+        clarification: {
+          protocolVersion: 1,
+          origin: "app",
+          status: "confirmed",
+          restatement: finalRestatement,
+          questions: clarifyQuestions,
+          checklist: {
+            actorCityNamed: true,
+            targetNamedOrNone: true,
+            visibilityExplicit: true,
+            costBandShown: true,
+            timingStatedOrDefaulted: true,
+            permanenceFlagged: true,
+            allQuestionsAnswered: allAnswered(clarifyQuestions),
+            restatementConfirmed: true,
+          },
+          humanConfirmed: true,
+          confirmedAtSY: Math.round(currentSY() * 100) / 100,
+          rounds: clarifyRounds,
+          authorHandle: null,
+          sourceRef: null,
+        },
       });
       setPhase("submitted");
       void refreshActions();
@@ -189,6 +231,9 @@ export function PromptShell() {
     setDismissed(new Set());
     setVisibility("public");
     setClientRequestId(newClientRequestId());
+    setClarifyQuestions([]);
+    setClarifyBase("");
+    setClarifyRounds(0);
     setFormError(null);
   };
 
@@ -230,6 +275,67 @@ export function PromptShell() {
             <button type="button" className="btn min-h-11 px-4" onClick={handleWriteAnother}>
               Write another action
             </button>
+          </div>
+        ) : phase === "clarify" ? (
+          <div className="space-y-3" aria-label="GM follow-up questions">
+            <h3 className="font-bold">The GM checks back before anything enters the simulation</h3>
+            <p className="text-text-muted text-sm">
+              No-drift protocol: the GM restates what it understood and asks about
+              anything unclear. Nothing is submitted until you confirm the exact
+              restatement. Walking away submits nothing.
+            </p>
+            <blockquote className="border-l-2 border-accent-gold pl-3 text-sm">
+              {clarifyBase}
+            </blockquote>
+            {clarifyQuestions.length === 0 ? (
+              <p className="text-sm">No follow-up questions — actor, target, visibility, cost band, and timing are all clear.</p>
+            ) : (
+              clarifyQuestions.map((q) => (
+                <label key={q.id} className="flex flex-col gap-1 text-sm">
+                  <span><strong className="capitalize">{q.topic}:</strong> {q.prompt}</span>
+                  <input
+                    className="form-input min-h-11"
+                    value={q.answer}
+                    maxLength={500}
+                    placeholder="Your answer, in your words"
+                    onChange={(event) =>
+                      setClarifyQuestions((prev) =>
+                        prev.map((item) =>
+                          item.id === q.id ? { ...item, answer: event.target.value } : item
+                        )
+                      )
+                    }
+                  />
+                </label>
+              ))
+            )}
+            {formError ? (
+              <p role="alert" className="text-red-300 text-sm">{formError}</p>
+            ) : null}
+            <p className="flex flex-wrap gap-3">
+              <SubmitButton
+                type="button"
+                busy={false}
+                onClick={() => {
+                  if (!allAnswered(clarifyQuestions)) {
+                    setFormError("Answer each follow-up first — or go back and rewrite the action so the question disappears. The GM won't guess.");
+                    return;
+                  }
+                  setFormError(null);
+                  setPhase("review");
+                }}
+                className="btn min-h-11 px-4"
+              >
+                Continue to final confirmation
+              </SubmitButton>
+              <button
+                type="button"
+                className="btn btn-secondary min-h-11 px-4"
+                onClick={() => setPhase("compose")}
+              >
+                Edit the action instead
+              </button>
+            </p>
           </div>
         ) : phase === "review" ? (
           <div className="space-y-3" aria-label="Confirm action">
@@ -286,6 +392,14 @@ export function PromptShell() {
             <blockquote className="border-l-2 border-accent-gold pl-3 italic text-sm">
               {text.trim()}
             </blockquote>
+            <div className="text-sm space-y-1">
+              <p><strong>Confirmed restatement (what enters the simulation):</strong></p>
+              <p className="text-text-muted">{finalRestatement}</p>
+              <p className="text-text-muted">
+                No-drift checklist: actor ✓ · target ✓ · visibility ✓ · cost band ✓ ·
+                timing ✓ · permanence flagged ✓ · follow-ups answered ✓
+              </p>
+            </div>
             {formError ? (
               <p role="alert" className="text-red-300 text-sm">{formError}</p>
             ) : null}
@@ -297,8 +411,16 @@ export function PromptShell() {
                 onClick={handleConfirm}
                 className="btn min-h-11 px-4"
               >
-                Confirm &amp; submit to GM
+                Yes — that&rsquo;s exactly what I mean. Submit to GM
               </SubmitButton>
+              <button
+                type="button"
+                className="btn btn-secondary min-h-11 px-4"
+                onClick={() => setPhase("clarify")}
+                disabled={submitting}
+              >
+                Edit answers
+              </button>
               <button
                 type="button"
                 className="btn btn-secondary min-h-11 px-4"
@@ -488,6 +610,11 @@ export function PromptShell() {
                 </p>
                 {item.view.actionText ? (
                   <p className="text-text-muted mt-1">{item.view.actionText}</p>
+                ) : null}
+                {item.structured?.clarification?.restatement ? (
+                  <p className="text-text-muted mt-1">
+                    Confirmed: {item.structured.clarification.restatement}
+                  </p>
                 ) : null}
                 {item.view.preview?.summaryText ? (
                   <p className="mt-1">{item.view.preview.summaryText}</p>

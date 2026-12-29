@@ -6,6 +6,12 @@
 import assert from "node:assert/strict";
 import { suggestForText, suggestionByKind } from "../lib/play/suggestions";
 import {
+  allAnswered,
+  buildClarification,
+  restatementWithAnswers,
+  type ClarificationThread,
+} from "../lib/play/clarification";
+import {
   buildShellStructuredAction,
   currentSY,
   GM_RESOLUTION_STUB,
@@ -39,6 +45,17 @@ assert.equal(topKind("Sell grain on the marketplace"), "marketplace");
 assert.equal(topKind("Commission a ship from the harbor yards"), "marketplace");
 assert.equal(topKind("Win over the guild factions before the council vote"), "internal-politics");
 
+
+const confirmedThread: ClarificationThread = {
+  protocolVersion: 1, origin: "app", status: "confirmed",
+  restatement: "Test restatement.", questions: [],
+  checklist: { actorCityNamed: true, targetNamedOrNone: true, visibilityExplicit: true,
+    costBandShown: true, timingStatedOrDefaulted: true, permanenceFlagged: true,
+    allQuestionsAnswered: true, restatementConfirmed: true },
+  humanConfirmed: true, confirmedAtSY: 415, rounds: 1,
+  authorHandle: null, sourceRef: null,
+};
+
 // Secret defaults: secret actions are never feed-eligible.
 const secret = suggestionByKind("secret-action");
 assert.equal(secret?.defaultVisibility, "secret");
@@ -50,6 +67,7 @@ const secretMeta = buildShellStructuredAction({
   text: "spy on them",
   visibility: "secret",
   suggestion: secret,
+  clarification: confirmedThread,
 });
 assert.equal(secretMeta.feedEligible, false);
 assert.equal(secretMeta.gmStatus, "pending-gm");
@@ -66,6 +84,7 @@ const treatyMeta = buildShellStructuredAction({
   text: "make a deal",
   visibility: "public",
   suggestion: suggestionByKind("treaty"),
+  clarification: confirmedThread,
 });
 assert.equal(treatyMeta.feedEligible, true);
 assert.equal(treatyMeta.costBand, "none");
@@ -79,6 +98,7 @@ const foundingMeta = buildShellStructuredAction({
   text: "Found Lantern Bay",
   visibility: "public",
   suggestion: suggestionByKind("founding"),
+  clarification: confirmedThread,
 });
 assert.equal(foundingMeta.founding, true);
 assert.equal(foundingMeta.actingCityId, null);
@@ -94,6 +114,7 @@ const plainMeta = buildShellStructuredAction({
   text: "do a thing",
   visibility: "public",
   suggestion: null,
+  clarification: confirmedThread,
 });
 assert.equal(plainMeta.costBand, "gm-prices");
 assert.equal(plainMeta.suggestionKind, null);
@@ -108,5 +129,25 @@ assert.equal(
 // GM stub: unconfigured, never resolves locally.
 assert.equal(GM_RESOLUTION_STUB.configured, false);
 assert.equal(GM_RESOLUTION_STUB.status, "pending-gm");
+
+// No-drift clarification: vague/costly/targetless drafts get questions.
+const vague = buildClarification({
+  cityName: "Cascadia", text: "do something about them soon",
+  visibility: "public", suggestion: suggestionByKind("war-declaration"),
+});
+assert.ok(vague.questions.some((q) => q.topic === "target"));
+assert.ok(vague.questions.some((q) => q.topic === "permanence"));
+assert.equal(vague.checklist.restatementConfirmed, false);
+assert.equal(allAnswered(vague.questions), false);
+const answered = vague.questions.map((q) => ({ ...q, answer: "Kelpington, capped, now." }));
+assert.equal(allAnswered(answered), true);
+assert.ok(restatementWithAnswers(vague.restatement, answered).includes("Clarified by the player"));
+const clear = buildClarification({
+  cityName: "Cascadia",
+  text: "Offer Kelpington a kelp-for-timber trade pact for 5 years, no cost",
+  visibility: "public", suggestion: suggestionByKind("treaty"),
+});
+assert.equal(clear.questions.length, 0);
+assert.equal(secretMeta.clarification.humanConfirmed, true);
 
 console.log("prompt-shell-harness: all assertions passed");
