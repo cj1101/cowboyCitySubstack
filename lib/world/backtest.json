@@ -1,83 +1,3359 @@
 {
- "schemaVersion": 1,
+ "schemaVersion": 2,
  "windowSY": [
   351,
   415
  ],
+ "calibration": "lib/world/calibration.json (canon; rationale sim-build/CALIBRATION.md)",
  "params": {
   "successBase": {
-   "war": 0.45,
+   "construction": 0.8,
+   "culture": 0.75,
    "diplomacy": 0.65,
    "economy": 0.7,
+   "league": null,
+   "other": 0.6,
    "politics": 0.6,
-   "league": 0.5,
-   "culture": 0.75,
-   "construction": 0.8,
    "research": 0.65,
-   "other": 0.65
+   "war": 0.45
   },
   "costPctGdp": {
-   "war": 0.06,
+   "construction": 0.04,
+   "culture": 0.008,
    "diplomacy": 0.005,
    "economy": 0.02,
-   "politics": 0.01,
    "league": 0.015,
-   "culture": 0.008,
-   "construction": 0.04,
+   "other": 0.01,
+   "politics": 0.01,
    "research": 0.012,
-   "other": 0.01
-  }
+   "war": 0.06
+  },
+  "treasuryBandPctGdp": [
+   2,
+   8
+  ],
+  "debtCeilingPctGdp": 35
+ },
+ "realizedSuccessProbability": {
+  "construction": 0.917,
+  "culture": 0.833,
+  "diplomacy": 0.722,
+  "economy": 0.833,
+  "league": null,
+  "other": 0.722,
+  "politics": 0.722,
+  "research": 0.722,
+  "war": 0.417
  },
  "feedReplayed": 471,
  "eventsReplayed": 238,
- "predictedSuccessRateOverall": 0.622,
+ "predictedSuccessRateOverall": 0.673,
  "recordedCompletionRate": 1,
  "byCategory": {
   "politics": {
-   "n": 86,
-   "predictedSuccess": 60,
-   "predictedSuccessRate": 0.698
+   "n": 154,
+   "predictedSuccess": 101,
+   "predictedSuccessRate": 0.656
   },
   "war": {
-   "n": 114,
-   "predictedSuccess": 45,
-   "predictedSuccessRate": 0.395
+   "n": 57,
+   "predictedSuccess": 22,
+   "predictedSuccessRate": 0.386
   },
   "economy": {
-   "n": 11,
-   "predictedSuccess": 6,
-   "predictedSuccessRate": 0.545
+   "n": 33,
+   "predictedSuccess": 26,
+   "predictedSuccessRate": 0.788
   },
   "other": {
-   "n": 134,
-   "predictedSuccess": 92,
-   "predictedSuccessRate": 0.687
-  },
-  "construction": {
-   "n": 50,
-   "predictedSuccess": 44,
-   "predictedSuccessRate": 0.88
-  },
-  "culture": {
-   "n": 30,
-   "predictedSuccess": 28,
-   "predictedSuccessRate": 0.933
+   "n": 103,
+   "predictedSuccess": 72,
+   "predictedSuccessRate": 0.699
   },
   "diplomacy": {
-   "n": 21,
-   "predictedSuccess": 13,
-   "predictedSuccessRate": 0.619
+   "n": 9,
+   "predictedSuccess": 5,
+   "predictedSuccessRate": 0.556
   },
   "research": {
-   "n": 34,
-   "predictedSuccess": 25,
-   "predictedSuccessRate": 0.735
+   "n": 11,
+   "predictedSuccess": 7,
+   "predictedSuccessRate": 0.636
   },
-  "league": {
-   "n": 229,
-   "predictedSuccess": 128,
-   "predictedSuccessRate": 0.559
+  "culture": {
+   "n": 41,
+   "predictedSuccess": 35,
+   "predictedSuccessRate": 0.854
+  },
+  "construction": {
+   "n": 36,
+   "predictedSuccess": 31,
+   "predictedSuccessRate": 0.861
   }
+ },
+ "beforeAfter": {
+  "note": "Same items, same seeded roll per item. before = legacy substring classifier + legacy bases, league included. classifierOnly = canon classifier + legacy bases, league excluded. after = canon classifier + canon bases, league excluded.",
+  "before": {
+   "n": 709,
+   "predictedSuccess": 441,
+   "predictedSuccessRate": 0.622,
+   "byCategory": {
+    "politics": {
+     "n": 86,
+     "predictedSuccess": 60,
+     "predictedSuccessRate": 0.698
+    },
+    "war": {
+     "n": 114,
+     "predictedSuccess": 45,
+     "predictedSuccessRate": 0.395
+    },
+    "economy": {
+     "n": 11,
+     "predictedSuccess": 6,
+     "predictedSuccessRate": 0.545
+    },
+    "other": {
+     "n": 134,
+     "predictedSuccess": 92,
+     "predictedSuccessRate": 0.687
+    },
+    "construction": {
+     "n": 50,
+     "predictedSuccess": 44,
+     "predictedSuccessRate": 0.88
+    },
+    "culture": {
+     "n": 30,
+     "predictedSuccess": 28,
+     "predictedSuccessRate": 0.933
+    },
+    "diplomacy": {
+     "n": 21,
+     "predictedSuccess": 13,
+     "predictedSuccessRate": 0.619
+    },
+    "research": {
+     "n": 34,
+     "predictedSuccess": 25,
+     "predictedSuccessRate": 0.735
+    },
+    "league": {
+     "n": 229,
+     "predictedSuccess": 128,
+     "predictedSuccessRate": 0.559
+    }
+   }
+  },
+  "classifierOnly": {
+   "n": 444,
+   "predictedSuccess": 299,
+   "predictedSuccessRate": 0.673,
+   "byCategory": {
+    "politics": {
+     "n": 154,
+     "predictedSuccess": 101,
+     "predictedSuccessRate": 0.656
+    },
+    "war": {
+     "n": 57,
+     "predictedSuccess": 22,
+     "predictedSuccessRate": 0.386
+    },
+    "economy": {
+     "n": 33,
+     "predictedSuccess": 26,
+     "predictedSuccessRate": 0.788
+    },
+    "other": {
+     "n": 103,
+     "predictedSuccess": 72,
+     "predictedSuccessRate": 0.699
+    },
+    "diplomacy": {
+     "n": 9,
+     "predictedSuccess": 5,
+     "predictedSuccessRate": 0.556
+    },
+    "research": {
+     "n": 11,
+     "predictedSuccess": 7,
+     "predictedSuccessRate": 0.636
+    },
+    "culture": {
+     "n": 41,
+     "predictedSuccess": 35,
+     "predictedSuccessRate": 0.854
+    },
+    "construction": {
+     "n": 36,
+     "predictedSuccess": 31,
+     "predictedSuccessRate": 0.861
+    }
+   }
+  },
+  "after": {
+   "n": 444,
+   "predictedSuccess": 299,
+   "predictedSuccessRate": 0.673,
+   "byCategory": {
+    "politics": {
+     "n": 154,
+     "predictedSuccess": 101,
+     "predictedSuccessRate": 0.656
+    },
+    "war": {
+     "n": 57,
+     "predictedSuccess": 22,
+     "predictedSuccessRate": 0.386
+    },
+    "economy": {
+     "n": 33,
+     "predictedSuccess": 26,
+     "predictedSuccessRate": 0.788
+    },
+    "other": {
+     "n": 103,
+     "predictedSuccess": 72,
+     "predictedSuccessRate": 0.699
+    },
+    "diplomacy": {
+     "n": 9,
+     "predictedSuccess": 5,
+     "predictedSuccessRate": 0.556
+    },
+    "research": {
+     "n": 11,
+     "predictedSuccess": 7,
+     "predictedSuccessRate": 0.636
+    },
+    "culture": {
+     "n": 41,
+     "predictedSuccess": 35,
+     "predictedSuccessRate": 0.854
+    },
+    "construction": {
+     "n": 36,
+     "predictedSuccess": 31,
+     "predictedSuccessRate": 0.861
+    }
+   }
+  }
+ },
+ "classifier": {
+  "approach": "Recorded category first (mapped), word-boundary keyword rules only for unmapped recorded categories (announcement, city) and as a cross-check. Ambiguous/low-confidence items are flagged into backtest.json labelingQueue for fabric labeling; fabric labels land in lib/world/backtest-labels.json (id -> category) and override on rerun.",
+  "legacyWarCount": 114,
+  "canonWarCount": 57,
+  "recordedWarCount": 53,
+  "fabricLabelsApplied": 0,
+  "labelingQueueCount": 200,
+  "labelingQueueByReason": {
+   "recorded-vs-keyword-conflict": 89,
+   "unmapped-multi-hit": 8,
+   "unmapped-no-keyword-hit": 103
+  }
+ },
+ "labelingQueue": [
+  {
+   "id": false,
+   "source": "event",
+   "sy": 356,
+   "excerpt": "Grumm the Wise's expert affidavit",
+   "recordedCategory": "trial",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": true,
+   "source": "event",
+   "sy": 358,
+   "excerpt": "Prince Hamlet convicted and sentenced to death",
+   "recordedCategory": "trial",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 380.5,
+   "excerpt": "Divisional rivalries defined",
+   "recordedCategory": "league",
+   "keywordCategory": "war",
+   "chosenCategory": "league",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 380.53,
+   "excerpt": "Gala for Neutrality",
+   "recordedCategory": "culture",
+   "keywordCategory": "war",
+   "chosenCategory": "culture",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": true,
+   "source": "event",
+   "sy": 382.82,
+   "excerpt": "Sector 4 Hallway War",
+   "recordedCategory": "culture",
+   "keywordCategory": "war",
+   "chosenCategory": "culture",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": true,
+   "source": "event",
+   "sy": 384.74,
+   "excerpt": "Cold War of the Senses (The Societal Collapse)",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": "18421815424046745",
+   "source": "feed",
+   "sy": 385,
+   "excerpt": "War breaks out: Evan City's operation inside Coronado Springs prompts airport closures, neutrality advice and suspension of the RFL season.",
+   "recordedCategory": "sport",
+   "keywordCategory": "war",
+   "chosenCategory": "league",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": "17912436068833775",
+   "source": "feed",
+   "sy": 385,
+   "excerpt": "Announcement that, after a mayor-mandated silence, Evan City special forces launched Operation Coronado Cuck at 2 AM and regular troops invaded Coronado Springs",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": "18030407113969972",
+   "source": "feed",
+   "sy": 385.7,
+   "excerpt": "War is dying down and the RFL season is expected to resume around the May 4–5 weekend.",
+   "recordedCategory": "sport",
+   "keywordCategory": "war",
+   "chosenCategory": "league",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 386,
+   "excerpt": "Letters from Home propaganda",
+   "recordedCategory": "culture",
+   "keywordCategory": "war",
+   "chosenCategory": "culture",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 386.25,
+   "excerpt": "The War of Frequencies",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 386.3,
+   "excerpt": "Maleficent's Whisper Campaign",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 386.6,
+   "excerpt": "The Debate of Glass is rigged by format",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 386.65,
+   "excerpt": "Maleficent proposes Quiet Zones",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 387.6,
+   "excerpt": "Smurf Village Peace Treaty ends the Realm War",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 387.65,
+   "excerpt": "Maleficent beats Abadou's legacy",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 387.7,
+   "excerpt": "Election Day in segregated queues",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": "17855412936228160",
+   "source": "feed",
+   "sy": 388.4,
+   "excerpt": "Eddies Market debate analysis: Keaton is attacked for police expansion and past force, Wes is judged debate winner despite a lame-duck charge, and an endorsemen",
+   "recordedCategory": "economy",
+   "keywordCategory": "war",
+   "chosenCategory": "economy",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": "18033925388501432",
+   "source": "feed",
+   "sy": 388.4,
+   "excerpt": "East Cowboy City J's are formally founded with a stadium nearly done, creating a 13-team league and a bottom-four relegation tournament; Corals also hire the Br",
+   "recordedCategory": "sport",
+   "keywordCategory": "war",
+   "chosenCategory": "league",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 388.4,
+   "excerpt": "Era of Stagnation begins under Mayor Genevieve Maleficent",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 389.3,
+   "excerpt": "Projects divide into descent clans",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 389.9,
+   "excerpt": "Rise of the Transplanted Crime Syndicates",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": "17979891632746319",
+   "source": "feed",
+   "sy": 390.3,
+   "excerpt": "The Second Great Realm War is announced between Kelpington and Mos Eisley, each backed by other cities, likely delaying the RFL season while Cascade continues.",
+   "recordedCategory": "sport",
+   "keywordCategory": "war",
+   "chosenCategory": "league",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": "17981422868742395",
+   "source": "feed",
+   "sy": 390.5,
+   "excerpt": "Eddies promote their offensive coordinator to head coach in a reboot rather than rebuild, four days before the season, with stadium and merch-store penalties lo",
+   "recordedCategory": "construction",
+   "keywordCategory": "war",
+   "chosenCategory": "construction",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 390.85,
+   "excerpt": "Meme war",
+   "recordedCategory": "culture",
+   "keywordCategory": "war",
+   "chosenCategory": "culture",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": "17994370121706832",
+   "source": "feed",
+   "sy": 391.1,
+   "excerpt": "Carousel complaining a playoff game against a relegation team is unfair, with a conquer hashtag.",
+   "recordedCategory": "sport",
+   "keywordCategory": "war",
+   "chosenCategory": "league",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 391.52,
+   "excerpt": "UR Charter agreed at Cowboy City",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 391.52,
+   "excerpt": "Security Council binding powers",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 392.3,
+   "excerpt": "Vif protest and police violence",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 392.42,
+   "excerpt": "Chess City mayoral election: three candidates",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 392.42,
+   "excerpt": "All three Chess candidates pledge Kelpington reconciliation",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 395,
+   "excerpt": "Realm GDP estimated at 11 billion Rubars",
+   "recordedCategory": "economy",
+   "keywordCategory": "war",
+   "chosenCategory": "economy",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 395.3,
+   "excerpt": "Cascadia is the realm's second economy",
+   "recordedCategory": "economy",
+   "keywordCategory": "war",
+   "chosenCategory": "economy",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 398.4,
+   "excerpt": "Lightning-rod execution authorized",
+   "recordedCategory": "trial",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 400.73,
+   "excerpt": "Stein admits the UR cooperation illusion faded",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": "18079651715158764",
+   "source": "feed",
+   "sy": 403.2,
+   "excerpt": "Inside the RFL S1E4 (video): a Northeast battle framed as near-clinch for the winner and near-elimination for the loser.",
+   "recordedCategory": "sport",
+   "keywordCategory": "war",
+   "chosenCategory": "league",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": "18087224395819018",
+   "source": "feed",
+   "sy": 403.5,
+   "excerpt": "Inside the RFL S1E5 (video): Battle of the Bay between two top Coastal contenders playing for seeding.",
+   "recordedCategory": "sport",
+   "keywordCategory": "war",
+   "chosenCategory": "league",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 414.1,
+   "excerpt": "Raylan Cormack emerges as frontrunner",
+   "recordedCategory": "politics",
+   "keywordCategory": "war",
+   "chosenCategory": "politics",
+   "conflictCategory": "war",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 0
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 364,
+   "excerpt": "Wesley Sports & Entertainment founded",
+   "recordedCategory": "league",
+   "keywordCategory": "politics",
+   "chosenCategory": "league",
+   "conflictCategory": "construction",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": true,
+   "source": "event",
+   "sy": 365.2,
+   "excerpt": "Original Eight franchises founded",
+   "recordedCategory": "league",
+   "keywordCategory": "league",
+   "chosenCategory": "league",
+   "conflictCategory": "construction",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 370.67,
+   "excerpt": "The Revised Static Theory",
+   "recordedCategory": "culture",
+   "keywordCategory": "research",
+   "chosenCategory": "culture",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 374.33,
+   "excerpt": "Extinction by Love",
+   "recordedCategory": "culture",
+   "keywordCategory": "research",
+   "chosenCategory": "culture",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": true,
+   "source": "event",
+   "sy": 379,
+   "excerpt": "Structure Block invented at Smurf Village",
+   "recordedCategory": "economy",
+   "keywordCategory": "construction",
+   "chosenCategory": "economy",
+   "conflictCategory": "construction",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": true,
+   "source": "event",
+   "sy": 384,
+   "excerpt": "Rigging grievance ignites Evan City",
+   "recordedCategory": "war",
+   "keywordCategory": "league",
+   "chosenCategory": "war",
+   "conflictCategory": "league",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": true,
+   "source": "event",
+   "sy": 384.8,
+   "excerpt": "Keaton declares war",
+   "recordedCategory": "war",
+   "keywordCategory": "war",
+   "chosenCategory": "war",
+   "conflictCategory": "politics",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 386.4,
+   "excerpt": "Sonic Tagging backfires",
+   "recordedCategory": "politics",
+   "keywordCategory": "research",
+   "chosenCategory": "politics",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 386.55,
+   "excerpt": "Jory Kallis's last rally",
+   "recordedCategory": "politics",
+   "keywordCategory": "research",
+   "chosenCategory": "politics",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 387,
+   "excerpt": "Tempo, the drug of stillness",
+   "recordedCategory": "politics",
+   "keywordCategory": "research",
+   "chosenCategory": "politics",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 387.5,
+   "excerpt": "Refugees stranded by the peace",
+   "recordedCategory": "war",
+   "keywordCategory": "war",
+   "chosenCategory": "war",
+   "conflictCategory": "construction",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 387.8,
+   "excerpt": "The Era of the Mute begins",
+   "recordedCategory": "politics",
+   "keywordCategory": "diplomacy",
+   "chosenCategory": "politics",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 387.9,
+   "excerpt": "Decibel Laws / Era of Silence",
+   "recordedCategory": "politics",
+   "keywordCategory": "research",
+   "chosenCategory": "politics",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 388,
+   "excerpt": "United Realms created",
+   "recordedCategory": "politics",
+   "keywordCategory": "diplomacy",
+   "chosenCategory": "politics",
+   "conflictCategory": "diplomacy",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 388,
+   "excerpt": "Whisper-Drive banned",
+   "recordedCategory": "politics",
+   "keywordCategory": "economy",
+   "chosenCategory": "politics",
+   "conflictCategory": "economy",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 388.1,
+   "excerpt": "Government by doing nothing",
+   "recordedCategory": "politics",
+   "keywordCategory": "construction",
+   "chosenCategory": "politics",
+   "conflictCategory": "construction",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 388.2,
+   "excerpt": "Eastside J's founded; relegation era begins (Season 15)",
+   "recordedCategory": "league",
+   "keywordCategory": "league",
+   "chosenCategory": "league",
+   "conflictCategory": "construction",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "17855074563227448",
+   "source": "feed",
+   "sy": 388.3,
+   "excerpt": "The Smurf Village Peace Treaty is signed, ending the Evan City–Coronado Springs war and paving the way for a new East Cowboy City J's team.",
+   "recordedCategory": "war",
+   "keywordCategory": "war",
+   "chosenCategory": "war",
+   "conflictCategory": "diplomacy",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "18010541222609645",
+   "source": "feed",
+   "sy": 388.4,
+   "excerpt": "Launches his Cowboy City mayoral campaign around accountability, integrity and learning from the sitting vice mayor's mistakes, under a building-tomorrow-togeth",
+   "recordedCategory": "politics",
+   "keywordCategory": "politics",
+   "chosenCategory": "politics",
+   "conflictCategory": "construction",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "18015615008201791",
+   "source": "feed",
+   "sy": 388.5,
+   "excerpt": "The RFL pauses during the Cowboy City mayoral election, with followers urged to vote.",
+   "recordedCategory": "sport",
+   "keywordCategory": "league",
+   "chosenCategory": "league",
+   "conflictCategory": "politics",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "18015431711396220",
+   "source": "feed",
+   "sy": 388.5,
+   "excerpt": "Clarifies an interview with Cuckee Tarlson (with @eddieemarket): takes responsibility for July 3, will end open-carry TNT but not other weapons, defends minimum",
+   "recordedCategory": "war",
+   "keywordCategory": "league",
+   "chosenCategory": "war",
+   "conflictCategory": "politics",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 388.7,
+   "excerpt": "Vif pushed into crime and sex work",
+   "recordedCategory": "culture",
+   "keywordCategory": "research",
+   "chosenCategory": "culture",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 388.9,
+   "excerpt": "Vif/Transplant divide exploited",
+   "recordedCategory": "politics",
+   "keywordCategory": "research",
+   "chosenCategory": "politics",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 389,
+   "excerpt": "Isaac Grumm reads the numbers",
+   "recordedCategory": "politics",
+   "keywordCategory": "research",
+   "chosenCategory": "politics",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "18030657752222560",
+   "source": "feed",
+   "sy": 389.8,
+   "excerpt": "Account launch, in French: Cascadia will post new construction, the Cascade game, and government announcements.",
+   "recordedCategory": "sport",
+   "keywordCategory": "league",
+   "chosenCategory": "league",
+   "conflictCategory": "construction",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "17877336525118838",
+   "source": "feed",
+   "sy": 389.8,
+   "excerpt": "Eddies Market Media's owner is declared Mayor of Kelpington after an overnight uprising, denies instigating it, resigns as mayor pending elections, and instead ",
+   "recordedCategory": "economy",
+   "keywordCategory": "politics",
+   "chosenCategory": "economy",
+   "conflictCategory": "politics",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "17855012133259450",
+   "source": "feed",
+   "sy": 390,
+   "excerpt": "Chess City announces two downtown tech firms under construction, Checkmate Computing and Gambitex Technologies.",
+   "recordedCategory": "construction",
+   "keywordCategory": "construction",
+   "chosenCategory": "construction",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 390,
+   "excerpt": "Vif engineers invent the Whisper-Drive",
+   "recordedCategory": "economy",
+   "keywordCategory": "economy",
+   "chosenCategory": "economy",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 390,
+   "excerpt": "The Vif Renaissance",
+   "recordedCategory": "culture",
+   "keywordCategory": "research",
+   "chosenCategory": "culture",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 390.7,
+   "excerpt": "The Kinetic Code codifies Cascade",
+   "recordedCategory": "culture",
+   "keywordCategory": "league",
+   "chosenCategory": "culture",
+   "conflictCategory": "league",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 390.8,
+   "excerpt": "Cascade's Vif/Human role split",
+   "recordedCategory": "culture",
+   "keywordCategory": "league",
+   "chosenCategory": "culture",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 391,
+   "excerpt": "Cultural Preservation Act",
+   "recordedCategory": "politics",
+   "keywordCategory": "research",
+   "chosenCategory": "politics",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "18069926893717862",
+   "source": "feed",
+   "sy": 391.4,
+   "excerpt": "Carousel apologizing for posting in English rather than French because an international-conflict election makes French impractical, offering a translation on re",
+   "recordedCategory": "war",
+   "keywordCategory": "politics",
+   "chosenCategory": "war",
+   "conflictCategory": "politics",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 391.52,
+   "excerpt": "Charter amendment and ratification rules",
+   "recordedCategory": "politics",
+   "keywordCategory": "diplomacy",
+   "chosenCategory": "politics",
+   "conflictCategory": "diplomacy",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "18024400922271719",
+   "source": "feed",
+   "sy": 392.2,
+   "excerpt": "The UR General Assembly's first session opens at its Cowboy City headquarters, with an agenda of ratifying the UR Charter, approving settlement-designation guid",
+   "recordedCategory": "sport",
+   "keywordCategory": "diplomacy",
+   "chosenCategory": "league",
+   "conflictCategory": "construction",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "18086526661471774",
+   "source": "feed",
+   "sy": 392.3,
+   "excerpt": "The UR Charter is signed by all 12 member states and takes effect November 29, 2024, opening an era of debate and diplomacy. (8 likes, 1 comments)",
+   "recordedCategory": "construction",
+   "keywordCategory": "diplomacy",
+   "chosenCategory": "construction",
+   "conflictCategory": "diplomacy",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 392.42,
+   "excerpt": "Lila Tanaka's platform",
+   "recordedCategory": "politics",
+   "keywordCategory": "diplomacy",
+   "chosenCategory": "politics",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 392.9,
+   "excerpt": "Isaac Grumm becomes the opposition",
+   "recordedCategory": "politics",
+   "keywordCategory": "construction",
+   "chosenCategory": "politics",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 393,
+   "excerpt": "Election of Segregation: Maleficent re-elected with 73%",
+   "recordedCategory": "politics",
+   "keywordCategory": "politics",
+   "chosenCategory": "politics",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "18166216102319378",
+   "source": "feed",
+   "sy": 393.4,
+   "excerpt": "Proposal to bring RFL governance into the United Realms: add Nether City to the Security Council and create a Commission on the Realm Football League of Securit",
+   "recordedCategory": "sport",
+   "keywordCategory": "league",
+   "chosenCategory": "league",
+   "conflictCategory": "politics",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "18294086209244165",
+   "source": "feed",
+   "sy": 395.5,
+   "excerpt": "Mayor Evan Stein's address suspending Evan City from the United Realms and resigning as Secretary-General, blaming western autocrats, Mayor McCormack's UR withd",
+   "recordedCategory": "sport",
+   "keywordCategory": "league",
+   "chosenCategory": "league",
+   "conflictCategory": "politics",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 398.42,
+   "excerpt": "Genevieve's anti-Vif decrees (Entries 01–05)",
+   "recordedCategory": "politics",
+   "keywordCategory": "politics",
+   "chosenCategory": "politics",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 398.42,
+   "excerpt": "The Final Directive (Entry 06)",
+   "recordedCategory": "war",
+   "keywordCategory": "politics",
+   "chosenCategory": "war",
+   "conflictCategory": "politics",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 398.42,
+   "excerpt": "Genevieve's bribery ledger (GEN/PRIV/0047)",
+   "recordedCategory": "politics",
+   "keywordCategory": "diplomacy",
+   "chosenCategory": "politics",
+   "conflictCategory": "economy",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "18068198498357786",
+   "source": "feed",
+   "sy": 402.3,
+   "excerpt": "Tribune returns as Emperor Josh declares war on Homosrael, citing threats to Heterostine's way of life; the Builder's Guild resumes the Holy Bridge despite Ston",
+   "recordedCategory": "war",
+   "keywordCategory": "war",
+   "chosenCategory": "war",
+   "conflictCategory": "construction",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "17898362436181460",
+   "source": "feed",
+   "sy": 402.6,
+   "excerpt": "Counter-protests in East Cowboy City, reported by Vice Mayor Evan Stein, oppose the commissioner's unilateral striking of Cascadia's Creamers ownership bid and ",
+   "recordedCategory": "war",
+   "keywordCategory": "politics",
+   "chosenCategory": "war",
+   "conflictCategory": "politics",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 404.55,
+   "excerpt": "Genevieve captured; Cowboy City strike on Cascadia",
+   "recordedCategory": "war",
+   "keywordCategory": "research",
+   "chosenCategory": "war",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 407.5,
+   "excerpt": "Cascadian civil war",
+   "recordedCategory": "war",
+   "keywordCategory": "war",
+   "chosenCategory": "war",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 409.42,
+   "excerpt": "Trial strategy designed",
+   "recordedCategory": "trial",
+   "keywordCategory": "politics",
+   "chosenCategory": "politics",
+   "conflictCategory": "research",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": "18063003215546795",
+   "source": "feed",
+   "sy": 410,
+   "excerpt": "Announces a new cushion-driven renovation business for housing/builds across the realm after vanilla Minecraft added cushions, inviting apartment/neighborhood o",
+   "recordedCategory": "economy",
+   "keywordCategory": "construction",
+   "chosenCategory": "economy",
+   "conflictCategory": "construction",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": true,
+   "source": "event",
+   "sy": 415,
+   "excerpt": "How to read this timeline — years, founders, and the feed",
+   "recordedCategory": "culture",
+   "keywordCategory": "league",
+   "chosenCategory": "culture",
+   "conflictCategory": "league",
+   "confidence": "low",
+   "reasons": [
+    "recorded-vs-keyword-conflict"
+   ],
+   "priority": 1
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 379.76,
+   "excerpt": "Refugee Housing at Vif Speed",
+   "recordedCategory": "city",
+   "keywordCategory": "construction",
+   "chosenCategory": "construction",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-multi-hit"
+   ],
+   "priority": 2
+  },
+  {
+   "id": "18325061260184189",
+   "source": "feed",
+   "sy": 383,
+   "excerpt": "Hiring roundup: Trailblazers take the former Creamers coach amid fan backlash, Bobcats hire the Brothers' offensive coordinator, Ghasts settle for the former St",
+   "recordedCategory": "announcement",
+   "keywordCategory": "war",
+   "chosenCategory": "war",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-multi-hit"
+   ],
+   "priority": 2
+  },
+  {
+   "id": true,
+   "source": "event",
+   "sy": 385.2,
+   "excerpt": "Smurf labor engineered away",
+   "recordedCategory": "city",
+   "keywordCategory": "diplomacy",
+   "chosenCategory": "diplomacy",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-multi-hit"
+   ],
+   "priority": 2
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 389.42,
+   "excerpt": "@real_cascadia launches",
+   "recordedCategory": "city",
+   "keywordCategory": "construction",
+   "chosenCategory": "construction",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-multi-hit"
+   ],
+   "priority": 2
+  },
+  {
+   "id": "18087049648526185",
+   "source": "feed",
+   "sy": 392.3,
+   "excerpt": "As the charter is signed, severe cooling hits the south; Mayors Keaton and Evan urge the new Security Council to meet on the Arctic-wind threat and southern res",
+   "recordedCategory": "announcement",
+   "keywordCategory": "diplomacy",
+   "chosenCategory": "diplomacy",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-multi-hit"
+   ],
+   "priority": 2
+  },
+  {
+   "id": "17923645442915590",
+   "source": "feed",
+   "sy": 394.4,
+   "excerpt": "Debut issue announcement: a weekly Thursday paper with news and an Emperor's Selection feature from Emperor Josh, launched amid regional tensions and distrust o",
+   "recordedCategory": "announcement",
+   "keywordCategory": "construction",
+   "chosenCategory": "construction",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-multi-hit"
+   ],
+   "priority": 2
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 395,
+   "excerpt": "The city of the dead peace",
+   "recordedCategory": "city",
+   "keywordCategory": "diplomacy",
+   "chosenCategory": "diplomacy",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-multi-hit"
+   ],
+   "priority": 2
+  },
+  {
+   "id": "18112367851601391",
+   "source": "feed",
+   "sy": 402.8,
+   "excerpt": "Video of Creamers star running back and captain Darryl Banks angrily addressing the game result and Cascadia's recent actions at a press conference.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "economy",
+   "chosenCategory": "economy",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-multi-hit"
+   ],
+   "priority": 2
+  },
+  {
+   "id": "18000508753603335",
+   "source": "feed",
+   "sy": 371.4,
+   "excerpt": "After a long gap, an advert for vacation cabins for sale at Coronado Springs.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": true,
+   "source": "event",
+   "sy": 381.29,
+   "excerpt": "Sector 4 of the Projects",
+   "recordedCategory": "city",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17852466561094175",
+   "source": "feed",
+   "sy": 381.4,
+   "excerpt": "A brief awakening announcement marks the account's first archived post (image).",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18014185520015498",
+   "source": "feed",
+   "sy": 381.9,
+   "excerpt": "Furious claim that a game was rigged by referees who denied the Eddies a deserved win.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17881104545993057",
+   "source": "feed",
+   "sy": 381.9,
+   "excerpt": "Short, distraught reaction post in the immediate aftermath of that loss.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18054118486471709",
+   "source": "feed",
+   "sy": 382,
+   "excerpt": "Mos Eisley expansion showcase: new real estate, including v1 and v2 houses, goes on sale.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18105021847367923",
+   "source": "feed",
+   "sy": 382.3,
+   "excerpt": "Boast about an easy rout, again insisting the defense must improve even though the offense is humming.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17960241749704034",
+   "source": "feed",
+   "sy": 382.4,
+   "excerpt": "Ecstatic claim that the team is untouchable and reloading rather than rebuilding while beating opponent after opponent.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18033854812667146",
+   "source": "feed",
+   "sy": 383.3,
+   "excerpt": "Respectful taunt to the Stingers as worthy opponents whom the Eddies still own.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18005944844103155",
+   "source": "feed",
+   "sy": 383.4,
+   "excerpt": "Crude boast that the Creamers were overwhelmed by a superior team.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17955598388732872",
+   "source": "feed",
+   "sy": 383.5,
+   "excerpt": "Dismissive post saying the latest win barely merits a caption. · 5 comments",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17950225970643892",
+   "source": "feed",
+   "sy": 383.7,
+   "excerpt": "Taunt about a ghastly performance by the opponents as the Eddies march on.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17895498347900410",
+   "source": "feed",
+   "sy": 383.9,
+   "excerpt": "Taunt to the Stingers as the winning train keeps rolling.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18015559010174147",
+   "source": "feed",
+   "sy": 384.1,
+   "excerpt": "Grandiose address after beating the Cavs, invoking past Eddies teams, all of Evan City, faith, and one final hurdle to greatness.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18328624921116652",
+   "source": "feed",
+   "sy": 384.1,
+   "excerpt": "Rallying post framing the next game as personal and about freedom and justice, two games from the goal.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18128286832336675",
+   "source": "feed",
+   "sy": 384.2,
+   "excerpt": "Carousel promising further comment soon on an alleged burglary and warning that the people will not allow it.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17905780898867859",
+   "source": "feed",
+   "sy": 385,
+   "excerpt": "Letters from Home Vol. 1: an anonymous Nether City Piglin resident backs Evan City, citing the stolen game and Nether City manufacturing support.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18080238676438571",
+   "source": "feed",
+   "sy": 387.2,
+   "excerpt": "Letters from Home Vol. 2: Papa Smurf pledges Smurf Village's support to Evan City; a mayoral media blackout follows the destruction of Nether City fighters over",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18284983132205356",
+   "source": "feed",
+   "sy": 387.8,
+   "excerpt": "Cabin Heights High School is nearly finished, its curriculum is published, and tours are announced from July 5.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18094431568436241",
+   "source": "feed",
+   "sy": 387.8,
+   "excerpt": "Breaking the media blackout to call villagers and golems to rise against oppression, warning of TNT, gunpowder, and blood in opposing streets and stadiums.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18023043812252984",
+   "source": "feed",
+   "sy": 388.3,
+   "excerpt": "Breaking announcement that CJ City is changing its name to Cascadia.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17890933614061497",
+   "source": "feed",
+   "sy": 388.5,
+   "excerpt": "Defends TNT restrictions as a safety measure aligned with UR rules, not authoritarian overreach.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18025332284196498",
+   "source": "feed",
+   "sy": 388.6,
+   "excerpt": "Campaigns in familiar Coronado Springs while eyeing Cowboy City leadership.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18308035057080589",
+   "source": "feed",
+   "sy": 388.7,
+   "excerpt": "Teases Operation Cowboy Continent and promises, win or lose, to give the world more structure for permanent preservation, referencing a Snapchat thread.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18027343886470104",
+   "source": "feed",
+   "sy": 389,
+   "excerpt": "Hashtag-only image post for Wool Out Wednesday, with no further caption context.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18024074822338278",
+   "source": "feed",
+   "sy": 389,
+   "excerpt": "Hashtag-only post (#sandouttuesday); image with no further caption context.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18013677602302134",
+   "source": "feed",
+   "sy": 389,
+   "excerpt": "Image with only a sand-out-Tuesday hashtag; no substantive caption.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17943554240840085",
+   "source": "feed",
+   "sy": 389,
+   "excerpt": "Calls for an end to oppression of Eastern folk and for a stronger leader for those most in need.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18038956046497796",
+   "source": "feed",
+   "sy": 389.3,
+   "excerpt": "Inauguration post declares the realm restored and a new era begun.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18047422039752408",
+   "source": "feed",
+   "sy": 389.8,
+   "excerpt": "Governor's address linking Kelpington's new bond with Eddies fans to a Corals postseason run under a justice banner.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18104503477425609",
+   "source": "feed",
+   "sy": 389.8,
+   "excerpt": "Playful promotion for a butchery where non-vegans can slaughter animals themselves.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18041046251042288",
+   "source": "feed",
+   "sy": 390,
+   "excerpt": "First boathouse finished and boats on sale, framed as another expansion of Cascadia's transport network.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18062456125655012",
+   "source": "feed",
+   "sy": 390.2,
+   "excerpt": "Minimal carousel announcing that a new era has arrived; no further detail in the caption.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17944498184763710",
+   "source": "feed",
+   "sy": 390.3,
+   "excerpt": "Says Checkmate Computing will relocate to Turtle Shores at local officials' invitation, calling it a safe haven from Kelpington.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18458544934019322",
+   "source": "feed",
+   "sy": 390.4,
+   "excerpt": "Video announcing the training centre is finished, cheering on the Cruisers.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18128736325374261",
+   "source": "feed",
+   "sy": 390.5,
+   "excerpt": "Ghasts sign Jacob Rios as general manager for the foreseeable future.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18061708705663436",
+   "source": "feed",
+   "sy": 390.5,
+   "excerpt": "Finalized strength-of-schedule rankings feature a first 6.9 power index; schedules look more even, though Central and Mountain West still trail the premier divi",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18324578044152953",
+   "source": "feed",
+   "sy": 390.6,
+   "excerpt": "Announcement that a popular little green book has arrived and can be found in chests at major stadiums.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18063778801729295",
+   "source": "feed",
+   "sy": 390.7,
+   "excerpt": "Bobcats sign a new general manager, @teatylxox.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18041286608175697",
+   "source": "feed",
+   "sy": 391.1,
+   "excerpt": "Breaking post says the Turtle Shores Trailblazers' owner is furious with the coach and demanding an immediate firing.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18023641859535359",
+   "source": "feed",
+   "sy": 391.1,
+   "excerpt": "Patriotic poem rallying Kelpington's soldiers and citizens to repel a foreign foe and never kneel. · 5 comments",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18465301066001230",
+   "source": "feed",
+   "sy": 391.2,
+   "excerpt": "Empty-caption carousel with no text to paraphrase.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18062013937706555",
+   "source": "feed",
+   "sy": 391.2,
+   "excerpt": "Terse two-word defiance carousel. · 5 comments",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18015595544629925",
+   "source": "feed",
+   "sy": 391.2,
+   "excerpt": "Short carousel calling on everyone to rise up / turn things over, using the account's recurring Chinese motif. · 6 comments",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17922015092882350",
+   "source": "feed",
+   "sy": 391.2,
+   "excerpt": "Carousel with a profane dismissal of Fenshen.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17909645693944265",
+   "source": "feed",
+   "sy": 391.2,
+   "excerpt": "Carousel taunting @eddieemarket that their team will lose next week.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 391.27,
+   "excerpt": "Realm-to-server move",
+   "recordedCategory": "city",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18086313979515025",
+   "source": "feed",
+   "sy": 391.3,
+   "excerpt": "Carousel wishing the Conquistadors family good night, in a taunting tone.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18467132911021969",
+   "source": "feed",
+   "sy": 391.4,
+   "excerpt": "Congratulations to the Ghasts on a Super Bloc victory said to avenge Kelpington's loss and strike the oppressors.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18245595376279176",
+   "source": "feed",
+   "sy": 391.4,
+   "excerpt": "Empty caption on an image post; no text to summarize.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17862083025205497",
+   "source": "feed",
+   "sy": 391.4,
+   "excerpt": "Call to eradicate radicals and cultists, pledging support to whichever candidate stands with Kelpington.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18057186775878200",
+   "source": "feed",
+   "sy": 391.5,
+   "excerpt": "Circle C Brothers' head coach resigns after leading the threepeat dynasty, parting ways with the organization.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17930806883953219",
+   "source": "feed",
+   "sy": 391.5,
+   "excerpt": "Offseason history post ranks the realm's most important, life-changing events and invites comments on omissions or disagreements; carousel. (6 likes, 1 comments",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18283913938214354",
+   "source": "feed",
+   "sy": 391.5,
+   "excerpt": "Shows the nearly complete Emory Institute in Chess City, a planned premier high school with 10 stories, 24 classrooms and two libraries.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18060589153827648",
+   "source": "feed",
+   "sy": 391.6,
+   "excerpt": "Major platform announcement: after four and a half years the world moves from a realm to a server, because realm limits and forced updates block visual mods; th",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18048018389294110",
+   "source": "feed",
+   "sy": 391.8,
+   "excerpt": "Trailblazers and Brothers hire new head coaches — Trailblazers settle for a young local college QB coach, while Brothers hire the just-fired Trailblazers coach ",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18063135976744775",
+   "source": "feed",
+   "sy": 392.2,
+   "excerpt": "Chess City is declared finally complete after years of waiting, with tours invited; carousel.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18013826120438127",
+   "source": "feed",
+   "sy": 392.3,
+   "excerpt": "Announcement that the Corals gym is complete and the team is ready for greatness.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18041051045189342",
+   "source": "feed",
+   "sy": 392.6,
+   "excerpt": "Carousel sarcastically thanking @eddieemarket for a number-two ranking back.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17970945290810851",
+   "source": "feed",
+   "sy": 392.9,
+   "excerpt": "Carousel noting unspecified interesting parallels; caption gives no further detail.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18034961846525827",
+   "source": "feed",
+   "sy": 393.5,
+   "excerpt": "Kelpington denounces globalism and Evan City's claim that Coronado Springs' withdrawal is illegal, backing self-determination alongside H-town and Coronado Spri",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18075662047594383",
+   "source": "feed",
+   "sy": 394.3,
+   "excerpt": "Declaration that Kelpington is entering a golden age and is ready to fight alone while supporting just, independent nations.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 394.33,
+   "excerpt": "Portal appears",
+   "recordedCategory": "city",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18301066144237913",
+   "source": "feed",
+   "sy": 394.8,
+   "excerpt": "Relays the Conquistadors coach apologizing for a losing team, blaming a Hollywood turn after collaborations including Fortnite, and promising a second-half come",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18094377610551327",
+   "source": "feed",
+   "sy": 395.3,
+   "excerpt": "Carousel dismissing rivals as poverty franchises; no further caption detail.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17923117083028096",
+   "source": "feed",
+   "sy": 395.5,
+   "excerpt": "Governor's address accusing Evan City's ruler of a globalist, colonial plot using the UR, admitting Kelpington was briefly misled, and pledging boycott and veto",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18079991101656508",
+   "source": "feed",
+   "sy": 395.5,
+   "excerpt": "Announces the Conquistadors and Cavaliers are shutting down permanently because team rights were restricted, with stadiums left for charity/recreational use.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17876896344278612",
+   "source": "feed",
+   "sy": 395.5,
+   "excerpt": "Captionless video post (media_type: video) posted minutes before the CRFL announcement, with no text to summarize.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 400.36,
+   "excerpt": "First manned mission",
+   "recordedCategory": "city",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 400.45,
+   "excerpt": "Chimera Bee",
+   "recordedCategory": "city",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18053203727622861",
+   "source": "feed",
+   "sy": 400.5,
+   "excerpt": "Recruitment-style image calling on Evan City's strongest to enlist for what is coming.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18057892397118575",
+   "source": "feed",
+   "sy": 400.5,
+   "excerpt": "Patriotic image praising Evan City's hard work, strength, and farm self-sufficiency, teasing a greater purpose soon to be revealed.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17944741746006257",
+   "source": "feed",
+   "sy": 400.5,
+   "excerpt": "Brief Eddies cheer image after a long posting gap.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18085972141847915",
+   "source": "feed",
+   "sy": 400.5,
+   "excerpt": "Announcement of the first Realm History Book: current and former world leaders will be interviewed for an unbiased 13-chapter history, to be distributed free in",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17991125864832390",
+   "source": "feed",
+   "sy": 400.7,
+   "excerpt": "Recruitment image urging residents to become pilots and guard the skies.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18112791832469963",
+   "source": "feed",
+   "sy": 400.8,
+   "excerpt": "Declares Operation Nightspire a success with its main base mostly complete to protect the West and preserve freedom, warning opponents not to interfere.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17896030635282723",
+   "source": "feed",
+   "sy": 400.8,
+   "excerpt": "Image captioned only with a change hashtag; no substantive detail.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17922445275114566",
+   "source": "feed",
+   "sy": 400.8,
+   "excerpt": "New flesh-eating killer bee species, linked to eyeblossom pollination, swarms livestock and pets around Glowberry Farms and elsewhere; the Pale Gardens are quar",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17921564097144923",
+   "source": "feed",
+   "sy": 400.9,
+   "excerpt": "Joint Evan City-Nether City operation extracts Prince Hamlet and Princess Porcella of Pig Kingdom from Birch Springs by Ghast at night after the West nationaliz",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18075365873106987",
+   "source": "feed",
+   "sy": 401,
+   "excerpt": "Declassified Smurf expedition communications report mysterious structures and a hovercraft approaching their End base, origin and threat unknown.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18133194373466237",
+   "source": "feed",
+   "sy": 402.2,
+   "excerpt": "Video whose caption only hopes the subtitles are in English; no substantive caption detail.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18043369208680728",
+   "source": "feed",
+   "sy": 402.2,
+   "excerpt": "Two-word teaser announcing something coming soon (image).",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17925047487159343",
+   "source": "feed",
+   "sy": 402.4,
+   "excerpt": "Video claiming a vacationing Turtle Shores reporter captured an Evan City leader stressed while talking with a concerned citizen.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17854361316511880",
+   "source": "feed",
+   "sy": 402.4,
+   "excerpt": "Short video claiming success and that what had to be done was done; no specifics in caption.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18081308693100557",
+   "source": "feed",
+   "sy": 402.4,
+   "excerpt": "Urges people not to support Evan City's alleged sinister science, invoking moral Western values and an anti-bullying hashtag.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17855195862505566",
+   "source": "feed",
+   "sy": 402.4,
+   "excerpt": "Imperial School of Arts students appear in a video telling Evan City to stand down and stop bullying western nations, framed as heartwarming.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18063627557428026",
+   "source": "feed",
+   "sy": 402.6,
+   "excerpt": "Video saying Corals fans have taken to the streets to message quarrelling teams amid growing ridiculousness.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18048072623383388",
+   "source": "feed",
+   "sy": 402.6,
+   "excerpt": "Accuses Evan City of bullying its way toward control of Cowboy City and warns of an Eastern takeover.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18104330476575054",
+   "source": "feed",
+   "sy": 402.7,
+   "excerpt": "Video presenting leaked Coronado Springs town-hall concern over Kelpington rearmament.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17855201433563866",
+   "source": "feed",
+   "sy": 402.8,
+   "excerpt": "Video mocking Evan City self-regard.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18118881430548655",
+   "source": "feed",
+   "sy": 402.8,
+   "excerpt": "Video billed as a ten-second documentary on the apartment above Katz's deli.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17843871663602034",
+   "source": "feed",
+   "sy": 402.8,
+   "excerpt": "More Turtle Shores vacation video footage, tagged with a 67 reference.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18067221695613849",
+   "source": "feed",
+   "sy": 402.8,
+   "excerpt": "Video thanking Wes for hospitality during a Turtle Shores trip.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17970141713976340",
+   "source": "feed",
+   "sy": 402.8,
+   "excerpt": "Short video praising @corals.corner_ as cooking.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17948322185925229",
+   "source": "feed",
+   "sy": 402.8,
+   "excerpt": "Video mocking Grant being caught lacking in Cascadia by @corals.corner_.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17975133197952069",
+   "source": "feed",
+   "sy": 403.5,
+   "excerpt": "Carousel conceding it was not their year, vowing to spoil rivals' plans, and telling the coach to pack.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17870738157396733",
+   "source": "feed",
+   "sy": 403.5,
+   "excerpt": "Video caption is only a mention of @cascadegamecrowseye; no other text.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17919771990211024",
+   "source": "feed",
+   "sy": 403.9,
+   "excerpt": "Brief image cheering on the J's; no further context in the caption.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 409.39,
+   "excerpt": "Warpteau fungal structures",
+   "recordedCategory": "city",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": false,
+   "source": "event",
+   "sy": 409.55,
+   "excerpt": "Earthquake",
+   "recordedCategory": "city",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17922713691385781",
+   "source": "feed",
+   "sy": 409.7,
+   "excerpt": "ICTC releases its first batch of prosecution files on Maleficent in a transparency gesture, noting defense counsel has yet to appear.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "18108680572964812",
+   "source": "feed",
+   "sy": 409.9,
+   "excerpt": "Emergency alert: a 6.7-magnitude earthquake in the southeast uplifts the Overworld, exposes a sulfur cave system with sulfur waterfalls, kills 12 villagers in t",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  },
+  {
+   "id": "17979244035026898",
+   "source": "feed",
+   "sy": 410.6,
+   "excerpt": "Thanks Fortnite for a Chess City collaboration skin for Cavaliers fans.",
+   "recordedCategory": "announcement",
+   "keywordCategory": "other",
+   "chosenCategory": "other",
+   "conflictCategory": null,
+   "confidence": "low",
+   "reasons": [
+    "unmapped-no-keyword-hit"
+   ],
+   "priority": 3
+  }
+ ],
+ "costFeasibility": [
+  {
+   "category": "construction",
+   "costPctGdp": 0.04,
+   "withinLiquidBandLow": false,
+   "withinLiquidBandHigh": true,
+   "financingGapAtBandLowPctGdp": 0.02,
+   "financeableWithinDebtCeiling": true
+  },
+  {
+   "category": "culture",
+   "costPctGdp": 0.008,
+   "withinLiquidBandLow": true,
+   "withinLiquidBandHigh": true,
+   "financingGapAtBandLowPctGdp": 0,
+   "financeableWithinDebtCeiling": true
+  },
+  {
+   "category": "diplomacy",
+   "costPctGdp": 0.005,
+   "withinLiquidBandLow": true,
+   "withinLiquidBandHigh": true,
+   "financingGapAtBandLowPctGdp": 0,
+   "financeableWithinDebtCeiling": true
+  },
+  {
+   "category": "economy",
+   "costPctGdp": 0.02,
+   "withinLiquidBandLow": true,
+   "withinLiquidBandHigh": true,
+   "financingGapAtBandLowPctGdp": 0,
+   "financeableWithinDebtCeiling": true
+  },
+  {
+   "category": "league",
+   "costPctGdp": 0.015,
+   "withinLiquidBandLow": true,
+   "withinLiquidBandHigh": true,
+   "financingGapAtBandLowPctGdp": 0,
+   "financeableWithinDebtCeiling": true
+  },
+  {
+   "category": "other",
+   "costPctGdp": 0.01,
+   "withinLiquidBandLow": true,
+   "withinLiquidBandHigh": true,
+   "financingGapAtBandLowPctGdp": 0,
+   "financeableWithinDebtCeiling": true
+  },
+  {
+   "category": "politics",
+   "costPctGdp": 0.01,
+   "withinLiquidBandLow": true,
+   "withinLiquidBandHigh": true,
+   "financingGapAtBandLowPctGdp": 0,
+   "financeableWithinDebtCeiling": true
+  },
+  {
+   "category": "research",
+   "costPctGdp": 0.012,
+   "withinLiquidBandLow": true,
+   "withinLiquidBandHigh": true,
+   "financingGapAtBandLowPctGdp": 0,
+   "financeableWithinDebtCeiling": true
+  },
+  {
+   "category": "war",
+   "costPctGdp": 0.06,
+   "withinLiquidBandLow": false,
+   "withinLiquidBandHigh": true,
+   "financingGapAtBandLowPctGdp": 0.04,
+   "financeableWithinDebtCeiling": true
+  }
+ ],
+ "gdpClosure": {
+  "identity": "gdp = registeredInstitutions + unregisteredLegal + shadowIllegalModeled",
+  "citiesChecked": 13,
+  "closesExactly": true,
+  "realmGdpRubars": 10985000000,
+  "registeredInstitutionsRubars": 167186000,
+  "registeredSharePct": 1.52,
+  "unregisteredResidualRubars": 10817814000,
+  "shadowIllegalModeled": {
+   "shareOfGdpNominal": 0.08,
+   "shareOfGdpRange": [
+    0.04,
+    0.12
+   ],
+   "realmRubarsNominal": 878800000,
+   "realmRubarsRange": [
+    439400000,
+    1318200000
+   ],
+   "confidence": "low",
+   "visibility": "fog",
+   "note": "Modeled component so GDP closes; sectors any/all per city lore; fog — realm range only, never precise public per-city shadow figures. Crime stats maximal (fog-tiered); corruption simulated (see calibration.json)."
+  },
+  "unregisteredLegalRubarsNominal": 9939014000,
+  "note": "Components sum to GDP by construction: unregistered legal = residual - modeled shadow at any shadow share in range. Named-institution coverage grows via world scan/surveys/GM registration, shrinking unregistered legal."
  },
  "championshipTitles": {
   "Creamers": 1,
@@ -97,84 +3373,12 @@
   "Corals": 1,
   "playoffs begin, no champion crowned": 1
  },
- "costFeasibility": [
-  {
-   "category": "war",
-   "costPctGdp": 0.06,
-   "withinTreasuryBandLow2pct": false,
-   "withinTreasuryBandHigh8pct": true
-  },
-  {
-   "category": "diplomacy",
-   "costPctGdp": 0.005,
-   "withinTreasuryBandLow2pct": true,
-   "withinTreasuryBandHigh8pct": true
-  },
-  {
-   "category": "economy",
-   "costPctGdp": 0.02,
-   "withinTreasuryBandLow2pct": true,
-   "withinTreasuryBandHigh8pct": true
-  },
-  {
-   "category": "politics",
-   "costPctGdp": 0.01,
-   "withinTreasuryBandLow2pct": true,
-   "withinTreasuryBandHigh8pct": true
-  },
-  {
-   "category": "league",
-   "costPctGdp": 0.015,
-   "withinTreasuryBandLow2pct": true,
-   "withinTreasuryBandHigh8pct": true
-  },
-  {
-   "category": "culture",
-   "costPctGdp": 0.008,
-   "withinTreasuryBandLow2pct": true,
-   "withinTreasuryBandHigh8pct": true
-  },
-  {
-   "category": "construction",
-   "costPctGdp": 0.04,
-   "withinTreasuryBandLow2pct": false,
-   "withinTreasuryBandHigh8pct": true
-  },
-  {
-   "category": "research",
-   "costPctGdp": 0.012,
-   "withinTreasuryBandLow2pct": true,
-   "withinTreasuryBandHigh8pct": true
-  },
-  {
-   "category": "other",
-   "costPctGdp": 0.01,
-   "withinTreasuryBandLow2pct": true,
-   "withinTreasuryBandHigh8pct": true
-  }
- ],
  "findings": [
-  "Survivorship bias dominates: every replayed item is recorded history, so recorded completion is 100% by construction; predicted success <100% measures rule harshness, not model error alone.",
-  "League outcomes must stay mirrored, never GM-invented (spec) — backtest treats championships as recorded anchors, not predictions.",
-  "War/construction costs (6%/4% GDP) exceed the low treasury band (2% GDP): historically such actions happened anyway, implying debt/allied financing or treasury bands are too low.",
-  "Category mix shows politics/league dominance in feed era; economy actions under-posted relative to GDP weight — research/survey data needed, not just feed."
- ],
- "tunedProposal": {
-  "successBase": {
-   "war": 0.5,
-   "diplomacy": 0.7,
-   "economy": 0.72,
-   "politics": 0.65,
-   "league": null,
-   "culture": 0.78,
-   "construction": 0.82,
-   "research": 0.68,
-   "other": 0.68
-  },
-  "treasuryBandPctGdp": [
-   3,
-   12
-  ],
-  "note": "Proposal only — CJ approval required before canon parameter changes. League excluded (mirrored)."
- }
+  "Survivorship bias dominates: every replayed item is recorded history, so recorded completion is 100% by construction; predicted success <100% measures rule harshness, not model error alone. Bases were therefore NOT fitted toward 100%.",
+  "League outcomes stay mirrored, never GM-invented or predicted (spec); league is excluded from the canon predicted-success denominator.",
+  "Legacy classifier overclassified war via substrings (toward/software/warning/Warpteau); canon classifier trusts the recorded category first and flags ambiguity for fabric labeling instead of guessing.",
+  "War/construction costs (6%/4% GDP) exceed the low liquid-treasury band (2% GDP) but sit inside the high band (8%) and are debt/allied-financeable well within the 35% debt ceiling: borrowing is priced gameplay, not infeasibility.",
+  "Success model is deterministic-first (state/decisions + maximal ripple consequences) with dice only for residual uncertainty on close margins; this backtest exercises the residual layer only, since historical deterministic state at action time is not recorded.",
+  "GDP closes by identity: registered institutions are a small share; unregistered legal activity plus a modeled, fogged shadow/illegal component make up the residual. Coverage is the honest gap, not a number to fabricate away."
+ ]
 }

@@ -23,6 +23,7 @@ const NAV_LINKS = [
   { href: "/world", label: "World" },
   { href: "/buildings", label: "Buildings" },
   { href: "/economy", label: "Economy" },
+  { href: "/movement", label: "Movement" },
   { href: "/treaties", label: "Treaties" },
   { href: "/forum", label: "Forum" },
   { href: "/situations", label: "Situations" },

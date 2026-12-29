@@ -63,6 +63,16 @@ function WidgetBody({ w, own }: { w: WidgetConfig; own: string[] }) {
     case "economy":
       return (<div><p className="text-sm mb-2">Known realm GDP <strong>{fmtR(summary.realmGdpRubarsKnown)} Rubars</strong> (SY395 snapshot; current = fog until re-surveyed).</p>
         <Bars rows={cities.filter((c) => c.gdpRubars).slice(0, 8).map((c) => ({ label: c.name, value: c.gdpRubars!, note: `${fmtR(c.gdpRubars)} R` }))} /></div>);
+    case "movement": {
+      const mv = summary.movement;
+      return (<div><p className="text-sm mb-2">Modeled/yr: <strong>{mv.touristTripsModeled.toLocaleString()}</strong> tourist trips ·{" "}
+        {mv.grossMigrantsModeled.toLocaleString()} gross migrants · {mv.outCommutersModeled.toLocaleString()} out-commuters ·
+        shadow GDP ≈{mv.shadowSharePctModeled}% (fog band) · crime idx {mv.crimeIndexRealmMeanModeled} · corruption idx {mv.corruptionIndexRealmMeanModeled}.</p>
+        <Bars rows={mv.topTouristCorridors.map((c) => ({ label: c.label, value: c.peopleFlow, note: c.peopleFlow.toLocaleString() }))} />
+        <p className="text-xs text-text-muted mt-1">Top people corridors. Net migration leader:{" "}
+          {mv.netMigration[0]?.city} ({mv.netMigration[0]?.net > 0 ? "+" : ""}{mv.netMigration[0]?.net}/yr modeled).{" "}
+          <Link className="underline" href="/movement">Movement &amp; location</Link> — modeled, not canon.</p></div>);
+    }
     case "map-mini":
       return (<div><Bars rows={[...cities].sort((a, b) => b.vibrancy - a.vibrancy).slice(0, 10).map((c) => ({ label: `${own.includes(c.id) ? "★ " : ""}${c.name}`, value: c.vibrancy }))} max={100} />
         <p className="text-xs text-text-muted mt-1">Vibrancy map. <Link className="underline" href="/world">Living map / BlueMap</Link> loads on click.</p></div>);

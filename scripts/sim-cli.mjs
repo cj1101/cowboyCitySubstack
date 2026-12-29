@@ -23,6 +23,9 @@
 //   node scripts/sim-cli.mjs buildings list [--city <id>] [--type <t>]
 //        [--status standing|ruined|planned] [--search "..."] [--format csv|json]
 //   node scripts/sim-cli.mjs buildings overlay [--format csv|json]
+//   node scripts/sim-cli.mjs movement [cities|tourists|migration|commuting|
+//        corridors|locations] [--city <id>] [--format csv|json]
+//        (modeled flows, confidence-flagged; fog cities null — see /movement)
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { datasets, render } from "./sim-data.mjs";
@@ -131,10 +134,28 @@ else if (cmd === "stats") {
   if (search) rows = rows.filter((r) => `${r.name} ${r.purpose} ${r.signs} ${r.city}`.toLowerCase().includes(search.toLowerCase()));
   print(rows);
 } else if (cmd === "buildings" && sub === "overlay") print(datasets["building-overlay"]());
-else if (cmd === "world") {
+else if (cmd === "movement") {
+  const views = {
+    cities: "movement-cities", tourists: "tourist-flows",
+    migration: "migration-flows", commuting: "commuting-matrix",
+    corridors: "movement-corridors", locations: "institution-locations",
+    shadow: "shadow-sectors", crime: "crime-corruption",
+  };
+  const view = sub ?? "cities";
+  if (!views[view]) {
+    console.error(`movement view must be one of: ${Object.keys(views).join(" ")}`);
+    process.exit(1);
+  }
+  let rows = datasets[views[view]]();
+  const city = opt("city");
+  if (city) rows = rows.filter((r) =>
+    [r.cityId, r.originCityId, r.destinationCityId, r.residenceCityId, r.workCityId, r.cityAId, r.cityBId]
+      .includes(city));
+  print(rows);
+} else if (cmd === "world") {
   const w = JSON.parse(readFileSync(resolve(process.cwd(), "lib/world/world-state.json"), "utf8"));
   console.log(JSON.stringify({ syNow: w.syNow, realmGdpRubarsKnown: w.realmGdpRubarsKnown, cities: w.cities.length, rules: w.rules, tech: w.tech, bluemap: w.bluemap }, null, 1));
 } else {
-  console.error("Usage: sim-cli <feed list|actions list|actions submit --dry-run|cities|stats|approvals list|export|world|buildings list|buildings overlay> [--live] [--format csv|json] [--limit N]");
+  console.error("Usage: sim-cli <feed list|actions list|actions submit --dry-run|cities|stats|approvals list|export|world|buildings list|buildings overlay|movement [cities|tourists|migration|commuting|corridors|locations|shadow|crime]> [--live] [--format csv|json] [--limit N] [--city <id>]");
   process.exit(1);
 }

@@ -467,6 +467,90 @@
    }
   ]
  },
+ "movement": {
+  "touristTripsModeled": 142236,
+  "grossMigrantsModeled": 15117,
+  "outCommutersModeled": 13297,
+  "shadowSharePctModeled": 8.6,
+  "crimeIndexRealmMeanModeled": 46,
+  "corruptionIndexRealmMeanModeled": 33,
+  "topTouristCorridors": [
+   {
+    "label": "Cowboy City ↔ Cascadia",
+    "peopleFlow": 38674
+   },
+   {
+    "label": "Cascadia ↔ Evan City",
+    "peopleFlow": 17372
+   },
+   {
+    "label": "Cascadia ↔ Turtle Shores",
+    "peopleFlow": 13028
+   },
+   {
+    "label": "Cascadia ↔ Chess City",
+    "peopleFlow": 12591
+   },
+   {
+    "label": "Cowboy City ↔ Chess City",
+    "peopleFlow": 9345
+   }
+  ],
+  "netMigration": [
+   {
+    "city": "Evan City",
+    "net": 548
+   },
+   {
+    "city": "Chess City",
+    "net": 535
+   },
+   {
+    "city": "Turtle Shores",
+    "net": 282
+   },
+   {
+    "city": "Kelpington",
+    "net": 100
+   },
+   {
+    "city": "Coronado Springs",
+    "net": 51
+   },
+   {
+    "city": "Birch Springs",
+    "net": 49
+   },
+   {
+    "city": "Pig Kingdom (United)",
+    "net": 7
+   },
+   {
+    "city": "Wythria",
+    "net": 6
+   },
+   {
+    "city": "Smurf Village",
+    "net": -5
+   },
+   {
+    "city": "Homosrael",
+    "net": -7
+   },
+   {
+    "city": "Heterostine",
+    "net": -53
+   },
+   {
+    "city": "Cowboy City",
+    "net": -742
+   },
+   {
+    "city": "Cascadia",
+    "net": -957
+   }
+  ]
+ },
  "standings": [
   {
    "city": "Coronado Springs",

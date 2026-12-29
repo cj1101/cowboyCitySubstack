@@ -9,7 +9,7 @@
 
 export type WidgetKind =
   | "realm-clock" | "feed-latest" | "city-stats" | "situations" | "approvals"
-  | "economy" | "map-mini" | "standings" | "news" | "buildings"
+  | "economy" | "movement" | "map-mini" | "standings" | "news" | "buildings"
   | "chart-timeseries" | "chart-comparison" | "chart-heatmap" | "chatter"
   | "custom-stat" | "custom";
 
@@ -44,6 +44,7 @@ export const WIDGET_CATALOG: CatalogEntry[] = [
   { kind: "situations", title: "Situations", blurb: "Open situations needing a decision.", category: "Play", defaultSize: "m", defaultParams: {}, author: "Realm", rating: null, installs: 0, verified: true },
   { kind: "approvals", title: "Approvals & clarifications", blurb: "Outbound posts/DMs and GM questions awaiting you.", category: "Play", defaultSize: "m", defaultParams: {}, author: "Realm", rating: null, installs: 0, verified: true },
   { kind: "economy", title: "Economy snapshot", blurb: "Realm GDP, treasuries, credit ratings.", category: "Economy", defaultSize: "m", defaultParams: {}, author: "Realm", rating: null, installs: 0, verified: true },
+  { kind: "movement", title: "Movement", blurb: "Tourist flows, net migration, commuters, shadow GDP (modeled).", category: "World", defaultSize: "m", defaultParams: {}, author: "Realm", rating: null, installs: 0, verified: true },
   { kind: "map-mini", title: "Map mini", blurb: "City vibrancy at a glance; BlueMap on click.", category: "World", defaultSize: "m", defaultParams: {}, author: "Realm", rating: null, installs: 0, verified: true },
   { kind: "standings", title: "Standings", blurb: "RFL titles (mirrored) and Cascade.", category: "Sport", defaultSize: "m", defaultParams: {}, author: "Realm", rating: null, installs: 0, verified: true },
   { kind: "news", title: "News of the Week", blurb: "Latest Saturday journal edition.", category: "Realm", defaultSize: "s", defaultParams: {}, author: "Realm", rating: null, installs: 0, verified: true },
@@ -154,6 +155,7 @@ export function generateWidgetConfig(request: string): AgentResult {
       cityId ? `Comparison — ${metric}` : "City comparison", { metric, ...(cityId ? { cityId } : {}) },
       `Bar comparison by ${metric}${cityId ? `, highlighting ${cityId}` : ""}, from reported stats only (fog of war applies).`, "l");
   if (/feed|post|instagram|latest|happening/.test(q)) return mk("feed-latest", "Feed latest", { limit: 8 }, "Newest mirrored Instagram actions.");
+  if (/movement|tourist|migrat|immigr|commut|shadow|where.*work/.test(q)) return mk("movement", "Movement", {}, "Modeled tourist origin/destination, net migration, commuting and shadow-GDP share — confidence-flagged, not canon.");
   if (/econom|gdp|treasury|debt|credit|rubar|money/.test(q)) return mk("economy", "Economy snapshot", {}, "Realm GDP and per-city credit/stability from reported figures.");
   if (/map|where|border|territor/.test(q)) return mk("map-mini", "Map mini", {}, "City vibrancy map; full BlueMap loads on click (free-tier).");
   if (/standing|league|rfl|cascade|sport/.test(q)) return mk("standings", "Standings", {}, "RFL titles mirrored from Instagram; Cascade is in-sim.");

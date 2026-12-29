@@ -26,7 +26,7 @@ export default function EconomyPage() {
             {Math.round(backtest.predictedSuccessRateOverall * 100)}% vs recorded 100%
             (survivorship bias — calibration decisions are CJ&apos;s, parameters are proposals only).
             Full data: <code>node scripts/sim-cli.mjs export institutions|trade-routes|material-flows|workflows|history|backtest</code>.
-            Buildings: <Link href="/buildings" className="underline">Registry</Link> · Cities:{" "}
+            Movement: <Link href="/movement" className="underline">Tourists, migrants, commuters, shadow GDP</Link> · Buildings: <Link href="/buildings" className="underline">Registry</Link> · Cities:{" "}
             <Link href="/world" className="underline">World</Link>
           </p>
         </div>

@@ -1,0 +1,104 @@
+{
+ "authority": "CJ delegated calibration best judgment (SPEC.md); rationale in sim-build/CALIBRATION.md. This file is the single source for canon calibration parameters \u2014 backtest, guide, and GM docs reference it, never restate divergent numbers.",
+ "classifier": {
+  "approach": "Recorded category first (mapped), word-boundary keyword rules only for unmapped recorded categories (announcement, city) and as a cross-check. Ambiguous/low-confidence items are flagged into backtest.json labelingQueue for fabric labeling; fabric labels land in lib/world/backtest-labels.json (id -> category) and override on rerun.",
+  "flagReasons": [
+   "unmapped-no-keyword-hit",
+   "unmapped-multi-hit",
+   "recorded-vs-keyword-conflict"
+  ],
+  "recordedCategoryMap": {
+   "construction": "construction",
+   "culture": "culture",
+   "diplomacy": "diplomacy",
+   "economy": "economy",
+   "founding": "construction",
+   "league": "league",
+   "politics": "politics",
+   "science": "research",
+   "sport": "league",
+   "trial": "politics",
+   "war": "war"
+  }
+ },
+ "costPctGdp": {
+  "construction": 0.04,
+  "culture": 0.008,
+  "diplomacy": 0.005,
+  "economy": 0.02,
+  "league": 0.015,
+  "other": 0.01,
+  "politics": 0.01,
+  "research": 0.012,
+  "war": 0.06
+ },
+ "debtCeilingPctGdp": 35,
+ "decided": "2026-12-28",
+ "fairnessRules": [
+  "Identical success bases, treasury band, and debt ceiling (as % of GDP) for every city and player; no incumbent, size, or coverage bonus in the base parameters.",
+  "GM modifiers come only from recorded state and player decisions, total modifier capped at gmModifierCap threshold steps, so wealth/preparation cannot buy certainty and decisions still matter as much as dice.",
+  "Contested actions (war engagements, espionage vs counter-intelligence) resolve as opposed rolls; a success base is never a guaranteed edge over another player.",
+  "League (RFL) outcomes are mirrored, never predicted or GM-invented; league has no success base.",
+  "Modeled/seed figures (residuals, tourist/local splits) stay confidence-flagged and are never presented as canon; registry coverage is not economic strength."
+ ],
+ "gmModifierCap": 2,
+ "institutionCoverage": {
+  "approach": "GDP must close: for every city, GDP = registered institution revenue + unregistered legal activity (households, informal/unregistered firms) + shadow/illegal economy (modeled component). No fabricated named institutions; unregistered legal and shadow are aggregate modeled components, confidence-flagged, never canon. Coverage of named institutions grows only via world scan, surveys, and GM registration, shrinking the unregistered-legal component \u2014 the identity always sums to GDP. Tourist/local and operating-cost sector splits accepted as confidence-flagged seed.",
+  "gdpIdentity": "gdp = registeredInstitutions + unregisteredLegal + shadowIllegalModeled",
+  "shadowIllegal": {
+   "modeledShareOfGdpNominal": 0.08,
+   "modeledShareOfGdpRange": [
+    0.04,
+    0.12
+   ],
+   "confidence": "low",
+   "visibility": "fog",
+   "rule": "Shadow/illegal GDP is a simulated modeled component so the books close, but it is fog: publish only realm-level modeled range, never precise public per-city shadow figures (exact per-city shadow is GM/owner-and-espionage territory). Nominal 8% of GDP, range 4-12%, same % for every city (fairness: no city is branded more criminal by fiat; in-play evidence/GM adjudication moves a city within/over the range). Unregistered legal is the balancing component: residual minus modeled shadow, so components sum to GDP by construction at any shadow share in range.",
+   "sectors": "Any/all shadow sectors per city lore \u2014 smuggling, illegal/unlicensed trade, vice, unlicensed extraction, black-market finance, protection/extortion, counterfeiting, illegal gambling, etc., as each city's lore dictates; sector composition is lore-specific, never a uniform template. Total shadow share stays in the modeled range unless in-play evidence moves it."
+  },
+  "touristLocalSeed": "accepted, confidence-flagged",
+  "crimeStats": {
+   "approach": "Maximal crime statistics, fog-tiered: incidents by type/sector, enforcement capacity and spend, clearance/conviction rates, victimization, shadow-sector activity, contraband flows, organized-crime presence, prison/incarceration, recidivism \u2014 tracked per city over time; public = reported aggregates, exact shadow/organized-crime figures are fog (GM/espionage/research).",
+   "visibility": "reported aggregates public; exact shadow detail fog"
+  },
+  "corruption": {
+   "approach": "Corruption is simulated, not flavor: per-city corruption state (bribery, procurement leakage % of budgets, judicial/regulatory integrity, patronage) that deterministically leaks treasury/budget, raises action costs, degrades enforcement and legitimacy/approval, and feeds shadow-economy growth; anti-corruption actions, audits, and exposure events move it. Fog-tiered like crime stats.",
+   "visibility": "reported index public; exact leakage/patronage fog"
+  }
+ },
+ "modeledDebtMidPctGdp": 17.5,
+ "schemaVersion": 1,
+ "successBase": {
+  "construction": 0.8,
+  "culture": 0.75,
+  "diplomacy": 0.65,
+  "economy": 0.7,
+  "league": null,
+  "other": 0.6,
+  "politics": 0.6,
+  "research": 0.65,
+  "war": 0.45
+ },
+ "successBaseNote": "Legacy bases kept (other 0.65->0.60 nominal: vague/unclassified actions get no benefit of the doubt). The tuned proposal raising every base was rejected as survivorship-chasing: recorded history completes 100% by construction, so fitting bases toward 100% would make failure rare and decisions meaningless. Threshold = round(2 + (1-base)*10) on 2d6; realized probabilities are published in backtest.json (they run above nominal for most categories; war 0.45 -> threshold 8 -> 41.7% realized, and 0.50 would jump a full threshold step to 58.3% \u2014 unjustified for contested, zero-sum actions).",
+ "treasuryBandPctGdp": [
+  2,
+  8
+ ],
+ "treasuryRule": "Liquid treasury band stays 2-8% of GDP (rejected widening to 3-12%: a silent wealth transfer to large-GDP incumbents). Major actions costing more than liquid treasury are debt/allied-financed explicitly, priced by credit rating and default risk, up to the debt ceiling.",
+ "successModel": {
+  "approach": "Deterministic first, dice last (CJ: fewer dice). Outcome is computed deterministically from recorded state and player decisions \u2014 affordability vs treasury/debt, forces/resources committed, preparation time, terrain/site, morale/approval/legitimacy, treaty obligations, corruption leakage, crime/enforcement state \u2014 plus maximal ripple consequences (second-order effects on neighbors, markets/trade, approval, crime, corruption, migration, legitimacy), which are simulated and logged, not narrated. Dice cover only residual uncertainty: a 2d6 roll is made only when the deterministic margin is a close call, and its effect is capped (residualDiceCap threshold steps) so luck cannot overturn a clearly-decided outcome. Contested actions compare deterministic scores first; dice only break close margins.",
+  "deterministicInputs": [
+   "budget/treasury/debt headroom",
+   "forces/resources committed",
+   "preparation time",
+   "terrain/site",
+   "morale/approval/legitimacy",
+   "treaty obligations",
+   "corruption leakage",
+   "crime/enforcement state"
+  ],
+  "rippleConsequences": "maximal: every resolved action propagates logged second-order effects (neighbors, trade/markets, approval, crime, corruption, migration, legitimacy, treasury/debt)",
+  "residualDice": "2d6 only on close deterministic margins; success bases below are the residual-uncertainty layer (and the backtest proxy, since historical deterministic state at action time is not recorded)",
+  "residualDiceCap": 1
+ }
+}

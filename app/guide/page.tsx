@@ -293,6 +293,18 @@ export default function GuidePage() {
               </p>
             ))}
           </div>
+          <p className="text-text-muted mt-3">
+            Fairness rules (canon calibration, one source for every city): the same
+            success bases, liquid treasury band (2–8% of GDP, with debt-financed
+            major actions up to a 35%-of-GDP ceiling), and rules apply to everyone —
+            no incumbent or size bonus. Outcomes are mostly deterministic:
+            your state, preparation, and decisions decide, consequences ripple
+            through neighbors, markets, crime, and corruption (both simulated),
+            and dice cover only the residual uncertainty in close calls. RFL
+            results are mirrored, never rolled. GDP always closes: registered
+            institutions plus unregistered legal activity plus a modeled,
+            fogged shadow economy.
+          </p>
         </section>
 
         <section className="glass-panel p-6">
