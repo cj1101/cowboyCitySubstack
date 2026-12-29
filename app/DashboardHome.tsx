@@ -69,6 +69,7 @@ import { SportsPanel } from "@/components/dashboard/panels/SportsPanel";
 import { LoreHighlightsPanel } from "@/components/dashboard/panels/LoreHighlightsPanel";
 import { ActionBoxPanel } from "@/components/dashboard/panels/ActionBoxPanel";
 import SimSheet from "@/components/city/SimSheet";
+import WidgetDashboard from "@/components/dashboard/WidgetDashboard";
 import { downloadCityWorkbook } from "@/lib/export/cityWorkbook";
 import { downloadRealmWorkbook } from "@/lib/export/dashboardWorkbook";
 
@@ -727,6 +728,7 @@ export default function DashboardHome() {
           </section>
         ) : null}
 
+        <WidgetDashboard />
         {visiblePanels.map((p) => renderPanel(p))}
       </div>
     </div>

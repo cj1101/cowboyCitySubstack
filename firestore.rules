@@ -1129,7 +1129,50 @@ service cloud.firestore {
       return data.layoutVersion is int && data.layoutVersion >= 1
         && data.panels is list && data.panels.size() <= 64
         && (data.defaultCityId == null || data.defaultCityId is string)
+        && (!('widgetLayout' in data) || data.widgetLayout is map)
         && data.updatedAt is timestamp;
+    }
+
+    // Widget dashboard queues (CJ dashboard phase): user-created stats and
+    // shared widgets are private/unverified until GM verification flips
+    // verified (fabric/admin write); feature requests await CJ confirmation
+    // before Discord #swe-room / pod queue. Fairness: nothing public until
+    // verified — enforced here, not just in UI.
+    match /custom_stats/{statId} {
+      allow read: if isAdmin() || isFabricService()
+        || (request.auth != null && resource.data.creatorUid == request.auth.uid)
+        || resource.data.verified == true;
+      allow create: if isFullMember()
+        && request.resource.data.creatorUid == request.auth.uid
+        && request.resource.data.verified == false
+        && request.resource.data.visibility == 'pending-verification';
+      allow update: if isAdmin() || isFabricService();
+      allow delete: if isAdmin()
+        || (request.auth != null && resource.data.creatorUid == request.auth.uid);
+    }
+
+    match /shared_widgets/{widgetId} {
+      allow read: if isAdmin() || isFabricService()
+        || (request.auth != null && resource.data.authorUid == request.auth.uid)
+        || resource.data.verified == true;
+      allow create: if isFullMember()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.verified == false
+        && request.resource.data.curated == false;
+      allow update: if isAdmin() || isFabricService();
+      allow delete: if isAdmin()
+        || (request.auth != null && resource.data.authorUid == request.auth.uid);
+    }
+
+    match /feature_requests/{requestId} {
+      allow read: if isAdmin() || isFabricService()
+        || (request.auth != null && resource.data.reporterUid == request.auth.uid);
+      allow create: if isFullMember()
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.status == 'awaiting-cj-confirmation'
+        && request.resource.data.kind == 'feature';
+      allow update: if isAdmin() || isFabricService();
+      allow delete: if isAdmin();
     }
 
     match /sim_dashboard_prefs/{uid} {

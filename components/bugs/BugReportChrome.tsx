@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { getBuildId } from "@/lib/bugs/build-info";
 import { BugReportProvider, useBugReport } from "@/components/bugs/BugReportProvider";
+import { FeatureRequestButton } from "@/components/bugs/FeatureRequestButton";
 
 /**
  * The site-wide bug-report mount (design §2.1): the Build Lead wraps the
@@ -29,6 +30,7 @@ function BugReportFooter() {
           Report a bug
         </button>
       )}
+      {canFile && <FeatureRequestButton />}
     </footer>
   );
 }

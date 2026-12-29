@@ -1,0 +1,542 @@
+{
+ "generatedAt": "2026-12-29",
+ "syNow": 415,
+ "realmGdpRubarsKnown": 10985000000,
+ "cities": [
+  {
+   "id": "cowboy-city",
+   "name": "Cowboy City",
+   "region": "Original city; West (3B) grind culture, East (700M) communal-artist",
+   "gdpRubars": 3700000000,
+   "team": "Creamers / Circle C Brothers",
+   "titles": 1,
+   "stability": "strained",
+   "creditRating": "BBB",
+   "vibrancy": 86.2
+  },
+  {
+   "id": "cascadia",
+   "name": "Cascadia",
+   "region": "Southeast coast; seed was CJ City, Gleam epidemic, long silence, reinvention",
+   "gdpRubars": 3300000000,
+   "team": "Cruisers (CJ City origin)",
+   "titles": 2,
+   "stability": "fragile",
+   "creditRating": "BB",
+   "vibrancy": 85.4
+  },
+  {
+   "id": "evan-city",
+   "name": "Evan City",
+   "region": "Desert oasis; self-sustaining socialist model, vertical farms, small iron hubs",
+   "gdpRubars": 1000000000,
+   "team": "Eddies",
+   "titles": 0,
+   "stability": "stable",
+   "creditRating": "A",
+   "vibrancy": 76.1
+  },
+  {
+   "id": "chess-city",
+   "name": "Chess City",
+   "region": "Planned Northeast metropolis, giant-square grid, chess-piece towers",
+   "gdpRubars": 1000000000,
+   "team": "Cavaliers",
+   "titles": 1,
+   "stability": "stable",
+   "creditRating": "A",
+   "vibrancy": 59.1
+  },
+  {
+   "id": "turtle-shores",
+   "name": "Turtle Shores",
+   "region": "Exclusive oceanfront retreat; quietest, safest city",
+   "gdpRubars": 600000000,
+   "team": "Trailblazers",
+   "titles": 1,
+   "stability": "stable (quietest/safest per record)",
+   "creditRating": "A",
+   "vibrancy": 46.6
+  },
+  {
+   "id": "coronado-springs",
+   "name": "Coronado Springs",
+   "region": "Western mountain valley; agricultural, communal, tradition-bound",
+   "gdpRubars": 500000000,
+   "team": "Conquistadors",
+   "titles": 3,
+   "stability": "strained",
+   "creditRating": "B",
+   "vibrancy": 64.2
+  },
+  {
+   "id": "heterostine",
+   "name": "Heterostine",
+   "region": "H-Town Tribune is its state paper (SY394.06)",
+   "gdpRubars": 400000000,
+   "team": null,
+   "titles": 0,
+   "stability": "unrecorded",
+   "creditRating": "BBB",
+   "vibrancy": 34.5
+  },
+  {
+   "id": "kelpington",
+   "name": "Kelpington",
+   "region": "Coastal kelp-energy cooperative planted by Evan City",
+   "gdpRubars": 300000000,
+   "team": "Corals",
+   "titles": 2,
+   "stability": "strained (unrest SY402.27)",
+   "creditRating": "BB",
+   "vibrancy": 62.8
+  },
+  {
+   "id": "homosrael",
+   "name": "Homosrael",
+   "region": "Small state; Homossad intelligence service recorded",
+   "gdpRubars": 80000000,
+   "team": null,
+   "titles": 0,
+   "stability": "unrecorded",
+   "creditRating": "B",
+   "vibrancy": 22.7
+  },
+  {
+   "id": "birch-springs",
+   "name": "Birch Springs",
+   "region": "Western mountain retreat, vacation haven (Evan City planners)",
+   "gdpRubars": 50000000,
+   "team": "Bobcats",
+   "titles": 0,
+   "stability": "stable (beloved haven per record)",
+   "creditRating": "BBB",
+   "vibrancy": 23.5
+  },
+  {
+   "id": "pig-kingdom",
+   "name": "Pig Kingdom (United)",
+   "region": "Nether colonies origin; caste decrees in ancient strand",
+   "gdpRubars": 33000000,
+   "team": "Hogs",
+   "titles": 0,
+   "stability": "unrecorded",
+   "creditRating": "B",
+   "vibrancy": 22.4
+  },
+  {
+   "id": "wythria",
+   "name": "Wythria",
+   "region": "Winter Region",
+   "gdpRubars": 12000000,
+   "team": "Archangels",
+   "titles": 0,
+   "stability": "unrecorded",
+   "creditRating": "CCC",
+   "vibrancy": 13.2
+  },
+  {
+   "id": "smurf-village",
+   "name": "Smurf Village",
+   "region": "Neutral ground: two Peace Treaties signed here (SY312, Realm War)",
+   "gdpRubars": 10000000,
+   "team": "Stingers",
+   "titles": 0,
+   "stability": "fragile (organized Smurf civilization effectively ceased ~SY410 per record)",
+   "creditRating": "CCC",
+   "vibrancy": 16.4
+  },
+  {
+   "id": "nether-city",
+   "name": "Nether City",
+   "region": "Nether; exists before league founding ~SY365; Blazemburg offset unpinned",
+   "gdpRubars": null,
+   "team": "Ghasts",
+   "titles": 1,
+   "stability": "unrecorded",
+   "creditRating": null,
+   "vibrancy": 26
+  },
+  {
+   "id": "mos-eisley",
+   "name": "Mos Eisley",
+   "region": "Barren desert haven for rogues and free spirits",
+   "gdpRubars": null,
+   "team": "Monkeys",
+   "titles": 3,
+   "stability": "volatile",
+   "creditRating": null,
+   "vibrancy": 22
+  },
+  {
+   "id": "h-town",
+   "name": "H-Town",
+   "region": "H-Town Tribune / Heterostine state paper link recorded; GDP unrecorded",
+   "gdpRubars": null,
+   "team": "Samurais",
+   "titles": 0,
+   "stability": "unrecorded",
+   "creditRating": null,
+   "vibrancy": 14
+  }
+ ],
+ "chatter": [
+  {
+   "cityId": "cowboy-city",
+   "text": "Market talk in Cowboy City: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "cowboy-city",
+   "text": "Someone's chalked the Creamers / Circle C Brothers fixtures by the notice board again — 1 title in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "cowboy-city",
+   "text": "Word is the city feels strained these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "cascadia",
+   "text": "Market talk in Cascadia: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "cascadia",
+   "text": "Someone's chalked the Cruisers (CJ City origin) fixtures by the notice board again — 2 titles in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "cascadia",
+   "text": "Word is the city feels fragile these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "evan-city",
+   "text": "Market talk in Evan City: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "evan-city",
+   "text": "Someone's chalked the Eddies fixtures by the notice board again — 0 titles in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "evan-city",
+   "text": "Word is the city feels stable these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "chess-city",
+   "text": "Market talk in Chess City: traders quote the old SY395 GDP figures and argue about what's changed since.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "chess-city",
+   "text": "Someone's chalked the Cavaliers fixtures by the notice board again — 1 title in the record, argued over daily.",
+   "basis": "public-state only",
+   "canon": false
+  },
+  {
+   "cityId": "chess-city",
+   "text": "Word is the city feels stable these days — that's street talk, not a census.",
+   "basis": "public-state only",
+   "canon": false
+  }
+ ],
+ "feedLatest": [
+  {
+   "account": "realcowboy_city",
+   "date": "2026-12-19",
+   "sy": 415,
+   "summary": "Vice Mayor returns in a personal photo carousel: a meal at Katz's, support for the J's, a Never Forget note, and an East Cowboy tour ending with a dip at Barton Springs.",
+   "category": "politics",
+   "url": "https://www.instagram.com/p/DhJLAiNo5g1cE_Nkgij3NV260aOmpSo_gKiPrE0/"
+  },
+  {
+   "account": "evan.city",
+   "date": "2026-11-12",
+   "sy": 413.9,
+   "summary": "Image honouring Evan City's veterans of the Great Realm War.",
+   "category": "war",
+   "url": "https://www.instagram.com/p/Dfo1lYKI2zt1PgczDa5jxSIcCSXpqiLJf0YLmE0/"
+  },
+  {
+   "account": "corals.corner_",
+   "date": "2026-11-11",
+   "sy": 413.8,
+   "summary": "Armistice Day remembrance honouring Kelpington armed forces' sacrifices, especially in the Great Realm War.",
+   "category": "war",
+   "url": "https://www.instagram.com/p/Dfnln6KK9Ni6iC3XAZzCJObH1xXjbjsS4mCMSI0/"
+  },
+  {
+   "account": "evan.city",
+   "date": "2026-11-06",
+   "sy": 413.7,
+   "summary": "Party cleansing: four former senators (Hollander, Vasilev, Monroe, Cruise) and former Treasury and Trade director Beaumont are expelled and convicted of corruption, facing prison.",
+   "category": "economy",
+   "url": "https://www.instagram.com/p/DfZV6NSmwdN3P7bF9mIRtxvyXR0h7IvcL3Whk40/"
+  },
+  {
+   "account": "evan.city",
+   "date": "2026-11-06",
+   "sy": 413.7,
+   "summary": "Portrait of the High Council's Second Order, introducing Maxima Xiaodong, eldest daughter of Kelp Factory architect Cato Xiaodong, alongside Gregorovitch, Burke, Senior Councilor Petrov, and Delacroix.",
+   "category": "announcement",
+   "url": "https://www.instagram.com/p/Dfa3Uw-o_W8CY0uthVGGi_TBkZTskKYozoMATg0/"
+  },
+  {
+   "account": "evan.city",
+   "date": "2026-11-05",
+   "sy": 413.7,
+   "summary": "Inaugural photo of the Fifth Session senators and the Deputy of the Senate; caption gives no names.",
+   "category": "politics",
+   "url": "https://www.instagram.com/p/DfYfrGWIPqYBBZmC1OfdMlwNnrFQuWTBUCcEtg0/"
+  },
+  {
+   "account": "evan.city",
+   "date": "2026-11-04",
+   "sy": 413.6,
+   "summary": "Election results: the Eddie's Party sweeps all nine Fifth Session Senate seats in a self-described green wave.",
+   "category": "politics",
+   "url": "https://www.instagram.com/p/DfVaTljEkpEb3cywCe8tP-ujhI4E_P8aVIu-pU0/"
+  },
+  {
+   "account": "keatonthemayor",
+   "date": "2026-07-26",
+   "sy": 410.6,
+   "summary": "Thanks Fortnite for a Chess City collaboration skin for Cavaliers fans.",
+   "category": "announcement",
+   "url": "https://www.instagram.com/p/DbRxk11sFDmc65KwF5Pnla2oI2UecwBLgH7mSQ0/"
+  }
+ ],
+ "feedCount": 476,
+ "newsLatest": {
+  "id": "news-2025-10-20",
+  "title": "News of the Week — week ending 2025-10-20 (SY402)",
+  "weekEnding": "2025-10-20",
+  "sy": 402
+ },
+ "buildings": {
+  "total": 119,
+  "byCity": {
+   "cowboy-city": 26,
+   "cascadia": 38,
+   "evan-city": 7,
+   "chess-city": 7,
+   "turtle-shores": 6,
+   "coronado-springs": 4,
+   "kelpington": 5,
+   "smurf-village": 4,
+   "birch-springs": 2,
+   "pig-kingdom": 4,
+   "nether-city": 3,
+   "mos-eisley": 3,
+   "heterostine": 1,
+   "h-town": 1,
+   "homosrael": 1,
+   "wythria": 1,
+   "realm": 1,
+   "planned": 5
+  },
+  "byType": {
+   "restaurant": 7,
+   "landmark": 18,
+   "other": 12,
+   "government": 16,
+   "temple": 2,
+   "school": 2,
+   "infrastructure": 10,
+   "stadium": 27,
+   "apartment": 5,
+   "hospital": 1,
+   "factory": 8,
+   "port": 2,
+   "market": 4,
+   "house": 5
+  }
+ },
+ "timeline": {
+  "total": 316,
+  "byDecade": [
+   {
+    "decade": -20,
+    "events": 5
+   },
+   {
+    "decade": -10,
+    "events": 11
+   },
+   {
+    "decade": 0,
+    "events": 18
+   },
+   {
+    "decade": 10,
+    "events": 2
+   },
+   {
+    "decade": 30,
+    "events": 1
+   },
+   {
+    "decade": 50,
+    "events": 1
+   },
+   {
+    "decade": 80,
+    "events": 1
+   },
+   {
+    "decade": 90,
+    "events": 1
+   },
+   {
+    "decade": 100,
+    "events": 1
+   },
+   {
+    "decade": 150,
+    "events": 1
+   },
+   {
+    "decade": 290,
+    "events": 1
+   },
+   {
+    "decade": 300,
+    "events": 1
+   },
+   {
+    "decade": 310,
+    "events": 3
+   },
+   {
+    "decade": 320,
+    "events": 2
+   },
+   {
+    "decade": 330,
+    "events": 6
+   },
+   {
+    "decade": 340,
+    "events": 10
+   },
+   {
+    "decade": 350,
+    "events": 8
+   },
+   {
+    "decade": 360,
+    "events": 10
+   },
+   {
+    "decade": 370,
+    "events": 21
+   },
+   {
+    "decade": 380,
+    "events": 87
+   },
+   {
+    "decade": 390,
+    "events": 80
+   },
+   {
+    "decade": 400,
+    "events": 26
+   },
+   {
+    "decade": 410,
+    "events": 13
+   },
+   {
+    "decade": 420,
+    "events": 6
+   }
+  ]
+ },
+ "standings": [
+  {
+   "city": "Coronado Springs",
+   "team": "Conquistadors",
+   "titles": 3
+  },
+  {
+   "city": "Mos Eisley",
+   "team": "Monkeys",
+   "titles": 3
+  },
+  {
+   "city": "Cascadia",
+   "team": "Cruisers (CJ City origin)",
+   "titles": 2
+  },
+  {
+   "city": "Kelpington",
+   "team": "Corals",
+   "titles": 2
+  },
+  {
+   "city": "Cowboy City",
+   "team": "Creamers / Circle C Brothers",
+   "titles": 1
+  },
+  {
+   "city": "Chess City",
+   "team": "Cavaliers",
+   "titles": 1
+  },
+  {
+   "city": "Turtle Shores",
+   "team": "Trailblazers",
+   "titles": 1
+  },
+  {
+   "city": "Nether City",
+   "team": "Ghasts",
+   "titles": 1
+  },
+  {
+   "city": "Evan City",
+   "team": "Eddies",
+   "titles": 0
+  },
+  {
+   "city": "Birch Springs",
+   "team": "Bobcats",
+   "titles": 0
+  },
+  {
+   "city": "Pig Kingdom (United)",
+   "team": "Hogs",
+   "titles": 0
+  },
+  {
+   "city": "Wythria",
+   "team": "Archangels",
+   "titles": 0
+  },
+  {
+   "city": "Smurf Village",
+   "team": "Stingers",
+   "titles": 0
+  },
+  {
+   "city": "H-Town",
+   "team": "Samurais",
+   "titles": 0
+  }
+ ]
+}
