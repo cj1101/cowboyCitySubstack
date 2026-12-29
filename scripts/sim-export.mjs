@@ -1,7 +1,7 @@
 // Maximal CSV/JSON export of static realm data (Phase E).
 // Usage:
 //   node scripts/sim-export.mjs <dataset|all> [--format csv|json] [--out dir]
-// Datasets: feed timeline cities stats actions-schema chatter compatibility
+// Datasets: feed timeline cities stats actions-schema chatter compatibility buildings building-overlay
 // Default: JSON to stdout; --out writes cowboy-city-<dataset>.<format> files.
 // Unknown values stay blank/null — exports never invent (Nether rule).
 import { mkdirSync, writeFileSync } from "node:fs";

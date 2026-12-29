@@ -11,6 +11,7 @@
 import Link from "next/link";
 import world from "@/lib/world/world-state.json";
 import { BlueMapEmbed, CompareCities, ExportPanel, type SlimCity } from "@/components/world/WorldIslands";
+import { buildingCountsByCity, buildingOverlay } from "@/lib/world/buildings";
 
 const fmt = (n: number | null) =>
   n == null ? "unknown" : n >= 1e9 ? `${(n / 1e9).toFixed(2)}B Rubars` : `${Math.round(n / 1e6)}M Rubars`;
@@ -118,6 +119,21 @@ export default function WorldPage() {
               <li key={line.cityId + line.text}>“{line.text}”</li>
             ))}
           </ul>
+        </section>
+
+        <section className="glass-panel p-6" aria-label="Building registry">
+          <h2 className="text-xl font-bold text-accent-gold">Building registry</h2>
+          <p className="text-text-muted text-sm mt-1">
+            {buildingOverlay().pins.length} lore-seeded buildings ({buildingOverlay().pins.filter((p) => p.coordinates).length} with
+            recorded coordinates — the rest wait for a world snapshot, never invented) across{" "}
+            {buildingCountsByCity().length} cities; border polygons pending BlueMap. Browse,
+            filter and export in the{" "}
+            <Link href="/buildings" className="underline hover:text-accent-gold">Building Registry</Link> —
+            when coordinates land, these pins become the interactive map overlay.
+          </p>
+          <p className="text-text-muted text-sm mt-2">
+            {buildingCountsByCity().map((c) => `${c.city} ${c.total}`).join(" · ")}
+          </p>
         </section>
 
         <section className="glass-panel p-6">

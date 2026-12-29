@@ -20,6 +20,9 @@
 //   node scripts/sim-cli.mjs approvals list [--live]
 //   node scripts/sim-cli.mjs export <dataset|all> [--format csv|json] [--out dir]
 //   node scripts/sim-cli.mjs world
+//   node scripts/sim-cli.mjs buildings list [--city <id>] [--type <t>]
+//        [--status standing|ruined|planned] [--search "..."] [--format csv|json]
+//   node scripts/sim-cli.mjs buildings overlay [--format csv|json]
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { datasets, render } from "./sim-data.mjs";
@@ -119,10 +122,19 @@ else if (cmd === "stats") {
 } else if (cmd === "export") {
   const { execFileSync } = await import("node:child_process");
   execFileSync(process.execPath, ["scripts/sim-export.mjs", ...args.slice(1)], { stdio: "inherit" });
-} else if (cmd === "world") {
+} else if (cmd === "buildings" && sub === "list") {
+  let rows = datasets.buildings();
+  const city = opt("city"), type = opt("type"), status = opt("status"), search = opt("search");
+  if (city) rows = rows.filter((r) => r.cityId === city);
+  if (type) rows = rows.filter((r) => r.type === type);
+  if (status) rows = rows.filter((r) => r.status === status);
+  if (search) rows = rows.filter((r) => `${r.name} ${r.purpose} ${r.signs} ${r.city}`.toLowerCase().includes(search.toLowerCase()));
+  print(rows);
+} else if (cmd === "buildings" && sub === "overlay") print(datasets["building-overlay"]());
+else if (cmd === "world") {
   const w = JSON.parse(readFileSync(resolve(process.cwd(), "lib/world/world-state.json"), "utf8"));
   console.log(JSON.stringify({ syNow: w.syNow, realmGdpRubarsKnown: w.realmGdpRubarsKnown, cities: w.cities.length, rules: w.rules, tech: w.tech, bluemap: w.bluemap }, null, 1));
 } else {
-  console.error("Usage: sim-cli <feed list|actions list|actions submit --dry-run|cities|stats|approvals list|export|world> [--live] [--format csv|json] [--limit N]");
+  console.error("Usage: sim-cli <feed list|actions list|actions submit --dry-run|cities|stats|approvals list|export|world|buildings list|buildings overlay> [--live] [--format csv|json] [--limit N]");
   process.exit(1);
 }

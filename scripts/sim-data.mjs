@@ -25,6 +25,30 @@ export const datasets = {
       }))),
   "actions-schema": () => readJson("lib/world/actions-schema.json").actions,
   chatter: () => readJson("lib/world/world-state.json").chatter,
+  buildings: () =>
+    readJson("lib/world/buildings.json").buildings.map((b) => ({
+      id: b.id, name: b.name, cityId: b.cityId, city: b.city, type: b.type,
+      purpose: b.purpose, signs: b.signs.join("; "),
+      loreRefs: b.loreRefs.map((r) => `#${r.eventIndex} ${r.title} (SY${r.sy})`).join("; "),
+      status: b.status, confidence: b.confidence, scale: b.scale,
+      x: b.coordinates?.x ?? null, y: b.coordinates?.y ?? null, z: b.coordinates?.z ?? null,
+      populationCapacity: b.simEffects?.populationCapacity ?? null,
+      jobs: b.simEffects?.jobs ?? null,
+      gdpRubarsPerYearLow: b.simEffects?.gdpRubarsPerYear[0] ?? null,
+      gdpRubarsPerYearHigh: b.simEffects?.gdpRubarsPerYear[1] ?? null,
+      food: b.simEffects?.food ?? null, happiness: b.simEffects?.happiness ?? null,
+      stability: b.simEffects?.stability ?? null, vibrancy: b.simEffects?.vibrancy ?? null,
+      source: b.source,
+    })),
+  "building-overlay": () => {
+    const r = readJson("lib/world/buildings.json");
+    return r.buildings.map((b) => ({
+      buildingId: b.id, name: b.name, cityId: b.cityId, type: b.type,
+      status: b.status, confidence: b.confidence,
+      x: b.coordinates?.x ?? null, y: b.coordinates?.y ?? null, z: b.coordinates?.z ?? null,
+      borderPolygon: r.cities.find((c) => c.cityId === b.cityId)?.border.polygon ?? null,
+    }));
+  },
   compatibility: () =>
     Object.entries(readJson("lib/world/world-state.json").compatibility).flatMap(([a, row]) =>
       Object.entries(row).map(([b, score]) => ({ cityA: a, cityB: b, compatibility: score }))),

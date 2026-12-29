@@ -1,0 +1,107 @@
+{
+ "editions": [
+  {
+   "id": "news-2025-10-20",
+   "weekEnding": "2025-10-20",
+   "sy": 402,
+   "title": "News of the Week — week ending 2025-10-20 (SY402)",
+   "generatedBy": "scripts/news-of-week.mjs",
+   "sections": [
+    {
+     "category": "sport",
+     "items": [
+      {
+       "account": "realcowboy_city",
+       "date": "2025-10-20",
+       "sy": 402.1,
+       "summary": "Corals are crowned Super Block 19 champions, closing what the caption calls a great 19th season with hopes for many more.",
+       "url": "https://www.instagram.com/p/DQCmAShkd2AR52uYVbLjETaGKEgCdQPM91qfLM0/"
+      },
+      {
+       "account": "realcowboy_city",
+       "date": "2025-10-14",
+       "sy": 401.9,
+       "summary": "Season 19 conference finals: Creamers beat Eddies and Corals beat Trailblazers, setting up a Creamers–Corals Super Block 19.",
+       "url": "https://www.instagram.com/p/DP0DnNDkT9cW1CP7p8GsUjk9A5xiDNrDM44x900/"
+      }
+     ]
+    },
+    {
+     "category": "announcement",
+     "items": [
+      {
+       "account": "keatonthemayor",
+       "date": "2025-10-20",
+       "sy": 402.1,
+       "summary": "Reflects on a finished season and final game against the Eddies, thanking everyone despite disappointing results.",
+       "url": "https://www.instagram.com/p/DQC8L5fj-XrDwwgLxRFnoOqF8ZLzbY67bC0YT80/"
+      }
+     ]
+    },
+    {
+     "category": "culture",
+     "items": [
+      {
+       "account": "corals.corner_",
+       "date": "2025-10-20",
+       "sy": 402.1,
+       "summary": "Celebration of a second consecutive Corals title, the first undisputed, with the day proclaimed Victory Day, a national holiday. · 6 likes",
+       "url": "https://www.instagram.com/p/DQDkeVDEVPGtHTRmsCRqhA6GenHsfpKauRCVgM0/"
+      }
+     ]
+    }
+   ],
+   "registry": {
+    "buildings": 119,
+    "note": "Registry deltas append here once world-scan diffs land."
+   },
+   "quietWeek": false,
+   "captionDraft": "News of the Week (SY402): 4 dispatches from across the realm. Full journal in the app.",
+   "approvalPayload": {
+    "kind": "post",
+    "fromAccount": "real_cascadia",
+    "toAccount": "",
+    "mediaUrl": "",
+    "proposedBy": "news-of-week",
+    "context": "news-2025-10-20",
+    "status": "pending"
+   }
+  },
+  {
+   "id": "news-2026-12-19",
+   "weekEnding": "2026-12-19",
+   "sy": 415,
+   "title": "News of the Week — week ending 2026-12-19 (SY415)",
+   "generatedBy": "scripts/news-of-week.mjs",
+   "sections": [
+    {
+     "category": "politics",
+     "items": [
+      {
+       "account": "realcowboy_city",
+       "date": "2026-12-19",
+       "sy": 415,
+       "summary": "Vice Mayor returns in a personal photo carousel: a meal at Katz's, support for the J's, a Never Forget note, and an East Cowboy tour ending with a dip at Barton Springs.",
+       "url": "https://www.instagram.com/p/DhJLAiNo5g1cE_Nkgij3NV260aOmpSo_gKiPrE0/"
+      }
+     ]
+    }
+   ],
+   "registry": {
+    "buildings": 119,
+    "note": "Registry deltas append here once world-scan diffs land."
+   },
+   "quietWeek": false,
+   "captionDraft": "News of the Week (SY415): 1 dispatches from across the realm. Full journal in the app.",
+   "approvalPayload": {
+    "kind": "post",
+    "fromAccount": "real_cascadia",
+    "toAccount": "",
+    "mediaUrl": "",
+    "proposedBy": "news-of-week",
+    "context": "news-2026-12-19",
+    "status": "pending"
+   }
+  }
+ ]
+}

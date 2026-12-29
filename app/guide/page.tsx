@@ -196,6 +196,20 @@ const HOW_TO: { title: string; body: string[] }[] = [
       "Export feed, timeline, cities, stats, and the action schema as CSV/JSON from /world, or drive everything from the CLI (scripts/sim-cli.mjs).",
     ],
   },
+  {
+    title: "12. Rare world events: the realm is not a news ticker",
+    body: [
+      "A few times per century of play at most — roughly one per Settlement Year, most years none — a major event shakes the realm: a Gleam resurgence, a Rubar shock, a portal surge, a refugee wave, a sporting fever. These are inspired only by the biggest real-world events (wars, elections, disasters, championships), adapted same-shape into realm terms with realm actors and places, and approved by CJ before they become canon. Real people and politics are never copied in.",
+      "When one lands, it arrives in the feed with the numbers shown: severity, public dice, which cities are exposed and why, and a response window. Answer through the prompt shell like any action. Preparation is credited — reserves, stockpiles, diversified trade, mutual-aid treaties, and paid exposure research all count as modifiers. You cannot predict or cause these events; you can only be ready.",
+    ],
+  },
+  {
+    title: "13. Buildings: build it and the realm notices",
+    body: [
+      "Every named building in the realm is in the registry at /buildings — stadiums, restaurants, temples, houses, apartments — with its city, purpose, confidence, and simulated effects on population, jobs, food, happiness, and vibrancy. Build something in the world and, once the world is scanned, it is recognized, classified by the GM (owners may override), and its effects auto-apply; argue the stats with the GM if they look wrong.",
+      "City borders are owner-authoritative but land is disputable and conquerable. A build stays private only if its owner clarifies that with the GM. World refreshes adapt to feed activity, using cheap block-count diffs to spot real changes before any rendering.",
+    ],
+  },
 ];
 
 export default function GuidePage() {

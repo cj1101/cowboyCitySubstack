@@ -126,6 +126,10 @@ const DATASETS: { id: string; label: string; load: () => Promise<Row[]> }[] = [
       }))),
   },
   { id: "actions-schema", label: "Actions schema (guide catalog)", load: async () => (await import("@/lib/world/actions-schema.json")).default.actions as Row[] },
+  {
+    id: "buildings", label: "Building registry (lore-seeded)",
+    load: async () => (await import("@/lib/world/buildings")).buildingExportRows() as Row[],
+  },
 ];
 
 export function ExportPanel() {
