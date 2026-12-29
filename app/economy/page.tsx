@@ -58,6 +58,23 @@ export default function EconomyPage() {
           <p className="text-text-muted text-sm mt-2">Residual is households and unregistered firms — coverage grows as the world scan registers more institutions.</p>
         </div>
 
+        <div className="glass-panel p-6 overflow-x-auto">
+          <h2 className="text-xl font-bold text-accent-gold">Labor · Housing · Public finance · External trade</h2>
+          <p className="text-text-muted text-sm mt-1">Confidence: recorded = named in lore · inferred = implied · low = modeled seed. Nothing modeled is canon.</p>
+          <table className="w-full text-sm mt-3">
+            <thead><tr className="text-left text-text-muted"><th>City</th><th>Jobs</th><th>Avg wage</th><th>Homes/capacity</th><th>Revenue</th><th>Debt/GDP</th><th>Credit</th><th>Exports</th><th>Imports</th></tr></thead>
+            <tbody>{economy.cities.filter((c) => c.gdpRubars).map((c) => (
+              <tr key={c.cityId} className="border-t border-white/10">
+                <td className="py-1">{c.city}</td><td>{c.labor.registeredJobs}</td>
+                <td>{c.labor.avgWageRubars ? `${fmtR(c.labor.avgWageRubars)} R` : "—"}</td>
+                <td>{c.housing.registeredHomes}/{c.housing.registeredCapacity}</td>
+                <td>{c.publicFinance.annualRevenueMidRubars ? `${fmtR(c.publicFinance.annualRevenueMidRubars)} R` : "—"}</td>
+                <td>{c.publicFinance.debtToGdpPct ?? "—"}%</td><td>{c.publicFinance.creditRating ?? "—"}</td>
+                <td>{fmtR(c.externalTrade.exportsModeledRubars)} R</td><td>{fmtR(c.externalTrade.importsModeledRubars)} R</td>
+              </tr>))}</tbody>
+          </table>
+        </div>
+
         <div className="glass-panel p-6">
           <h2 className="text-xl font-bold text-accent-gold">Production workflows</h2>
           <ul className="text-sm mt-3 space-y-2">{economy.workflows.map((w) => (

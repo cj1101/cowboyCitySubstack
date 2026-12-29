@@ -10,10 +10,15 @@ export interface Residual { cityId: string; city: string; gdpRubarsSY395: number
 export interface Workflow { id: string; name: string; inputs: string[]; outputs: string[]; institutionCount: number }
 export interface TradeRoute { id: string; origin: string; destination: string; goods: string; annualValueRubarsModeled: number }
 
+export interface CityEconomy { cityId: string; city: string; gdpRubars: number | null;
+  labor: { registeredJobs: number; avgWageRubars: number | null; confidence: string };
+  housing: { registeredHomes: number; registeredCapacity: number; confidence: string };
+  publicFinance: { annualRevenueMidRubars: number | null; debtToGdpPct: number | null; creditRating: string | null; confidence: string };
+  externalTrade: { exportsModeledRubars: number; importsModeledRubars: number; balanceModeledRubars: number; confidence: string } }
 export const economy = economyJson as unknown as {
   note: string; syNow: number; gdpAsOfSY: number;
   institutions: Institution[]; residuals: Residual[]; workflows: Workflow[];
-  tradeRoutes: TradeRoute[]; materialFlows: unknown[];
+  tradeRoutes: TradeRoute[]; materialFlows: unknown[]; cities: CityEconomy[];
 };
 export const history = historyJson as unknown as {
   schema: { observation: string; rules: string[] }; observations: unknown[];

@@ -56,6 +56,7 @@ export const datasets = {
   residuals: () => readJson("lib/world/economy.json").residuals,
   history: () => readJson("lib/world/history.json").observations,
   backtest: () => [readJson("lib/world/backtest.json")],
+  "city-economy": () => readJson("lib/world/economy.json").cities,
   compatibility: () =>
     Object.entries(readJson("lib/world/world-state.json").compatibility).flatMap(([a, row]) =>
       Object.entries(row).map(([b, score]) => ({ cityA: a, cityB: b, compatibility: score }))),

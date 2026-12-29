@@ -27,7 +27,15 @@
    "employment": 18,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 153340,
+   "avgWageRubars": 8519,
+   "ownership": "private",
+   "supplierSectors": [
+    "agriculture",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-poseidon-s-casino",
@@ -52,7 +60,14 @@
    "employment": 75,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 605000,
+   "avgWageRubars": 8067,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-keaton-s-grand-hotel",
@@ -77,7 +92,14 @@
    "employment": 75,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 605000,
+   "avgWageRubars": 8067,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-the-first-pool",
@@ -102,7 +124,15 @@
    "employment": 10,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 157300,
+   "avgWageRubars": 15730,
+   "ownership": "private",
+   "supplierSectors": [
+    "hospitality-food",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-cowboy-city-jail",
@@ -127,7 +157,14 @@
    "employment": 40,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 52250,
+   "avgWageRubars": 1306,
+   "ownership": "public",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-satanist-church",
@@ -152,7 +189,14 @@
    "employment": 6,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 11688,
+   "avgWageRubars": 1948,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-willis-tower",
@@ -177,7 +221,14 @@
    "employment": 150,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 1210000,
+   "avgWageRubars": 8067,
+   "ownership": "mixed",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-restaurant-tower",
@@ -202,7 +253,15 @@
    "employment": 90,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 766700,
+   "avgWageRubars": 8519,
+   "ownership": "mixed",
+   "supplierSectors": [
+    "agriculture",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-burj-khalifa",
@@ -227,7 +286,15 @@
    "employment": 125,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 1966250,
+   "avgWageRubars": 15730,
+   "ownership": "mixed",
+   "supplierSectors": [
+    "hospitality-food",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-circle-c-school",
@@ -252,7 +319,14 @@
    "employment": 75,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 189750,
+   "avgWageRubars": 2530,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-circle-c-park",
@@ -277,7 +351,15 @@
    "employment": 25,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 393250,
+   "avgWageRubars": 15730,
+   "ownership": "private",
+   "supplierSectors": [
+    "hospitality-food",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-funsie-land",
@@ -302,7 +384,15 @@
    "employment": 125,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 1966250,
+   "avgWageRubars": 15730,
+   "ownership": "mixed",
+   "supplierSectors": [
+    "hospitality-food",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-east-cowboy-airport",
@@ -327,7 +417,14 @@
    "employment": 75,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 529375,
+   "avgWageRubars": 7058,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-cowboy-city-wall",
@@ -352,7 +449,14 @@
    "employment": 75,
    "confidence": "uncertain",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 529375,
+   "avgWageRubars": 7058,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-creamers-home-stadium",
@@ -377,7 +481,15 @@
    "employment": 150,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 2413125,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-eastside-j-s-stadium",
@@ -402,7 +514,15 @@
    "employment": 60,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-united-realms-headquarters-cowboy-city",
@@ -427,7 +547,14 @@
    "employment": 100,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 130625,
+   "avgWageRubars": 1306,
+   "ownership": "public",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-ictc-seat",
@@ -452,7 +579,14 @@
    "employment": 40,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 52250,
+   "avgWageRubars": 1306,
+   "ownership": "public",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-western-power-grid",
@@ -477,7 +611,14 @@
    "employment": 75,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 529375,
+   "avgWageRubars": 7058,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-cascade-colosseum",
@@ -502,7 +643,15 @@
    "employment": 300,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 4826250,
+   "avgWageRubars": 16088,
+   "ownership": "mixed",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-kinetic-stadium",
@@ -527,7 +676,15 @@
    "employment": 300,
    "confidence": "uncertain",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 4826250,
+   "avgWageRubars": 16088,
+   "ownership": "mixed",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-cruisers-amphitheater",
@@ -552,7 +709,15 @@
    "employment": 150,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 2413125,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-apex-station-sphere",
@@ -577,7 +742,14 @@
    "employment": 150,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 1058750,
+   "avgWageRubars": 7058,
+   "ownership": "mixed",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-cascadian-railway",
@@ -602,7 +774,14 @@
    "employment": 75,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 529375,
+   "avgWageRubars": 7058,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-apex-sphere-infirmary",
@@ -627,7 +806,14 @@
    "employment": 45,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 99000,
+   "avgWageRubars": 2200,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-taf-taf-verse",
@@ -652,7 +838,15 @@
    "employment": 45,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 383350,
+   "avgWageRubars": 8519,
+   "ownership": "private",
+   "supplierSectors": [
+    "agriculture",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-sex-museum",
@@ -677,7 +871,15 @@
    "employment": 25,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 393250,
+   "avgWageRubars": 15730,
+   "ownership": "private",
+   "supplierSectors": [
+    "hospitality-food",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-mactavish-distillery",
@@ -702,7 +904,15 @@
    "employment": 80,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 748000,
+   "avgWageRubars": 9350,
+   "ownership": "private",
+   "supplierSectors": [
+    "energy",
+    "raw materials"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-the-rusty-piston",
@@ -727,7 +937,15 @@
    "employment": 7,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 61336,
+   "avgWageRubars": 8762,
+   "ownership": "private",
+   "supplierSectors": [
+    "agriculture",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-labor-exchange",
@@ -752,7 +970,14 @@
    "employment": 40,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 52250,
+   "avgWageRubars": 1306,
+   "ownership": "public",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-the-docklands",
@@ -777,7 +1002,14 @@
    "employment": 125,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 1443750,
+   "avgWageRubars": 11550,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-kinetic-arts-center",
@@ -802,7 +1034,15 @@
    "employment": 25,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 393250,
+   "avgWageRubars": 15730,
+   "ownership": "private",
+   "supplierSectors": [
+    "hospitality-food",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-grumm-s-office",
@@ -827,7 +1067,14 @@
    "employment": 16,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 20900,
+   "avgWageRubars": 1306,
+   "ownership": "public",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-department-of-social-integration",
@@ -852,7 +1099,14 @@
    "employment": 40,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 52250,
+   "avgWageRubars": 1306,
+   "ownership": "public",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-department-of-acoustic-standards",
@@ -877,7 +1131,14 @@
    "employment": 40,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 52250,
+   "avgWageRubars": 1306,
+   "ownership": "public",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-gambitex-satellite-office",
@@ -902,7 +1163,14 @@
    "employment": 30,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 242000,
+   "avgWageRubars": 8067,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-cascadia-bank",
@@ -927,7 +1195,15 @@
    "employment": 35,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 397375,
+   "avgWageRubars": 11354,
+   "ownership": "private",
+   "supplierSectors": [
+    "manufacturing",
+    "agriculture"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-cascadia-market-prison",
@@ -952,7 +1228,15 @@
    "employment": 35,
    "confidence": "uncertain",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 397375,
+   "avgWageRubars": 11354,
+   "ownership": "private",
+   "supplierSectors": [
+    "manufacturing",
+    "agriculture"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-cascadia-butchery",
@@ -977,7 +1261,15 @@
    "employment": 14,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 158950,
+   "avgWageRubars": 11354,
+   "ownership": "private",
+   "supplierSectors": [
+    "manufacturing",
+    "agriculture"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-cascadia-brewery",
@@ -1002,7 +1294,15 @@
    "employment": 80,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 748000,
+   "avgWageRubars": 9350,
+   "ownership": "private",
+   "supplierSectors": [
+    "energy",
+    "raw materials"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-cascadia-metro",
@@ -1027,7 +1327,14 @@
    "employment": 75,
    "confidence": "uncertain",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 529375,
+   "avgWageRubars": 7058,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-church-of-the-hum",
@@ -1052,7 +1359,14 @@
    "employment": 2,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 4675,
+   "avgWageRubars": 2338,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-suburbia-clowns-cascade-venue",
@@ -1077,7 +1391,15 @@
    "employment": 60,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-pinnacle-pioneers-cascade-venue",
@@ -1102,7 +1424,15 @@
    "employment": 60,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-ember-enforcers-cascade-venue",
@@ -1127,7 +1457,15 @@
    "employment": 60,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-cove-crushers-cascade-venue",
@@ -1152,7 +1490,15 @@
    "employment": 60,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-raven-s-renegades-cascade-venue",
@@ -1177,7 +1523,15 @@
    "employment": 60,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-skybound-storm-cascade-venue",
@@ -1202,7 +1556,15 @@
    "employment": 60,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-vista-vipers-cascade-venue",
@@ -1227,7 +1589,15 @@
    "employment": 60,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-apex-predators-cascade-venue",
@@ -1252,7 +1622,15 @@
    "employment": 60,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-evan-city-central-park",
@@ -1277,7 +1655,15 @@
    "employment": 62,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 983125,
+   "avgWageRubars": 15857,
+   "ownership": "private",
+   "supplierSectors": [
+    "hospitality-food",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-evan-city-vertical-farms",
@@ -1302,7 +1688,15 @@
    "employment": 200,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 1870000,
+   "avgWageRubars": 9350,
+   "ownership": "private",
+   "supplierSectors": [
+    "energy",
+    "raw materials"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-evan-city-iron-hubs",
@@ -1327,7 +1721,15 @@
    "employment": 80,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 748000,
+   "avgWageRubars": 9350,
+   "ownership": "private",
+   "supplierSectors": [
+    "energy",
+    "raw materials"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-desert-farms-irrigation",
@@ -1352,7 +1754,14 @@
    "employment": 75,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 529375,
+   "avgWageRubars": 7058,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-eddies-stadium",
@@ -1377,7 +1786,15 @@
    "employment": 150,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 2413125,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-united-realms-headquarters-evan-city",
@@ -1402,7 +1819,14 @@
    "employment": 100,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 130625,
+   "avgWageRubars": 1306,
+   "ownership": "public",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-the-portal",
@@ -1427,7 +1851,15 @@
    "employment": 10,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 157300,
+   "avgWageRubars": 15730,
+   "ownership": "private",
+   "supplierSectors": [
+    "hospitality-food",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-chess-piece-towers",
@@ -1452,7 +1884,15 @@
    "employment": 125,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 1966250,
+   "avgWageRubars": 15730,
+   "ownership": "mixed",
+   "supplierSectors": [
+    "hospitality-food",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-cavaliers-stadium",
@@ -1477,7 +1917,15 @@
    "employment": 150,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 2413125,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-checkmate-computing-headquarters",
@@ -1502,7 +1950,14 @@
    "employment": 75,
    "confidence": "uncertain",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 605000,
+   "avgWageRubars": 8067,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-trailblazers-stadium",
@@ -1527,7 +1982,15 @@
    "employment": 150,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 2413125,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-coronado-council-hall",
@@ -1552,7 +2015,14 @@
    "employment": 40,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 52250,
+   "avgWageRubars": 1306,
+   "ownership": "public",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-conquistadors-stadium",
@@ -1577,7 +2047,15 @@
    "employment": 150,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 2413125,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-coronado-farms",
@@ -1602,7 +2080,15 @@
    "employment": 200,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 1870000,
+   "avgWageRubars": 9350,
+   "ownership": "private",
+   "supplierSectors": [
+    "energy",
+    "raw materials"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-kelp-energy-cooperative-works",
@@ -1627,7 +2113,15 @@
    "employment": 200,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 1870000,
+   "avgWageRubars": 9350,
+   "ownership": "private",
+   "supplierSectors": [
+    "energy",
+    "raw materials"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-corals-stadium",
@@ -1652,7 +2146,15 @@
    "employment": 150,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 2413125,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-kecs-seat",
@@ -1677,7 +2179,14 @@
    "employment": 16,
    "confidence": "uncertain",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 20900,
+   "avgWageRubars": 1306,
+   "ownership": "public",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-structure-block-works",
@@ -1702,7 +2211,15 @@
    "employment": 200,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 1870000,
+   "avgWageRubars": 9350,
+   "ownership": "private",
+   "supplierSectors": [
+    "energy",
+    "raw materials"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-peace-treaty-ground",
@@ -1727,7 +2244,15 @@
    "employment": 25,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 393250,
+   "avgWageRubars": 15730,
+   "ownership": "private",
+   "supplierSectors": [
+    "hospitality-food",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-stingers-stadium",
@@ -1752,7 +2277,15 @@
    "employment": 60,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-bobcats-stadium",
@@ -1777,7 +2310,15 @@
    "employment": 60,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-hogs-stadium",
@@ -1802,7 +2343,15 @@
    "employment": 60,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-ghasts-stadium",
@@ -1827,7 +2376,15 @@
    "employment": 150,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 2413125,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-porcella-s-registration-office",
@@ -1852,7 +2409,14 @@
    "employment": 40,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 52250,
+   "avgWageRubars": 1306,
+   "ownership": "public",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-nether-arms-works",
@@ -1877,7 +2441,15 @@
    "employment": 80,
    "confidence": "uncertain",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 748000,
+   "avgWageRubars": 9350,
+   "ownership": "private",
+   "supplierSectors": [
+    "energy",
+    "raw materials"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-yeet-arenas",
@@ -1902,7 +2474,15 @@
    "employment": 60,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-monkeys-stadium",
@@ -1927,7 +2507,15 @@
    "employment": 150,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 2413125,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-cartel-whisper-drive-depot",
@@ -1952,7 +2540,14 @@
    "employment": 12,
    "confidence": "uncertain",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 96800,
+   "avgWageRubars": 8067,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-h-town-tribune-offices",
@@ -1977,7 +2572,14 @@
    "employment": 30,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 242000,
+   "avgWageRubars": 8067,
+   "ownership": "private",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-samurais-stadium",
@@ -2002,7 +2604,15 @@
    "employment": 60,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-homossad-headquarters",
@@ -2027,7 +2637,14 @@
    "employment": 40,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 52250,
+   "avgWageRubars": 1306,
+   "ownership": "public",
+   "supplierSectors": [
+    "mixed-services"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-archangels-stadium",
@@ -2052,7 +2669,15 @@
    "employment": 60,
    "confidence": "inferred",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 965250,
+   "avgWageRubars": 16088,
+   "ownership": "private",
+   "supplierSectors": [
+    "transport-logistics",
+    "media"
+   ],
+   "depthConfidence": "low"
   },
   {
    "id": "inst-city-requirements-chest-sandbar-at-0-0",
@@ -2077,7 +2702,15 @@
    "employment": 10,
    "confidence": "recorded",
    "visibility": "reported",
-   "source": "building registry simEffects band; tourist/cost splits modeled by sector"
+   "source": "building registry simEffects band; tourist/cost splits modeled by sector",
+   "wageBillRubars": 157300,
+   "avgWageRubars": 15730,
+   "ownership": "private",
+   "supplierSectors": [
+    "hospitality-food",
+    "transport-logistics"
+   ],
+   "depthConfidence": "low"
   }
  ],
  "residuals": [
@@ -3161,6 +3794,600 @@
    "goods": "kelp energy, kelp goods",
    "annualValueRubarsModeled": 692821,
    "confidence": "low"
+  }
+ ],
+ "cities": [
+  {
+   "cityId": "cowboy-city",
+   "city": "Cowboy City",
+   "gdpRubars": 3700000000,
+   "labor": {
+    "registeredJobs": 1389,
+    "populationMid": 305250,
+    "registeredEmploymentSharePct": 0.46,
+    "avgWageRubars": 9522,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 0,
+    "registeredCapacity": 0,
+    "capacityVsPopulationPct": null,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": 481000000,
+    "treasuryMidRubars": 185000000,
+    "debtMidRubars": 647500000,
+    "debtToGdpPct": 17.5,
+    "creditRating": "BBB",
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 24923179,
+    "importsModeledRubars": 24923179,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": 1.35,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "cascadia",
+   "city": "Cascadia",
+   "gdpRubars": 3300000000,
+   "labor": {
+    "registeredJobs": 2214,
+    "populationMid": 272250,
+    "registeredEmploymentSharePct": 0.81,
+    "avgWageRubars": 12445,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 2,
+    "registeredCapacity": 900,
+    "capacityVsPopulationPct": 0.33,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": 429000000,
+    "treasuryMidRubars": 165000000,
+    "debtMidRubars": 577500000,
+    "debtToGdpPct": 17.5,
+    "creditRating": "BB",
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 23926021,
+    "importsModeledRubars": 23926021,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": 1.45,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "evan-city",
+   "city": "Evan City",
+   "gdpRubars": 1000000000,
+   "labor": {
+    "registeredJobs": 677,
+    "populationMid": 82500,
+    "registeredEmploymentSharePct": 0.82,
+    "avgWageRubars": 10091,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 0,
+    "registeredCapacity": 0,
+    "capacityVsPopulationPct": null,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": 130000000,
+    "treasuryMidRubars": 50000000,
+    "debtMidRubars": 175000000,
+    "debtToGdpPct": 17.5,
+    "creditRating": "A",
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 14804022,
+    "importsModeledRubars": 14804022,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": 2.96,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "chess-city",
+   "city": "Chess City",
+   "gdpRubars": 1000000000,
+   "labor": {
+    "registeredJobs": 350,
+    "populationMid": 82500,
+    "registeredEmploymentSharePct": 0.42,
+    "avgWageRubars": 14241,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 0,
+    "registeredCapacity": 0,
+    "capacityVsPopulationPct": null,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": 130000000,
+    "treasuryMidRubars": 50000000,
+    "debtMidRubars": 175000000,
+    "debtToGdpPct": 17.5,
+    "creditRating": "A",
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 14804022,
+    "importsModeledRubars": 14804022,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": 2.96,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "turtle-shores",
+   "city": "Turtle Shores",
+   "gdpRubars": 600000000,
+   "labor": {
+    "registeredJobs": 150,
+    "populationMid": 49500,
+    "registeredEmploymentSharePct": 0.3,
+    "avgWageRubars": 16088,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 2,
+    "registeredCapacity": 135,
+    "capacityVsPopulationPct": 0.27,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": 78000000,
+    "treasuryMidRubars": 30000000,
+    "debtMidRubars": 105000000,
+    "debtToGdpPct": 17.5,
+    "creditRating": "A",
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 11816340,
+    "importsModeledRubars": 11816340,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": 3.94,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "coronado-springs",
+   "city": "Coronado Springs",
+   "gdpRubars": 500000000,
+   "labor": {
+    "registeredJobs": 390,
+    "populationMid": 41250,
+    "registeredEmploymentSharePct": 0.95,
+    "avgWageRubars": 11116,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 0,
+    "registeredCapacity": 0,
+    "capacityVsPopulationPct": null,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": 65000000,
+    "treasuryMidRubars": 25000000,
+    "debtMidRubars": 87500000,
+    "debtToGdpPct": 17.5,
+    "creditRating": "B",
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 10882238,
+    "importsModeledRubars": 10882238,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": 4.35,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "heterostine",
+   "city": "Heterostine",
+   "gdpRubars": 400000000,
+   "labor": {
+    "registeredJobs": 30,
+    "populationMid": 33000,
+    "registeredEmploymentSharePct": 0.09,
+    "avgWageRubars": 8067,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 0,
+    "registeredCapacity": 0,
+    "capacityVsPopulationPct": null,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": 52000000,
+    "treasuryMidRubars": 20000000,
+    "debtMidRubars": 70000000,
+    "debtToGdpPct": 17.5,
+    "creditRating": "BBB",
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 9827796,
+    "importsModeledRubars": 9827796,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": 4.91,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "kelpington",
+   "city": "Kelpington",
+   "gdpRubars": 300000000,
+   "labor": {
+    "registeredJobs": 366,
+    "populationMid": 24750,
+    "registeredEmploymentSharePct": 1.48,
+    "avgWageRubars": 11760,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 0,
+    "registeredCapacity": 0,
+    "capacityVsPopulationPct": null,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": 39000000,
+    "treasuryMidRubars": 15000000,
+    "debtMidRubars": 52500000,
+    "debtToGdpPct": 17.5,
+    "creditRating": "BB",
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 8603942,
+    "importsModeledRubars": 8603942,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": 5.74,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "homosrael",
+   "city": "Homosrael",
+   "gdpRubars": 80000000,
+   "labor": {
+    "registeredJobs": 40,
+    "populationMid": 6600,
+    "registeredEmploymentSharePct": 0.61,
+    "avgWageRubars": 1306,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 0,
+    "registeredCapacity": 0,
+    "capacityVsPopulationPct": null,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": 10400000,
+    "treasuryMidRubars": 4000000,
+    "debtMidRubars": 14000000,
+    "debtToGdpPct": 17.5,
+    "creditRating": "B",
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 0,
+    "importsModeledRubars": 0,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": 0,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "birch-springs",
+   "city": "Birch Springs",
+   "gdpRubars": 50000000,
+   "labor": {
+    "registeredJobs": 60,
+    "populationMid": 4125,
+    "registeredEmploymentSharePct": 1.45,
+    "avgWageRubars": 16088,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 1,
+    "registeredCapacity": 6,
+    "capacityVsPopulationPct": 0.15,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": 6500000,
+    "treasuryMidRubars": 2500000,
+    "debtMidRubars": 8750000,
+    "debtToGdpPct": 17.5,
+    "creditRating": "BBB",
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 0,
+    "importsModeledRubars": 0,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": 0,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "pig-kingdom",
+   "city": "Pig Kingdom (United)",
+   "gdpRubars": 33000000,
+   "labor": {
+    "registeredJobs": 60,
+    "populationMid": 2723,
+    "registeredEmploymentSharePct": 2.2,
+    "avgWageRubars": 16088,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 0,
+    "registeredCapacity": 0,
+    "capacityVsPopulationPct": null,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": 4290000,
+    "treasuryMidRubars": 1650000,
+    "debtMidRubars": 5775000,
+    "debtToGdpPct": 17.5,
+    "creditRating": "B",
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 0,
+    "importsModeledRubars": 0,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": 0,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "wythria",
+   "city": "Wythria",
+   "gdpRubars": 12000000,
+   "labor": {
+    "registeredJobs": 60,
+    "populationMid": 990,
+    "registeredEmploymentSharePct": 6.06,
+    "avgWageRubars": 16088,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 0,
+    "registeredCapacity": 0,
+    "capacityVsPopulationPct": null,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": 1560000,
+    "treasuryMidRubars": 600000,
+    "debtMidRubars": 2100000,
+    "debtToGdpPct": 17.5,
+    "creditRating": "CCC",
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 0,
+    "importsModeledRubars": 0,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": 0,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "smurf-village",
+   "city": "Smurf Village",
+   "gdpRubars": 10000000,
+   "labor": {
+    "registeredJobs": 285,
+    "populationMid": 825,
+    "registeredEmploymentSharePct": 34.55,
+    "avgWageRubars": 11328,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 1,
+    "registeredCapacity": 120,
+    "capacityVsPopulationPct": 14.55,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": 1300000,
+    "treasuryMidRubars": 500000,
+    "debtMidRubars": 1750000,
+    "debtToGdpPct": 17.5,
+    "creditRating": "CCC",
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 0,
+    "importsModeledRubars": 0,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": 0,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "nether-city",
+   "city": "Nether City",
+   "gdpRubars": null,
+   "labor": {
+    "registeredJobs": 270,
+    "populationMid": null,
+    "registeredEmploymentSharePct": null,
+    "avgWageRubars": 11901,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 0,
+    "registeredCapacity": 0,
+    "capacityVsPopulationPct": null,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": null,
+    "treasuryMidRubars": null,
+    "debtMidRubars": null,
+    "debtToGdpPct": null,
+    "creditRating": null,
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 0,
+    "importsModeledRubars": 0,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": null,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "mos-eisley",
+   "city": "Mos Eisley",
+   "gdpRubars": null,
+   "labor": {
+    "registeredJobs": 222,
+    "populationMid": null,
+    "registeredEmploymentSharePct": null,
+    "avgWageRubars": 15654,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 0,
+    "registeredCapacity": 0,
+    "capacityVsPopulationPct": null,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": null,
+    "treasuryMidRubars": null,
+    "debtMidRubars": null,
+    "debtToGdpPct": null,
+    "creditRating": null,
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 0,
+    "importsModeledRubars": 0,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": null,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
+  },
+  {
+   "cityId": "h-town",
+   "city": "H-Town",
+   "gdpRubars": null,
+   "labor": {
+    "registeredJobs": 60,
+    "populationMid": null,
+    "registeredEmploymentSharePct": null,
+    "avgWageRubars": 16088,
+    "confidence": "low",
+    "note": "Registered institutions only; informal labor in residual."
+   },
+   "housing": {
+    "registeredHomes": 0,
+    "registeredCapacity": 0,
+    "capacityVsPopulationPct": null,
+    "confidence": "low",
+    "note": "Registry seed only; world scan will register actual housing stock."
+   },
+   "publicFinance": {
+    "annualRevenueMidRubars": null,
+    "treasuryMidRubars": null,
+    "debtMidRubars": null,
+    "debtToGdpPct": null,
+    "creditRating": null,
+    "confidence": "low",
+    "visibility": "reported"
+   },
+   "externalTrade": {
+    "exportsModeledRubars": 0,
+    "importsModeledRubars": 0,
+    "balanceModeledRubars": 0,
+    "tradeOpennessPctGdp": null,
+    "confidence": "low",
+    "note": "Gravity-modeled inter-city flows; extra-realm trade unmeasured."
+   }
   }
  ]
 }
