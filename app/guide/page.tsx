@@ -258,6 +258,9 @@ export default function GuidePage() {
             Short version first, then the deep catalog of everything you can attempt.
           </p>
           <p className="text-text-muted mt-2 text-sm">
+            Start immersive: <Link href="/guide/story" className="hover:text-accent-gold underline">Running Your City (manual)</Link>,{" "}
+            <Link href="/guide/books" className="hover:text-accent-gold underline">Guidebooks</Link>,{" "}
+            <Link href="/guide/actions" className="hover:text-accent-gold underline">Confirmed actions &amp; consequences</Link>.{" "}
             Companion pages: <Link href="/play" className="hover:text-accent-gold underline">Prompt Shell (act now)</Link>,{" "}
             <Link href="/master-timeline" className="hover:text-accent-gold underline">Master Timeline</Link>,{" "}
             <Link href="/instagram" className="hover:text-accent-gold underline">Instagram feed</Link>,{" "}

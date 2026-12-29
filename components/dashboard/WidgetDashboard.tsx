@@ -79,6 +79,13 @@ function WidgetBody({ w, own }: { w: WidgetConfig; own: string[] }) {
     case "standings":
       return (<ul className="text-sm space-y-1">{summary.standings.map((s) => <li key={s.team}>{s.team} — {s.titles} title{s.titles === 1 ? "" : "s"} <span className="text-text-muted">({s.city})</span></li>)}
         <li className="text-text-muted text-xs">RFL mirrored, never invented. Cascade is in-sim.</li></ul>);
+    case "news-day":
+      return summary.headlines ? (<div><p className="text-sm font-bold mb-1">{summary.headlines.title}</p>
+        <ul className="space-y-1 text-sm">{summary.headlines.items.slice(0, Number(w.params.limit ?? 6)).map((h) => (
+          <li key={h.url}><a className="hover:underline" href={h.url} target="_blank" rel="noreferrer">{h.headline}</a>{" "}
+            <span className="text-xs text-text-muted">@{h.account} · {h.date}</span></li>))}</ul>
+        <p className="text-xs text-text-muted mt-1">GM-written daily from feed/logs. <Link className="underline" href="/instagram">Full feed</Link> · <Link className="underline" href="/news">Weekly journal</Link></p></div>)
+        : <p className="text-sm">No headlines yet — run scripts/news-of-day.mjs.</p>;
     case "news":
       return summary.newsLatest ? <p className="text-sm">{summary.newsLatest.title}<br /><Link className="underline" href="/news">Journals archive</Link> · Saturdays</p> : <p className="text-sm">No edition yet.</p>;
     case "buildings":

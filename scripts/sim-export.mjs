@@ -1,7 +1,7 @@
 // Maximal CSV/JSON export of static realm data (Phase E).
 // Usage:
 //   node scripts/sim-export.mjs <dataset|all> [--format csv|json] [--out dir]
-// Datasets: feed timeline cities stats actions-schema chatter compatibility buildings building-overlay
+// Datasets: feed timeline cities stats actions-schema actions-registry headlines chatter compatibility buildings building-overlay
 //   institutions trade-routes material-flows workflows residuals history city-economy
 //   movement-cities tourist-flows domestic-tourism migration-flows commuting-matrix
 //   movement-corridors location-districts institution-locations transport-nodes displacement-signals

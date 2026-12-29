@@ -24,6 +24,17 @@ export const datasets = {
         visibility: s.visibility, source: s.source, confidence: s.confidence, note: s.note ?? "",
       }))),
   "actions-schema": () => readJson("lib/world/actions-schema.json").actions,
+  "actions-registry": () =>
+    readJson("lib/guide/actions-registry.json").actions.map((a) => ({
+      id: a.id, name: a.name, category: a.category, guidebook: a.guidebook,
+      status: a.status, visibility: a.visibility, effort: a.effort,
+      example: a.example,
+      numericConsequences: a.numericConsequences.join(" "),
+      qualitativeConsequences: a.qualitativeConsequences.join(" "),
+      dataFieldsThatCanChange: a.dataFieldsThatCanChange.join("; "),
+      resolution: a.resolution, feedRule: a.feedRule,
+    })),
+  headlines: () => readJson("lib/news/headlines.json").headlines,
   chatter: () => readJson("lib/world/world-state.json").chatter,
   buildings: () =>
     readJson("lib/world/buildings.json").buildings.map((b) => ({

@@ -27,6 +27,17 @@
     "Trade flows reroute along new treaty lines",
     "Bloc obligations can trigger in future wars"
    ],
+   "numericConsequences": [
+    "Trade pact: material-flow value typically +5–25% on affected routes over 1–3 SY",
+    "Embargo: both sides lose flow-scaled income; smuggling share rises ~1–5 pts",
+    "Compatibility shifts ±2–10 per major diplomatic act"
+   ],
+   "qualitativeConsequences": [
+    "Refusals and snubs are remembered. A public offer refused in public costs face.",
+    "Relations and compatibility shift with every observer, not just the counterparty",
+    "Trade flows reroute along new treaty lines",
+    "Bloc obligations can trigger in future wars"
+   ],
    "dataFieldsThatCanChange": [
     "treaties[] (new/amended/expired)",
     "stats.urStatus",
@@ -51,6 +62,17 @@
    "how": "When a deal is struck, the shell suggests formalizing it as a treaty (trade, non-aggression, alliance, border, peace). Both parties confirm; it lands on the Treaties page and the feed.",
    "example": "“Formalize our deal with Turtle Shores as a 10-year non-aggression treaty.”",
    "potentialConsequences": [
+    "Treaties bind. Breaking one is a realm-wide event — the two Smurf Village Peace Treaties (SY312 clan peace; the Realm War treaty that founded the UR) still shape politics centuries later.",
+    "Relations and compatibility shift with every observer, not just the counterparty",
+    "Trade flows reroute along new treaty lines",
+    "Bloc obligations can trigger in future wars"
+   ],
+   "numericConsequences": [
+    "Trade pact: material-flow value typically +5–25% on affected routes over 1–3 SY",
+    "Embargo: both sides lose flow-scaled income; smuggling share rises ~1–5 pts",
+    "Compatibility shifts ±2–10 per major diplomatic act"
+   ],
+   "qualitativeConsequences": [
     "Treaties bind. Breaking one is a realm-wide event — the two Smurf Village Peace Treaties (SY312 clan peace; the Realm War treaty that founded the UR) still shape politics centuries later.",
     "Relations and compatibility shift with every observer, not just the counterparty",
     "Trade flows reroute along new treaty lines",
@@ -85,6 +107,17 @@
     "Trade flows reroute along new treaty lines",
     "Bloc obligations can trigger in future wars"
    ],
+   "numericConsequences": [
+    "Trade pact: material-flow value typically +5–25% on affected routes over 1–3 SY",
+    "Embargo: both sides lose flow-scaled income; smuggling share rises ~1–5 pts",
+    "Compatibility shifts ±2–10 per major diplomatic act"
+   ],
+   "qualitativeConsequences": [
+    "Blocs constrain your future moves and can drag you into others' wars.",
+    "Relations and compatibility shift with every observer, not just the counterparty",
+    "Trade flows reroute along new treaty lines",
+    "Bloc obligations can trigger in future wars"
+   ],
    "dataFieldsThatCanChange": [
     "treaties[] (new/amended/expired)",
     "stats.urStatus",
@@ -109,6 +142,17 @@
    "how": "Offer to arbitrate between two cities. The GM presents each side's stated terms; your proposed settlement needs both signatures to bind.",
    "example": "“Offer to mediate the Birch Springs–Smurf Village border dispute.”",
    "potentialConsequences": [
+    "Successful mediation buys prestige; a biased ruling buys enemies.",
+    "Relations and compatibility shift with every observer, not just the counterparty",
+    "Trade flows reroute along new treaty lines",
+    "Bloc obligations can trigger in future wars"
+   ],
+   "numericConsequences": [
+    "Trade pact: material-flow value typically +5–25% on affected routes over 1–3 SY",
+    "Embargo: both sides lose flow-scaled income; smuggling share rises ~1–5 pts",
+    "Compatibility shifts ±2–10 per major diplomatic act"
+   ],
+   "qualitativeConsequences": [
     "Successful mediation buys prestige; a biased ruling buys enemies.",
     "Relations and compatibility shift with every observer, not just the counterparty",
     "Trade flows reroute along new treaty lines",
@@ -143,6 +187,17 @@
     "Trade flows reroute along new treaty lines",
     "Bloc obligations can trigger in future wars"
    ],
+   "numericConsequences": [
+    "Trade pact: material-flow value typically +5–25% on affected routes over 1–3 SY",
+    "Embargo: both sides lose flow-scaled income; smuggling share rises ~1–5 pts",
+    "Compatibility shifts ±2–10 per major diplomatic act"
+   ],
+   "qualitativeConsequences": [
+    "Ultimatums that expire unenforced teach the realm to ignore you.",
+    "Relations and compatibility shift with every observer, not just the counterparty",
+    "Trade flows reroute along new treaty lines",
+    "Bloc obligations can trigger in future wars"
+   ],
    "dataFieldsThatCanChange": [
     "treaties[] (new/amended/expired)",
     "stats.urStatus",
@@ -167,6 +222,17 @@
    "how": "State your casus belli and war goal (territory, tribute, regime change, revenge). Allies get called in per treaty. The GM sets forces from your budget, population, and readiness — you cannot field an army you haven't paid for.",
    "example": "“Declare war on the raider clans to secure the east road.”",
    "potentialConsequences": [
+    "War is permanent-outcome territory: cities have fallen, a nuke has been lit (who lit it is still disputed), Season 20 was never crowned because the record pivots to war.",
+    "Refugee and migration flows follow the fighting",
+    "Trade, tourism, and shadow economy reprice around the front",
+    "Home-front approval and factions react to cost and outcome"
+   ],
+   "numericConsequences": [
+    "Major campaign cost: ~4–15% of GDP/yr; debt-financed ceiling 35% of GDP",
+    "Casualties/population: raids <0.1%, sieges/wars 1–20% in affected cities (Cascadia civil-war precedent: −80%)",
+    "Treasury band healthy 2–8% of GDP; war drains below band within 1–2 SY unfunded"
+   ],
+   "qualitativeConsequences": [
     "War is permanent-outcome territory: cities have fallen, a nuke has been lit (who lit it is still disputed), Season 20 was never crowned because the record pivots to war.",
     "Refugee and migration flows follow the fighting",
     "Trade, tourism, and shadow economy reprice around the front",
@@ -206,6 +272,17 @@
     "Trade, tourism, and shadow economy reprice around the front",
     "Home-front approval and factions react to cost and outcome"
    ],
+   "numericConsequences": [
+    "Major campaign cost: ~4–15% of GDP/yr; debt-financed ceiling 35% of GDP",
+    "Casualties/population: raids <0.1%, sieges/wars 1–20% in affected cities (Cascadia civil-war precedent: −80%)",
+    "Treasury band healthy 2–8% of GDP; war drains below band within 1–2 SY unfunded"
+   ],
+   "qualitativeConsequences": [
+    "Chance is real: a prepared underdog can win; a careless giant can bleed. Losses, deaths of named characters, and ruined districts persist.",
+    "Refugee and migration flows follow the fighting",
+    "Trade, tourism, and shadow economy reprice around the front",
+    "Home-front approval and factions react to cost and outcome"
+   ],
    "dataFieldsThatCanChange": [
     "stats.militaryIndex",
     "stats.militaryReadiness",
@@ -235,6 +312,17 @@
    "how": "Surround and starve rather than storm. Costs upkeep every month; the defender's stockpiles, relief allies, and your supply lines decide it as much as dice.",
    "example": "“Blockade the harbor, let winter do the work.”",
    "potentialConsequences": [
+    "Long sieges ruin the prize you're trying to take and sour neutral opinion.",
+    "Refugee and migration flows follow the fighting",
+    "Trade, tourism, and shadow economy reprice around the front",
+    "Home-front approval and factions react to cost and outcome"
+   ],
+   "numericConsequences": [
+    "Major campaign cost: ~4–15% of GDP/yr; debt-financed ceiling 35% of GDP",
+    "Casualties/population: raids <0.1%, sieges/wars 1–20% in affected cities (Cascadia civil-war precedent: −80%)",
+    "Treasury band healthy 2–8% of GDP; war drains below band within 1–2 SY unfunded"
+   ],
+   "qualitativeConsequences": [
     "Long sieges ruin the prize you're trying to take and sour neutral opinion.",
     "Refugee and migration flows follow the fighting",
     "Trade, tourism, and shadow economy reprice around the front",
@@ -274,6 +362,17 @@
     "Trade, tourism, and shadow economy reprice around the front",
     "Home-front approval and factions react to cost and outcome"
    ],
+   "numericConsequences": [
+    "Major campaign cost: ~4–15% of GDP/yr; debt-financed ceiling 35% of GDP",
+    "Casualties/population: raids <0.1%, sieges/wars 1–20% in affected cities (Cascadia civil-war precedent: −80%)",
+    "Treasury band healthy 2–8% of GDP; war drains below band within 1–2 SY unfunded"
+   ],
+   "qualitativeConsequences": [
+    "Harsh terms plant the next war; generous ones can make a friend of an enemy.",
+    "Refugee and migration flows follow the fighting",
+    "Trade, tourism, and shadow economy reprice around the front",
+    "Home-front approval and factions react to cost and outcome"
+   ],
    "dataFieldsThatCanChange": [
     "stats.militaryIndex",
     "stats.militaryReadiness",
@@ -308,6 +407,17 @@
     "Trade, tourism, and shadow economy reprice around the front",
     "Home-front approval and factions react to cost and outcome"
    ],
+   "numericConsequences": [
+    "Major campaign cost: ~4–15% of GDP/yr; debt-financed ceiling 35% of GDP",
+    "Casualties/population: raids <0.1%, sieges/wars 1–20% in affected cities (Cascadia civil-war precedent: −80%)",
+    "Treasury band healthy 2–8% of GDP; war drains below band within 1–2 SY unfunded"
+   ],
+   "qualitativeConsequences": [
+    "Raids escalate. Deniability fails on bad rolls — then it's your flag on the feed.",
+    "Refugee and migration flows follow the fighting",
+    "Trade, tourism, and shadow economy reprice around the front",
+    "Home-front approval and factions react to cost and outcome"
+   ],
    "dataFieldsThatCanChange": [
     "stats.militaryIndex",
     "stats.militaryReadiness",
@@ -337,6 +447,17 @@
    "how": "Allocate your city's annual budget across military, building, research, culture, welfare, and reserves. Revenue is bounded by GDP (see the table below) — the GM rejects budgets the numbers can't carry.",
    "example": "“Budget: 30% building, 20% military, 15% research, rest reserves.”",
    "potentialConsequences": [
+    "Over-taxing shrinks growth and approval; deficit spending accrues debt with interest and creditors.",
+    "Prices, wages, and institution revenue adjust across supplier sectors",
+    "Credit and debt costs reprice for neighbors too",
+    "Tourist vs local revenue mix shifts with policy"
+   ],
+   "numericConsequences": [
+    "Budget slices are % of GDP; project >10% of GDP = generational",
+    "Tariff changes move revenue/traffic in opposite directions, ~±5–20% on affected flows",
+    "Default: credit rating collapse, borrowing cost +several pts for a generation"
+   ],
+   "qualitativeConsequences": [
     "Over-taxing shrinks growth and approval; deficit spending accrues debt with interest and creditors.",
     "Prices, wages, and institution revenue adjust across supplier sectors",
     "Credit and debt costs reprice for neighbors too",
@@ -377,6 +498,17 @@
     "Credit and debt costs reprice for neighbors too",
     "Tourist vs local revenue mix shifts with policy"
    ],
+   "numericConsequences": [
+    "Budget slices are % of GDP; project >10% of GDP = generational",
+    "Tariff changes move revenue/traffic in opposite directions, ~±5–20% on affected flows",
+    "Default: credit rating collapse, borrowing cost +several pts for a generation"
+   ],
+   "qualitativeConsequences": [
+    "Trade creates dependence — embargoes and wars then hurt you too.",
+    "Prices, wages, and institution revenue adjust across supplier sectors",
+    "Credit and debt costs reprice for neighbors too",
+    "Tourist vs local revenue mix shifts with policy"
+   ],
    "dataFieldsThatCanChange": [
     "stats.gdpRubars",
     "stats.treasuryBandRubars",
@@ -407,6 +539,17 @@
    "how": "Lend Rubars at interest, fund another city's project for a share, or borrow against future revenue. Terms are logged; defaults are public events.",
    "example": "“Lend Birch Springs 5M Rubars at 6% over 10 years for their mill.”",
    "potentialConsequences": [
+    "Genevieve's bribery ledger surfaced years later (SY407–410) and helped end a regime. Paper trails persist.",
+    "Prices, wages, and institution revenue adjust across supplier sectors",
+    "Credit and debt costs reprice for neighbors too",
+    "Tourist vs local revenue mix shifts with policy"
+   ],
+   "numericConsequences": [
+    "Budget slices are % of GDP; project >10% of GDP = generational",
+    "Tariff changes move revenue/traffic in opposite directions, ~±5–20% on affected flows",
+    "Default: credit rating collapse, borrowing cost +several pts for a generation"
+   ],
+   "qualitativeConsequences": [
     "Genevieve's bribery ledger surfaced years later (SY407–410) and helped end a regime. Paper trails persist.",
     "Prices, wages, and institution revenue adjust across supplier sectors",
     "Credit and debt costs reprice for neighbors too",
@@ -447,6 +590,17 @@
     "Credit and debt costs reprice for neighbors too",
     "Tourist vs local revenue mix shifts with policy"
    ],
+   "numericConsequences": [
+    "Budget slices are % of GDP; project >10% of GDP = generational",
+    "Tariff changes move revenue/traffic in opposite directions, ~±5–20% on affected flows",
+    "Default: credit rating collapse, borrowing cost +several pts for a generation"
+   ],
+   "qualitativeConsequences": [
+    "Tariff wars are still wars; smuggling tolerance enriches criminals you may later need to fight.",
+    "Prices, wages, and institution revenue adjust across supplier sectors",
+    "Credit and debt costs reprice for neighbors too",
+    "Tourist vs local revenue mix shifts with policy"
+   ],
    "dataFieldsThatCanChange": [
     "stats.gdpRubars",
     "stats.treasuryBandRubars",
@@ -477,6 +631,17 @@
    "how": "Rubars are the realm's money. A city can issue local scrip or devalue to escape debt — at the cost of trust, trade terms, and savings wiped out at home.",
    "example": "“Issue harbor scrip redeemable in Rubars to fund the pier.”",
    "potentialConsequences": [
+    "Monetary tricks are remembered by every merchant in the realm.",
+    "Prices, wages, and institution revenue adjust across supplier sectors",
+    "Credit and debt costs reprice for neighbors too",
+    "Tourist vs local revenue mix shifts with policy"
+   ],
+   "numericConsequences": [
+    "Budget slices are % of GDP; project >10% of GDP = generational",
+    "Tariff changes move revenue/traffic in opposite directions, ~±5–20% on affected flows",
+    "Default: credit rating collapse, borrowing cost +several pts for a generation"
+   ],
+   "qualitativeConsequences": [
     "Monetary tricks are remembered by every merchant in the realm.",
     "Prices, wages, and institution revenue adjust across supplier sectors",
     "Credit and debt costs reprice for neighbors too",
@@ -517,6 +682,17 @@
     "Neighboring districts and tourist flows respond",
     "Unregistered builds prompt GM clarification before implementation"
    ],
+   "numericConsequences": [
+    "Landmark/district: ~1–10% of GDP over construction years; wonder >10%",
+    "Registry effects: jobs, population capacity, GDP/yr bands per building scale",
+    "Housing/water: population growth responds over 2–5 SY"
+   ],
+   "qualitativeConsequences": [
+    "Buildings are polemic too: the Manifesto of the Recumbent's Katz's Deli and One World Trade helped split the realm. What you build says what you are.",
+    "Jobs, housing capacity, and vibrancy move as effects auto-apply",
+    "Neighboring districts and tourist flows respond",
+    "Unregistered builds prompt GM clarification before implementation"
+   ],
    "dataFieldsThatCanChange": [
     "buildings[] (new/expanded/demolished entry)",
     "buildings[].simEffects.populationCapacity",
@@ -542,6 +718,17 @@
    "how": "Unglamorous, decisive. Roads speed armies and trade; walls change siege math; water and housing decide whether population grows or sickens. New cities must follow the City Requirements book (kept in a chest on the sandbar at 0,0).",
    "example": "“Pave the east road and dig wells in the new quarter.”",
    "potentialConsequences": [
+    "Neglect compounds: housing expansion for all cities is a standing task of the realm.",
+    "Jobs, housing capacity, and vibrancy move as effects auto-apply",
+    "Neighboring districts and tourist flows respond",
+    "Unregistered builds prompt GM clarification before implementation"
+   ],
+   "numericConsequences": [
+    "Landmark/district: ~1–10% of GDP over construction years; wonder >10%",
+    "Registry effects: jobs, population capacity, GDP/yr bands per building scale",
+    "Housing/water: population growth responds over 2–5 SY"
+   ],
+   "qualitativeConsequences": [
     "Neglect compounds: housing expansion for all cities is a standing task of the realm.",
     "Jobs, housing capacity, and vibrancy move as effects auto-apply",
     "Neighboring districts and tourist flows respond",
@@ -577,6 +764,17 @@
     "Neighboring districts and tourist flows respond",
     "Unregistered builds prompt GM clarification before implementation"
    ],
+   "numericConsequences": [
+    "Landmark/district: ~1–10% of GDP over construction years; wonder >10%",
+    "Registry effects: jobs, population capacity, GDP/yr bands per building scale",
+    "Housing/water: population growth responds over 2–5 SY"
+   ],
+   "qualitativeConsequences": [
+    "Demolishing a beloved landmark is a political act, not a construction task.",
+    "Jobs, housing capacity, and vibrancy move as effects auto-apply",
+    "Neighboring districts and tourist flows respond",
+    "Unregistered builds prompt GM clarification before implementation"
+   ],
    "dataFieldsThatCanChange": [
     "buildings[] (new/expanded/demolished entry)",
     "buildings[].simEffects.populationCapacity",
@@ -602,6 +800,17 @@
    "how": "Multi-year, multi-city projects: canals, great bridges, a realm archive. Needs partners, funding across elections, and luck.",
    "example": "“Propose a canal linking the bay cities, costs shared by GDP.”",
    "potentialConsequences": [
+    "Wonders outlive regimes — and unfinished ones outlive them louder.",
+    "Jobs, housing capacity, and vibrancy move as effects auto-apply",
+    "Neighboring districts and tourist flows respond",
+    "Unregistered builds prompt GM clarification before implementation"
+   ],
+   "numericConsequences": [
+    "Landmark/district: ~1–10% of GDP over construction years; wonder >10%",
+    "Registry effects: jobs, population capacity, GDP/yr bands per building scale",
+    "Housing/water: population growth responds over 2–5 SY"
+   ],
+   "qualitativeConsequences": [
     "Wonders outlive regimes — and unfinished ones outlive them louder.",
     "Jobs, housing capacity, and vibrancy move as effects auto-apply",
     "Neighboring districts and tourist flows respond",
@@ -637,6 +846,16 @@
     "Migration responds to policy over years",
     "Legitimacy changes price every future decree"
    ],
+   "numericConsequences": [
+    "Approval/legitimacy/stability move ±2–15 pts per major act or broken promise",
+    "Population policy: migration/birth effects compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
+    "You can lose. Losing gracefully, disputing, or refusing to leave are all moves — with different prices.",
+    "Factions reposition around winners, losers, and broken promises",
+    "Migration responds to policy over years",
+    "Legitimacy changes price every future decree"
+   ],
    "dataFieldsThatCanChange": [
     "stats.ruler",
     "stats.government",
@@ -662,6 +881,16 @@
    "how": "Make specific promises (the GM tracks whether you keep them), debate rivals, endorse another city's candidate, or fund a campaign — openly or not.",
    "example": "“Endorse the Chess City reform candidate; promise a trade pact if she wins.”",
    "potentialConsequences": [
+    "Broken promises are campaign material for your opponents, forever.",
+    "Factions reposition around winners, losers, and broken promises",
+    "Migration responds to policy over years",
+    "Legitimacy changes price every future decree"
+   ],
+   "numericConsequences": [
+    "Approval/legitimacy/stability move ±2–15 pts per major act or broken promise",
+    "Population policy: migration/birth effects compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
     "Broken promises are campaign material for your opponents, forever.",
     "Factions reposition around winners, losers, and broken promises",
     "Migration responds to policy over years",
@@ -697,6 +926,16 @@
     "Migration responds to policy over years",
     "Legitimacy changes price every future decree"
    ],
+   "numericConsequences": [
+    "Approval/legitimacy/stability move ±2–15 pts per major act or broken promise",
+    "Population policy: migration/birth effects compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
+    "Regime acts echo: the Halloway Incident (~SY390) is still the reference point for overreach.",
+    "Factions reposition around winners, losers, and broken promises",
+    "Migration responds to policy over years",
+    "Legitimacy changes price every future decree"
+   ],
    "dataFieldsThatCanChange": [
     "stats.ruler",
     "stats.government",
@@ -722,6 +961,16 @@
    "how": "Rule by decree when you hold the authority — fast, effective, and legitimacy-expensive. Emergency powers that never lapse become the regime.",
    "example": "“Decree grain rationing until the harvest.”",
    "potentialConsequences": [
+    "Genevieve's decrees and Final Directive are the cautionary tale. The feed remembers.",
+    "Factions reposition around winners, losers, and broken promises",
+    "Migration responds to policy over years",
+    "Legitimacy changes price every future decree"
+   ],
+   "numericConsequences": [
+    "Approval/legitimacy/stability move ±2–15 pts per major act or broken promise",
+    "Population policy: migration/birth effects compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
     "Genevieve's decrees and Final Directive are the cautionary tale. The feed remembers.",
     "Factions reposition around winners, losers, and broken promises",
     "Migration responds to policy over years",
@@ -757,6 +1006,16 @@
     "Migration responds to policy over years",
     "Legitimacy changes price every future decree"
    ],
+   "numericConsequences": [
+    "Approval/legitimacy/stability move ±2–15 pts per major act or broken promise",
+    "Population policy: migration/birth effects compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
+    "A bad general loses wars you would have won; a loyal one may not stay loyal.",
+    "Factions reposition around winners, losers, and broken promises",
+    "Migration responds to policy over years",
+    "Legitimacy changes price every future decree"
+   ],
    "dataFieldsThatCanChange": [
     "stats.ruler",
     "stats.government",
@@ -782,6 +1041,15 @@
    "how": "Cascade is INSIDE the simulation: the ancient sport codified under Mayor Vex (Centennial Cup, Grand Kinetic Cycle), revived ~SY390 with eight teams. You can found, fund, and manage a team; matches are simulated by the GM with dice and your preparation decisions.",
    "example": "“Fund a Cascade team, hire for speed, train through the off-season.”",
    "potentialConsequences": [
+    "Season 1: Suburbia Clowns beat the dominant Skybound Storm 70–62. Season 2: seventh-seed Cove Crushers (4–10) won it all. Favorites fall here too.",
+    "Tourism and institution revenue follow the season",
+    "Player contracts bind future budgets",
+    "Rivalry results move approval and compatibility"
+   ],
+   "numericConsequences": [
+    "Team funding: ~0.1–1% of GDP/season; cup hosting spike in tourist flows +10–40% that year"
+   ],
+   "qualitativeConsequences": [
     "Season 1: Suburbia Clowns beat the dominant Skybound Storm 70–62. Season 2: seventh-seed Cove Crushers (4–10) won it all. Favorites fall here too.",
     "Tourism and institution revenue follow the season",
     "Player contracts bind future budgets",
@@ -814,6 +1082,15 @@
     "Player contracts bind future budgets",
     "Rivalry results move approval and compatibility"
    ],
+   "numericConsequences": [
+    "Team funding: ~0.1–1% of GDP/season; cup hosting spike in tourist flows +10–40% that year"
+   ],
+   "qualitativeConsequences": [
+    "A botched cup is a realm-wide embarrassment; a great one is soft power for a generation.",
+    "Tourism and institution revenue follow the season",
+    "Player contracts bind future budgets",
+    "Rivalry results move approval and compatibility"
+   ],
    "dataFieldsThatCanChange": [
     "institutions[] (team revenue, tourist/local split)",
     "stats.vibrancyIndex",
@@ -836,6 +1113,15 @@
    "how": "Scout talent (including from villages and rival cities), offer contracts in Rubars, develop youth. Poaching stars is legal; how you do it is politics.",
    "example": "“Scout the villages for Cascade talent; offer contracts, not bribes.”",
    "potentialConsequences": [
+    "Contracts bind; stars age, get injured, and hold out.",
+    "Tourism and institution revenue follow the season",
+    "Player contracts bind future budgets",
+    "Rivalry results move approval and compatibility"
+   ],
+   "numericConsequences": [
+    "Team funding: ~0.1–1% of GDP/season; cup hosting spike in tourist flows +10–40% that year"
+   ],
+   "qualitativeConsequences": [
     "Contracts bind; stars age, get injured, and hold out.",
     "Tourism and institution revenue follow the season",
     "Player contracts bind future budgets",
@@ -867,6 +1153,14 @@
     "Civic rituals move approval; results themselves are never simulated",
     "Disputed honors (SB18) read as diplomatic statements"
    ],
+   "numericConsequences": [
+    "Civic rituals: approval/vibrancy ±1–5 pts; match outcomes never simulated or rolled"
+   ],
+   "qualitativeConsequences": [
+    "Super Blocks anchor the calendar (SB11 SY382 … SB20 playoffs SY404, no champion crowned). SB18 has two champions and that is canon — nobody gets to tidy it up.",
+    "Civic rituals move approval; results themselves are never simulated",
+    "Disputed honors (SB18) read as diplomatic statements"
+   ],
    "dataFieldsThatCanChange": [
     "stats.rflTitles (mirrored only, never GM-rolled)",
     "feed (mirrored results)",
@@ -892,6 +1186,14 @@
     "Civic rituals move approval; results themselves are never simulated",
     "Disputed honors (SB18) read as diplomatic statements"
    ],
+   "numericConsequences": [
+    "Civic rituals: approval/vibrancy ±1–5 pts; match outcomes never simulated or rolled"
+   ],
+   "qualitativeConsequences": [
+    "Honoring the wrong champion in a disputed season (SB18: Corals vs Creamers) is a diplomatic statement.",
+    "Civic rituals move approval; results themselves are never simulated",
+    "Disputed honors (SB18) read as diplomatic statements"
+   ],
    "dataFieldsThatCanChange": [
     "stats.rflTitles (mirrored only, never GM-rolled)",
     "feed (mirrored results)",
@@ -913,6 +1215,15 @@
    "how": "Pick a field — agriculture, medicine, engineering, navigation, the Gleam, Momentum — fund scholars, wait. Breakthroughs are rolled against funding and time; most progress is incremental, occasionally it isn't.",
    "example": "“Fund physicians to study the Gleam; publish findings openly.”",
    "potentialConsequences": [
+    "The Gleam epidemic shaped ancient Cascadia. Knowledge can save a city or arm a rival if it leaks.",
+    "Knowledge leaks, licenses, and adoption spread realm-wide",
+    "Verified fog figures change what rivals can plan against"
+   ],
+   "numericConsequences": [
+    "Paid research: quoted Rubar price before work; fog fields become known-to-buyer",
+    "Tech adoption: trade/war effectiveness gains compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
     "The Gleam epidemic shaped ancient Cascadia. Knowledge can save a city or arm a rival if it leaks.",
     "Knowledge leaks, licenses, and adoption spread realm-wide",
     "Verified fog figures change what rivals can plan against"
@@ -943,6 +1254,15 @@
     "Knowledge leaks, licenses, and adoption spread realm-wide",
     "Verified fog figures change what rivals can plan against"
    ],
+   "numericConsequences": [
+    "Paid research: quoted Rubar price before work; fog fields become known-to-buyer",
+    "Tech adoption: trade/war effectiveness gains compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
+    "You pay for knowledge others don't have — and a leaked report tells rivals exactly what you're planning.",
+    "Knowledge leaks, licenses, and adoption spread realm-wide",
+    "Verified fog figures change what rivals can plan against"
+   ],
    "dataFieldsThatCanChange": [
     "stats.techAdoption",
     "stats.commodities (new knowledge/resources)",
@@ -965,6 +1285,15 @@
    "how": "Send ships, surveyors, or delvers: map coasts, find resources, recover relics. The GM rolls weather, encounters, and what is actually out there — within what the lore supports.",
    "example": "“Survey the southeast coast for a harbor site.”",
    "potentialConsequences": [
+    "Expeditions don't always come back. What they bring back can start a rush or a war.",
+    "Knowledge leaks, licenses, and adoption spread realm-wide",
+    "Verified fog figures change what rivals can plan against"
+   ],
+   "numericConsequences": [
+    "Paid research: quoted Rubar price before work; fog fields become known-to-buyer",
+    "Tech adoption: trade/war effectiveness gains compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
     "Expeditions don't always come back. What they bring back can start a rush or a war.",
     "Knowledge leaks, licenses, and adoption spread realm-wide",
     "Verified fog figures change what rivals can plan against"
@@ -995,6 +1324,15 @@
     "Knowledge leaks, licenses, and adoption spread realm-wide",
     "Verified fog figures change what rivals can plan against"
    ],
+   "numericConsequences": [
+    "Paid research: quoted Rubar price before work; fog fields become known-to-buyer",
+    "Tech adoption: trade/war effectiveness gains compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
+    "Realm History Chapters 6–12 are outline-only — gaps in the record are where disputes breed.",
+    "Knowledge leaks, licenses, and adoption spread realm-wide",
+    "Verified fog figures change what rivals can plan against"
+   ],
    "dataFieldsThatCanChange": [
     "stats.techAdoption",
     "stats.commodities (new knowledge/resources)",
@@ -1017,6 +1355,16 @@
    "how": "Recruit agents, buy informants, intercept messages. Secret actions never appear in the public feed — only you and the GM see them, until they fail loudly. Success is rolled against the target's counter-intelligence.",
    "example": "“Place an informant in the harbor office; report ship movements.” (secret)",
    "potentialConsequences": [
+    "Caught spies are diplomatic incidents with names attached.",
+    "Exposure converts secret advantage into public incident",
+    "Counter-intelligence spending rises in target cities",
+    "Corruption and shadow flows shift under pressure"
+   ],
+   "numericConsequences": [
+    "Networks: ongoing treasury cost ~0.1–1% of GDP/yr; exposure = compatibility/approval −5–20",
+    "Shadow share moves ~1–5 pts under crackdown or tolerance"
+   ],
+   "qualitativeConsequences": [
     "Caught spies are diplomatic incidents with names attached.",
     "Exposure converts secret advantage into public incident",
     "Counter-intelligence spending rises in target cities",
@@ -1049,6 +1397,16 @@
     "Counter-intelligence spending rises in target cities",
     "Corruption and shadow flows shift under pressure"
    ],
+   "numericConsequences": [
+    "Networks: ongoing treasury cost ~0.1–1% of GDP/yr; exposure = compatibility/approval −5–20",
+    "Shadow share moves ~1–5 pts under crackdown or tolerance"
+   ],
+   "qualitativeConsequences": [
+    "Attribution turns sabotage into a casus belli.",
+    "Exposure converts secret advantage into public incident",
+    "Counter-intelligence spending rises in target cities",
+    "Corruption and shadow flows shift under pressure"
+   ],
    "dataFieldsThatCanChange": [
     "fog -> known true stats (private to actor)",
     "stats.stability / approval (exposure)",
@@ -1071,6 +1429,16 @@
    "how": "Buy officials, fund opposition, hold secrets over rivals. Effective, corrosive, and documented somewhere — ledgers surface.",
    "example": "“Quietly fund the opposition newspaper.” (secret)",
    "potentialConsequences": [
+    "Cassian Vance's single confession (SY410) broke a complicity built on exactly this. It ends regimes.",
+    "Exposure converts secret advantage into public incident",
+    "Counter-intelligence spending rises in target cities",
+    "Corruption and shadow flows shift under pressure"
+   ],
+   "numericConsequences": [
+    "Networks: ongoing treasury cost ~0.1–1% of GDP/yr; exposure = compatibility/approval −5–20",
+    "Shadow share moves ~1–5 pts under crackdown or tolerance"
+   ],
+   "qualitativeConsequences": [
     "Cassian Vance's single confession (SY410) broke a complicity built on exactly this. It ends regimes.",
     "Exposure converts secret advantage into public incident",
     "Counter-intelligence spending rises in target cities",
@@ -1103,6 +1471,16 @@
     "Counter-intelligence spending rises in target cities",
     "Corruption and shadow flows shift under pressure"
    ],
+   "numericConsequences": [
+    "Networks: ongoing treasury cost ~0.1–1% of GDP/yr; exposure = compatibility/approval −5–20",
+    "Shadow share moves ~1–5 pts under crackdown or tolerance"
+   ],
+   "qualitativeConsequences": [
+    "Paranoia has a budget line and an approval cost.",
+    "Exposure converts secret advantage into public incident",
+    "Counter-intelligence spending rises in target cities",
+    "Corruption and shadow flows shift under pressure"
+   ],
    "dataFieldsThatCanChange": [
     "fog -> known true stats (private to actor)",
     "stats.stability / approval (exposure)",
@@ -1130,6 +1508,16 @@
     "Counter-intelligence spending rises in target cities",
     "Corruption and shadow flows shift under pressure"
    ],
+   "numericConsequences": [
+    "Networks: ongoing treasury cost ~0.1–1% of GDP/yr; exposure = compatibility/approval −5–20",
+    "Shadow share moves ~1–5 pts under crackdown or tolerance"
+   ],
+   "qualitativeConsequences": [
+    "Executions end eras (SY410). Coups you fund own a piece of you forever.",
+    "Exposure converts secret advantage into public incident",
+    "Counter-intelligence spending rises in target cities",
+    "Corruption and shadow flows shift under pressure"
+   ],
    "dataFieldsThatCanChange": [
     "fog -> known true stats (private to actor)",
     "stats.stability / approval (exposure)",
@@ -1152,6 +1540,15 @@
    "how": "Found holidays, raise statues, name streets. Cheap approval and identity — and a statement about whose history counts.",
    "example": "“Found a Founders' Day parade; statue of the first harbor-master.”",
    "potentialConsequences": [
+    "Monuments to the wrong person get toppled in the next regime.",
+    "Movements compound beyond their founders' control",
+    "Compatibility and tourism follow reputation",
+    "Symbols get captured by later regimes"
+   ],
+   "numericConsequences": [
+    "Festivals/monuments: ~0.05–0.5% of GDP; approval/vibrancy ±1–8, tourism +2–15% around events"
+   ],
+   "qualitativeConsequences": [
     "Monuments to the wrong person get toppled in the next regime.",
     "Movements compound beyond their founders' control",
     "Compatibility and tourism follow reputation",
@@ -1186,6 +1583,15 @@
     "Compatibility and tourism follow reputation",
     "Symbols get captured by later regimes"
    ],
+   "numericConsequences": [
+    "Festivals/monuments: ~0.05–0.5% of GDP; approval/vibrancy ±1–8, tourism +2–15% around events"
+   ],
+   "qualitativeConsequences": [
+    "The Manifesto of the Recumbent moved a civilization. Words are actions here.",
+    "Movements compound beyond their founders' control",
+    "Compatibility and tourism follow reputation",
+    "Symbols get captured by later regimes"
+   ],
    "dataFieldsThatCanChange": [
     "stats.cultureTraits",
     "stats.approval",
@@ -1210,6 +1616,15 @@
    "how": "Patronize artists, temples, schools of thought — or suppress them. Movements like the Cult of Concrete grow from patronage and grievance alike.",
    "example": "“Endow a school of builders; open to all cities.”",
    "potentialConsequences": [
+    "You can fund a movement; you cannot fully steer it.",
+    "Movements compound beyond their founders' control",
+    "Compatibility and tourism follow reputation",
+    "Symbols get captured by later regimes"
+   ],
+   "numericConsequences": [
+    "Festivals/monuments: ~0.05–0.5% of GDP; approval/vibrancy ±1–8, tourism +2–15% around events"
+   ],
+   "qualitativeConsequences": [
     "You can fund a movement; you cannot fully steer it.",
     "Movements compound beyond their founders' control",
     "Compatibility and tourism follow reputation",
@@ -1244,6 +1659,15 @@
     "Compatibility and tourism follow reputation",
     "Symbols get captured by later regimes"
    ],
+   "numericConsequences": [
+    "Festivals/monuments: ~0.05–0.5% of GDP; approval/vibrancy ±1–8, tourism +2–15% around events"
+   ],
+   "qualitativeConsequences": [
+    "Show trials convict the regime in the eyes of the realm.",
+    "Movements compound beyond their founders' control",
+    "Compatibility and tourism follow reputation",
+    "Symbols get captured by later regimes"
+   ],
    "dataFieldsThatCanChange": [
     "stats.cultureTraits",
     "stats.approval",
@@ -1268,6 +1692,17 @@
    "how": "The realm marketplace lists goods, services, and research — grain, kelp energy, timber, iron, shipping, mercenaries, surveys. Prices move with supply, war, and season; the GM quotes before anything binds. Example listings are precedents, not a fixed shop.",
    "example": "“Buy 200 tonnes of Kelpington kelp-energy credits; sell our surplus timber.”",
    "potentialConsequences": [
+    "Cornering a market works until it doesn't: embargoes, substitutes, and angry neighbors are all priced in eventually.",
+    "Prices, wages, and institution revenue adjust across supplier sectors",
+    "Credit and debt costs reprice for neighbors too",
+    "Tourist vs local revenue mix shifts with policy"
+   ],
+   "numericConsequences": [
+    "Budget slices are % of GDP; project >10% of GDP = generational",
+    "Tariff changes move revenue/traffic in opposite directions, ~±5–20% on affected flows",
+    "Default: credit rating collapse, borrowing cost +several pts for a generation"
+   ],
+   "qualitativeConsequences": [
     "Cornering a market works until it doesn't: embargoes, substitutes, and angry neighbors are all priced in eventually.",
     "Prices, wages, and institution revenue adjust across supplier sectors",
     "Credit and debt costs reprice for neighbors too",
@@ -1308,6 +1743,17 @@
     "Credit and debt costs reprice for neighbors too",
     "Tourist vs local revenue mix shifts with policy"
    ],
+   "numericConsequences": [
+    "Budget slices are % of GDP; project >10% of GDP = generational",
+    "Tariff changes move revenue/traffic in opposite directions, ~±5–20% on affected flows",
+    "Default: credit rating collapse, borrowing cost +several pts for a generation"
+   ],
+   "qualitativeConsequences": [
+    "Custom work is where money becomes capability — and where overreach becomes an expensive monument.",
+    "Prices, wages, and institution revenue adjust across supplier sectors",
+    "Credit and debt costs reprice for neighbors too",
+    "Tourist vs local revenue mix shifts with policy"
+   ],
    "dataFieldsThatCanChange": [
     "stats.gdpRubars",
     "stats.treasuryBandRubars",
@@ -1338,6 +1784,17 @@
    "how": "Cities carry debt, credit ratings, and default risk (see /world). Borrowing is bounded by revenue and credit; interest, collateral, and covenants are logged. Default is a public event: credit collapses, creditors act, and restructuring is a negotiation, not a reset button.",
    "example": "“Issue 50M Rubars of harbor bonds at market rate; offer the pier tolls as collateral.”",
    "potentialConsequences": [
+    "Cheap credit built half the realm; the other half is still paying for it. Ledgers surface.",
+    "Prices, wages, and institution revenue adjust across supplier sectors",
+    "Credit and debt costs reprice for neighbors too",
+    "Tourist vs local revenue mix shifts with policy"
+   ],
+   "numericConsequences": [
+    "Budget slices are % of GDP; project >10% of GDP = generational",
+    "Tariff changes move revenue/traffic in opposite directions, ~±5–20% on affected flows",
+    "Default: credit rating collapse, borrowing cost +several pts for a generation"
+   ],
+   "qualitativeConsequences": [
     "Cheap credit built half the realm; the other half is still paying for it. Ledgers surface.",
     "Prices, wages, and institution revenue adjust across supplier sectors",
     "Credit and debt costs reprice for neighbors too",
@@ -1378,6 +1835,16 @@
     "Counter-intelligence spending rises in target cities",
     "Corruption and shadow flows shift under pressure"
    ],
+   "numericConsequences": [
+    "Networks: ongoing treasury cost ~0.1–1% of GDP/yr; exposure = compatibility/approval −5–20",
+    "Shadow share moves ~1–5 pts under crackdown or tolerance"
+   ],
+   "qualitativeConsequences": [
+    "Acting on reported numbers against a city that lied is how invasions walk into walls.",
+    "Exposure converts secret advantage into public incident",
+    "Counter-intelligence spending rises in target cities",
+    "Corruption and shadow flows shift under pressure"
+   ],
    "dataFieldsThatCanChange": [
     "fog -> known true stats (private to actor)",
     "stats.stability / approval (exposure)",
@@ -1400,6 +1867,16 @@
    "how": "Every city has internal factions — parties, syndicates, castes, movements — with interests that outlast rulers. Court them, split them, fund them, suppress them. Culture matters too: peoples have personalities, and compatibility (see /world) shapes how deals and unions actually feel.",
    "example": "“Court the merchant-traders against the tradition council; promise route protection.”",
    "potentialConsequences": [
+    "Genevieve's regime fell from inside. The faction you ignore is the one that writes your ending.",
+    "Factions reposition around winners, losers, and broken promises",
+    "Migration responds to policy over years",
+    "Legitimacy changes price every future decree"
+   ],
+   "numericConsequences": [
+    "Approval/legitimacy/stability move ±2–15 pts per major act or broken promise",
+    "Population policy: migration/birth effects compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
     "Genevieve's regime fell from inside. The faction you ignore is the one that writes your ending.",
     "Factions reposition around winners, losers, and broken promises",
     "Migration responds to policy over years",
@@ -1435,6 +1912,16 @@
     "Migration responds to policy over years",
     "Legitimacy changes price every future decree"
    ],
+   "numericConsequences": [
+    "Approval/legitimacy/stability move ±2–15 pts per major act or broken promise",
+    "Population policy: migration/birth effects compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
+    "Cascadia's population fell to 20% in civil war. People are the economy; treat them as a stat and they leave.",
+    "Factions reposition around winners, losers, and broken promises",
+    "Migration responds to policy over years",
+    "Legitimacy changes price every future decree"
+   ],
    "dataFieldsThatCanChange": [
     "stats.ruler",
     "stats.government",
@@ -1464,6 +1951,15 @@
     "Knowledge leaks, licenses, and adoption spread realm-wide",
     "Verified fog figures change what rivals can plan against"
    ],
+   "numericConsequences": [
+    "Paid research: quoted Rubar price before work; fog fields become known-to-buyer",
+    "Tech adoption: trade/war effectiveness gains compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
+    "Rare does not mean fair. The cities that prepared for nothing in particular do best.",
+    "Knowledge leaks, licenses, and adoption spread realm-wide",
+    "Verified fog figures change what rivals can plan against"
+   ],
    "dataFieldsThatCanChange": [
     "stats.techAdoption",
     "stats.commodities (new knowledge/resources)",
@@ -1486,6 +1982,16 @@
    "how": "New players may found brand-new cities: pick a site, name it, write its founding charter, meet the City Requirements book, and survive the first years on a village-scale economy (~1.5M Rubars GDP) until trade and population grow. The founding split is the template: Evan City, then Coronado Springs, then Turtle Shores, then CJ City — each began as people leaving to build their own thing.",
    "example": "“Found Lantern Bay on the southeast coast: fishing, a beacon, open charter.”",
    "potentialConsequences": [
+    "New cities are fragile: neighbors, weather, debt, and being ignored are all existential. They are also how the realm grows.",
+    "New borders create new disputes and new trade geometry",
+    "Settler migration drains and feeds existing cities",
+    "Colonies eventually demand independence"
+   ],
+   "numericConsequences": [
+    "New city starts village-scale ~1.5M Rubars GDP; seed charters typically 1–5M Rubars",
+    "Settler migration: hundreds–thousands over founding years"
+   ],
+   "qualitativeConsequences": [
     "New cities are fragile: neighbors, weather, debt, and being ignored are all existential. They are also how the realm grows.",
     "New borders create new disputes and new trade geometry",
     "Settler migration drains and feeds existing cities",
@@ -1519,6 +2025,16 @@
     "Settler migration drains and feeds existing cities",
     "Colonies eventually demand independence"
    ],
+   "numericConsequences": [
+    "New city starts village-scale ~1.5M Rubars GDP; seed charters typically 1–5M Rubars",
+    "Settler migration: hundreds–thousands over founding years"
+   ],
+   "qualitativeConsequences": [
+    "Colonies demand independence eventually. Plan for the argument.",
+    "New borders create new disputes and new trade geometry",
+    "Settler migration drains and feeds existing cities",
+    "Colonies eventually demand independence"
+   ],
    "dataFieldsThatCanChange": [
     "cities[] (new city / merged / seceded)",
     "cities[].border",
@@ -1542,6 +2058,16 @@
    "how": "Absorb a village, merge two cities by treaty, or secede from a bloc or parent city. Legitimacy, compensation, and the losers' consent decide whether it's history or a war.",
    "example": "“Offer Birch Springs union: shared council, debts assumed.”",
    "potentialConsequences": [
+    "East and West Cowboy City (700M vs 3B GDP) show how unequal unions chafe.",
+    "New borders create new disputes and new trade geometry",
+    "Settler migration drains and feeds existing cities",
+    "Colonies eventually demand independence"
+   ],
+   "numericConsequences": [
+    "New city starts village-scale ~1.5M Rubars GDP; seed charters typically 1–5M Rubars",
+    "Settler migration: hundreds–thousands over founding years"
+   ],
+   "qualitativeConsequences": [
     "East and West Cowboy City (700M vs 3B GDP) show how unequal unions chafe.",
     "New borders create new disputes and new trade geometry",
     "Settler migration drains and feeds existing cities",
@@ -1575,6 +2101,16 @@
     "Settler migration drains and feeds existing cities",
     "Colonies eventually demand independence"
    ],
+   "numericConsequences": [
+    "New city starts village-scale ~1.5M Rubars GDP; seed charters typically 1–5M Rubars",
+    "Settler migration: hundreds–thousands over founding years"
+   ],
+   "qualitativeConsequences": [
+    "Protégés grow up. Sometimes into rivals.",
+    "New borders create new disputes and new trade geometry",
+    "Settler migration drains and feeds existing cities",
+    "Colonies eventually demand independence"
+   ],
    "dataFieldsThatCanChange": [
     "cities[] (new city / merged / seceded)",
     "cities[].border",
@@ -1598,6 +2134,15 @@
    "how": "Decisions are NOT limited to this guide — it is a starting point. Invent a civic ritual, a founding-day feast, a mourning custom; the GM prices it, models personality-compatibility and approval effects, and records it. Culture is simulated, so invented traditions compound.",
    "example": "“Found Lantern Night: every household floats a light for the civil-war dead; fund it yearly.”",
    "potentialConsequences": [
+    "Rituals outlive their inventors and can be captured by factions you dislike.",
+    "Movements compound beyond their founders' control",
+    "Compatibility and tourism follow reputation",
+    "Symbols get captured by later regimes"
+   ],
+   "numericConsequences": [
+    "Festivals/monuments: ~0.05–0.5% of GDP; approval/vibrancy ±1–8, tourism +2–15% around events"
+   ],
+   "qualitativeConsequences": [
     "Rituals outlive their inventors and can be captured by factions you dislike.",
     "Movements compound beyond their founders' control",
     "Compatibility and tourism follow reputation",
@@ -1627,6 +2172,17 @@
    "how": "The marketplace lists examples; anything feasible and fair in-world can be commissioned — a bespoke ship, a university, a courier guild, a new sport league. State purpose, budget, and who runs it; the GM checks feasibility against GDP/tech and logs the result as a building/institution with effects.",
    "example": "“Commission a kelp-glass lighthouse lens works; 8M Rubars, guild-chartered.”",
    "potentialConsequences": [
+    "Custom things have custom failure modes. Fairness is checked — no free wonders.",
+    "Prices, wages, and institution revenue adjust across supplier sectors",
+    "Credit and debt costs reprice for neighbors too",
+    "Tourist vs local revenue mix shifts with policy"
+   ],
+   "numericConsequences": [
+    "Budget slices are % of GDP; project >10% of GDP = generational",
+    "Tariff changes move revenue/traffic in opposite directions, ~±5–20% on affected flows",
+    "Default: credit rating collapse, borrowing cost +several pts for a generation"
+   ],
+   "qualitativeConsequences": [
     "Custom things have custom failure modes. Fairness is checked — no free wonders.",
     "Prices, wages, and institution revenue adjust across supplier sectors",
     "Credit and debt costs reprice for neighbors too",
@@ -1666,6 +2222,15 @@
     "Knowledge leaks, licenses, and adoption spread realm-wide",
     "Verified fog figures change what rivals can plan against"
    ],
+   "numericConsequences": [
+    "Paid research: quoted Rubar price before work; fog fields become known-to-buyer",
+    "Tech adoption: trade/war effectiveness gains compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
+    "A stat defined over fog/private data will not be verified public. Fairness is paramount.",
+    "Knowledge leaks, licenses, and adoption spread realm-wide",
+    "Verified fog figures change what rivals can plan against"
+   ],
    "dataFieldsThatCanChange": [
     "stats.techAdoption",
     "stats.commodities (new knowledge/resources)",
@@ -1688,6 +2253,15 @@
    "how": "Ask the dashboard agent for any visualization — comparisons, heatmaps, your cities vs the realm. Preview, approve, save; share it to the widget marketplace, where it is public only after verification and curation.",
    "example": "“Dashboard agent: heatmap of vibrancy and credit across all cities.”",
    "potentialConsequences": [
+    "Widgets show reported data only; fog stays fog no matter how pretty the chart.",
+    "Movements compound beyond their founders' control",
+    "Compatibility and tourism follow reputation",
+    "Symbols get captured by later regimes"
+   ],
+   "numericConsequences": [
+    "Festivals/monuments: ~0.05–0.5% of GDP; approval/vibrancy ±1–8, tourism +2–15% around events"
+   ],
+   "qualitativeConsequences": [
     "Widgets show reported data only; fog stays fog no matter how pretty the chart.",
     "Movements compound beyond their founders' control",
     "Compatibility and tourism follow reputation",
@@ -1722,6 +2296,16 @@
     "Migration responds to policy over years",
     "Legitimacy changes price every future decree"
    ],
+   "numericConsequences": [
+    "Approval/legitimacy/stability move ±2–15 pts per major act or broken promise",
+    "Population policy: migration/birth effects compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
+    "Plans survive elections only if institutions, not just rulers, own them.",
+    "Factions reposition around winners, losers, and broken promises",
+    "Migration responds to policy over years",
+    "Legitimacy changes price every future decree"
+   ],
    "dataFieldsThatCanChange": [
     "stats.ruler",
     "stats.government",
@@ -1747,6 +2331,17 @@
    "how": "Full debt system: borrow from cities or markets, credit ratings move with behavior, restructuring negotiates haircuts, default is a public event with contagion. A simplified overlay exists if the numbers overwhelm — the detailed ledger runs underneath regardless.",
    "example": "“Refinance the harbor loan; offer creditors 80% over 15 years or a revenue share.”",
    "potentialConsequences": [
+    "Credit is memory with interest. Default once, borrow dearly for a generation.",
+    "Prices, wages, and institution revenue adjust across supplier sectors",
+    "Credit and debt costs reprice for neighbors too",
+    "Tourist vs local revenue mix shifts with policy"
+   ],
+   "numericConsequences": [
+    "Budget slices are % of GDP; project >10% of GDP = generational",
+    "Tariff changes move revenue/traffic in opposite directions, ~±5–20% on affected flows",
+    "Default: credit rating collapse, borrowing cost +several pts for a generation"
+   ],
+   "qualitativeConsequences": [
     "Credit is memory with interest. Default once, borrow dearly for a generation.",
     "Prices, wages, and institution revenue adjust across supplier sectors",
     "Credit and debt costs reprice for neighbors too",
@@ -1786,6 +2381,15 @@
     "Knowledge leaks, licenses, and adoption spread realm-wide",
     "Verified fog figures change what rivals can plan against"
    ],
+   "numericConsequences": [
+    "Paid research: quoted Rubar price before work; fog fields become known-to-buyer",
+    "Tech adoption: trade/war effectiveness gains compound over 3–10 SY"
+   ],
+   "qualitativeConsequences": [
+    "First adopters pay tuition for everyone; last adopters pay in relevance.",
+    "Knowledge leaks, licenses, and adoption spread realm-wide",
+    "Verified fog figures change what rivals can plan against"
+   ],
    "dataFieldsThatCanChange": [
     "stats.techAdoption",
     "stats.commodities (new knowledge/resources)",
@@ -1808,6 +2412,17 @@
    "how": "Culture and diplomacy run on personality compatibility: the same offer lands differently on a grind-culture mayor vs a communal-artist council. Research who you are dealing with (paid research, espionage, archives) and shape the approach.",
    "example": "“Send the poet-envoy, not the admiral; frame the pact as a festival exchange.”",
    "potentialConsequences": [
+    "Misread personalities turn win-win deals into insults — the record is full of both.",
+    "Relations and compatibility shift with every observer, not just the counterparty",
+    "Trade flows reroute along new treaty lines",
+    "Bloc obligations can trigger in future wars"
+   ],
+   "numericConsequences": [
+    "Trade pact: material-flow value typically +5–25% on affected routes over 1–3 SY",
+    "Embargo: both sides lose flow-scaled income; smuggling share rises ~1–5 pts",
+    "Compatibility shifts ±2–10 per major diplomatic act"
+   ],
+   "qualitativeConsequences": [
     "Misread personalities turn win-win deals into insults — the record is full of both.",
     "Relations and compatibility shift with every observer, not just the counterparty",
     "Trade flows reroute along new treaty lines",
@@ -1837,6 +2452,17 @@
    "how": "Buy cover against rare events, harvest failure, shipping loss, or war damage; sell cover if your treasury is deep. Premiums price your real exposure — research first.",
    "example": "“Insure the grain fleet for storm season; cap payout at 30M Rubars.”",
    "potentialConsequences": [
+    "Insurance converts catastrophe into a bill. Uninsured catastrophe converts into history.",
+    "Prices, wages, and institution revenue adjust across supplier sectors",
+    "Credit and debt costs reprice for neighbors too",
+    "Tourist vs local revenue mix shifts with policy"
+   ],
+   "numericConsequences": [
+    "Budget slices are % of GDP; project >10% of GDP = generational",
+    "Tariff changes move revenue/traffic in opposite directions, ~±5–20% on affected flows",
+    "Default: credit rating collapse, borrowing cost +several pts for a generation"
+   ],
+   "qualitativeConsequences": [
     "Insurance converts catastrophe into a bill. Uninsured catastrophe converts into history.",
     "Prices, wages, and institution revenue adjust across supplier sectors",
     "Credit and debt costs reprice for neighbors too",
@@ -1872,6 +2498,15 @@
    "how": "Rename streets, raise statues, memorialize the disputed dead, honor (or snub) a champion. Cheap in Rubars, expensive in meaning — approval and relations move accordingly.",
    "example": "“Rename Harbor Row for the SY410 dead; invite Kelpington's mayor to speak.”",
    "potentialConsequences": [
+    "SB18 has two champions; honoring one is a diplomatic act. Symbols are never free.",
+    "Movements compound beyond their founders' control",
+    "Compatibility and tourism follow reputation",
+    "Symbols get captured by later regimes"
+   ],
+   "numericConsequences": [
+    "Festivals/monuments: ~0.05–0.5% of GDP; approval/vibrancy ±1–8, tourism +2–15% around events"
+   ],
+   "qualitativeConsequences": [
     "SB18 has two champions; honoring one is a diplomatic act. Symbols are never free.",
     "Movements compound beyond their founders' control",
     "Compatibility and tourism follow reputation",

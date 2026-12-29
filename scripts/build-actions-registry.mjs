@@ -59,6 +59,24 @@ const RIPPLES = {
   "Founding & Expansion": ["New borders create new disputes and new trade geometry", "Settler migration drains and feeds existing cities", "Colonies eventually demand independence"],
 };
 
+
+// Numeric consequence bands (calibration canon): deterministic-first,
+// dice only residual. Bands are planning magnitudes, not promises —
+// GM adjudicates exact values from state, preparation, decisions.
+const NUMERIC = {
+  "Diplomacy & Treaties": ["Trade pact: material-flow value typically +5–25% on affected routes over 1–3 SY", "Embargo: both sides lose flow-scaled income; smuggling share rises ~1–5 pts", "Compatibility shifts ±2–10 per major diplomatic act"],
+  "War & Conflict": ["Major campaign cost: ~4–15% of GDP/yr; debt-financed ceiling 35% of GDP", "Casualties/population: raids <0.1%, sieges/wars 1–20% in affected cities (Cascadia civil-war precedent: −80%)", "Treasury band healthy 2–8% of GDP; war drains below band within 1–2 SY unfunded"],
+  "Economy": ["Budget slices are % of GDP; project >10% of GDP = generational", "Tariff changes move revenue/traffic in opposite directions, ~±5–20% on affected flows", "Default: credit rating collapse, borrowing cost +several pts for a generation"],
+  "Building & Infrastructure": ["Landmark/district: ~1–10% of GDP over construction years; wonder >10%", "Registry effects: jobs, population capacity, GDP/yr bands per building scale", "Housing/water: population growth responds over 2–5 SY"],
+  "Elections & Governance": ["Approval/legitimacy/stability move ±2–15 pts per major act or broken promise", "Population policy: migration/birth effects compound over 3–10 SY"],
+  "Cascade (in-sim sport)": ["Team funding: ~0.1–1% of GDP/season; cup hosting spike in tourist flows +10–40% that year"],
+  "RFL (mirrored only)": ["Civic rituals: approval/vibrancy ±1–5 pts; match outcomes never simulated or rolled"],
+  "Research": ["Paid research: quoted Rubar price before work; fog fields become known-to-buyer", "Tech adoption: trade/war effectiveness gains compound over 3–10 SY"],
+  "Espionage & Secret Actions": ["Networks: ongoing treasury cost ~0.1–1% of GDP/yr; exposure = compatibility/approval −5–20", "Shadow share moves ~1–5 pts under crackdown or tolerance"],
+  "Culture & Media": ["Festivals/monuments: ~0.05–0.5% of GDP; approval/vibrancy ±1–8, tourism +2–15% around events"],
+  "Founding & Expansion": ["New city starts village-scale ~1.5M Rubars GDP; seed charters typically 1–5M Rubars", "Settler migration: hundreds–thousands over founding years"],
+};
+
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const seen = new Set();
 const registry = actions.map((a) => {
@@ -76,6 +94,8 @@ const registry = actions.map((a) => {
     how: a.how,
     example: a.example,
     potentialConsequences: [a.stakes, ...(RIPPLES[a.category] ?? [])],
+    numericConsequences: NUMERIC[a.category] ?? [],
+    qualitativeConsequences: [a.stakes, ...(RIPPLES[a.category] ?? [])],
     dataFieldsThatCanChange: FIELDS[a.category] ?? [],
     resolution: a.category.startsWith("RFL")
       ? "Mirrored from Instagram; GM never rolls or invents RFL results. Civic reactions adjudicated normally."

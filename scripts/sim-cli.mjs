@@ -13,6 +13,8 @@
 // Usage:
 //   node scripts/sim-cli.mjs feed list [--limit N] [--account X] [--live]
 //   node scripts/sim-cli.mjs actions list [--category X] [--live]
+//   node scripts/sim-cli.mjs actions registry [--category X] [--search "..."]
+//   node scripts/sim-cli.mjs headlines
 //   node scripts/sim-cli.mjs actions submit --city <id> --text "..."
 //        [--secret] [--uid X] --dry-run
 //   node scripts/sim-cli.mjs cities [--format csv|json]
@@ -90,7 +92,14 @@ if (cmd === "feed" && sub === "list") {
     if (category) rows = rows.filter((r) => r.category.toLowerCase().includes(category.toLowerCase()));
     print(rows);
   }
-} else if (cmd === "actions" && sub === "submit") {
+} else if (cmd === "actions" && sub === "registry") {
+  let rows = datasets["actions-registry"]();
+  const category = opt("category"), search = opt("search");
+  if (category) rows = rows.filter((r) => r.category.toLowerCase().includes(category.toLowerCase()));
+  if (search) rows = rows.filter((r) => JSON.stringify(r).toLowerCase().includes(search.toLowerCase()));
+  print(rows);
+} else if (cmd === "headlines") print(datasets.headlines());
+else if (cmd === "actions" && sub === "submit") {
   const cityId = opt("city"), text = opt("text");
   if (!flag("dry-run")) {
     console.error("Writes are dry-run only in the CLI. Re-run with --dry-run to validate + preview the GM-queue payload; submit for real in the app prompt shell (/play) so ownership/rules apply.");
@@ -156,6 +165,6 @@ else if (cmd === "movement") {
   const w = JSON.parse(readFileSync(resolve(process.cwd(), "lib/world/world-state.json"), "utf8"));
   console.log(JSON.stringify({ syNow: w.syNow, realmGdpRubarsKnown: w.realmGdpRubarsKnown, cities: w.cities.length, rules: w.rules, tech: w.tech, bluemap: w.bluemap }, null, 1));
 } else {
-  console.error("Usage: sim-cli <feed list|actions list|actions submit --dry-run|cities|stats|approvals list|export|world|buildings list|buildings overlay|movement [cities|tourists|migration|commuting|corridors|locations|shadow|crime]> [--live] [--format csv|json] [--limit N] [--city <id>]");
+  console.error("Usage: sim-cli <feed list|actions list|actions registry|headlines|actions submit --dry-run|cities|stats|approvals list|export|world|buildings list|buildings overlay|movement [cities|tourists|migration|commuting|corridors|locations|shadow|crime]> [--live] [--format csv|json] [--limit N] [--city <id>]");
   process.exit(1);
 }

@@ -327,6 +327,70 @@
   "weekEnding": "2025-10-20",
   "sy": 402
  },
+ "headlines": {
+  "title": "News of the Day — 2026-12-19 (SY415)",
+  "date": "2026-12-19",
+  "sy": 415,
+  "quiet": false,
+  "items": [
+   {
+    "headline": "POLITICS: Vice Mayor returns in a personal photo carousel: a meal at Katz's, support for the J's, a Never Forget note…",
+    "account": "realcowboy_city",
+    "date": "2026-12-19",
+    "sy": 415,
+    "url": "https://www.instagram.com/p/DhJLAiNo5g1cE_Nkgij3NV260aOmpSo_gKiPrE0/"
+   },
+   {
+    "headline": "WAR: Image honouring Evan City's veterans of the Great Realm War",
+    "account": "evan.city",
+    "date": "2026-11-12",
+    "sy": 413.9,
+    "url": "https://www.instagram.com/p/Dfo1lYKI2zt1PgczDa5jxSIcCSXpqiLJf0YLmE0/"
+   },
+   {
+    "headline": "WAR: Armistice Day remembrance honouring Kelpington armed forces' sacrifices, especially in the Great Realm War",
+    "account": "corals.corner_",
+    "date": "2026-11-11",
+    "sy": 413.8,
+    "url": "https://www.instagram.com/p/Dfnln6KK9Ni6iC3XAZzCJObH1xXjbjsS4mCMSI0/"
+   },
+   {
+    "headline": "ECONOMY: Party cleansing: four former senators (Hollander, Vasilev, Monroe, Cruise) and former Treasury and Trade di…",
+    "account": "evan.city",
+    "date": "2026-11-06",
+    "sy": 413.7,
+    "url": "https://www.instagram.com/p/DfZV6NSmwdN3P7bF9mIRtxvyXR0h7IvcL3Whk40/"
+   },
+   {
+    "headline": "ANNOUNCEMENT: Portrait of the High Council's Second Order, introducing Maxima Xiaodong, eldest daughter of Kelp Factory a…",
+    "account": "evan.city",
+    "date": "2026-11-06",
+    "sy": 413.7,
+    "url": "https://www.instagram.com/p/Dfa3Uw-o_W8CY0uthVGGi_TBkZTskKYozoMATg0/"
+   },
+   {
+    "headline": "POLITICS: Inaugural photo of the Fifth Session senators and the Deputy of the Senate; caption gives no names",
+    "account": "evan.city",
+    "date": "2026-11-05",
+    "sy": 413.7,
+    "url": "https://www.instagram.com/p/DfYfrGWIPqYBBZmC1OfdMlwNnrFQuWTBUCcEtg0/"
+   },
+   {
+    "headline": "POLITICS: Election results: the Eddie's Party sweeps all nine Fifth Session Senate seats in a self-described green wave",
+    "account": "evan.city",
+    "date": "2026-11-04",
+    "sy": 413.6,
+    "url": "https://www.instagram.com/p/DfVaTljEkpEb3cywCe8tP-ujhI4E_P8aVIu-pU0/"
+   },
+   {
+    "headline": "ANNOUNCEMENT: Thanks Fortnite for a Chess City collaboration skin for Cavaliers fans",
+    "account": "keatonthemayor",
+    "date": "2026-07-26",
+    "sy": 410.6,
+    "url": "https://www.instagram.com/p/DbRxk11sFDmc65KwF5Pnla2oI2UecwBLgH7mSQ0/"
+   }
+  ]
+ },
  "buildings": {
   "total": 119,
   "byCity": {

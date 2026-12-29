@@ -9,7 +9,7 @@
 
 export type WidgetKind =
   | "realm-clock" | "feed-latest" | "city-stats" | "situations" | "approvals"
-  | "economy" | "movement" | "map-mini" | "standings" | "news" | "buildings"
+  | "economy" | "movement" | "map-mini" | "standings" | "news" | "news-day" | "buildings"
   | "chart-timeseries" | "chart-comparison" | "chart-heatmap" | "chatter"
   | "custom-stat" | "custom";
 
@@ -47,6 +47,7 @@ export const WIDGET_CATALOG: CatalogEntry[] = [
   { kind: "movement", title: "Movement", blurb: "Tourist flows, net migration, commuters, shadow GDP (modeled).", category: "World", defaultSize: "m", defaultParams: {}, author: "Realm", rating: null, installs: 0, verified: true },
   { kind: "map-mini", title: "Map mini", blurb: "City vibrancy at a glance; BlueMap on click.", category: "World", defaultSize: "m", defaultParams: {}, author: "Realm", rating: null, installs: 0, verified: true },
   { kind: "standings", title: "Standings", blurb: "RFL titles (mirrored) and Cascade.", category: "Sport", defaultSize: "m", defaultParams: {}, author: "Realm", rating: null, installs: 0, verified: true },
+  { kind: "news-day", title: "News of the Day", blurb: "GM-written daily headlines from feed/logs; feed unchanged.", category: "Realm", defaultSize: "m", defaultParams: { limit: 6 }, author: "Realm", rating: null, installs: 0, verified: true },
   { kind: "news", title: "News of the Week", blurb: "Latest Saturday journal edition.", category: "Realm", defaultSize: "s", defaultParams: {}, author: "Realm", rating: null, installs: 0, verified: true },
   { kind: "buildings", title: "Buildings", blurb: "Registry counts by city and type.", category: "World", defaultSize: "m", defaultParams: {}, author: "Realm", rating: null, installs: 0, verified: true },
   { kind: "chart-timeseries", title: "Timeline density", blurb: "Recorded events per decade, SY-15 → SY415.", category: "Charts", defaultSize: "l", defaultParams: {}, author: "Realm", rating: null, installs: 0, verified: true },
@@ -78,7 +79,7 @@ export function defaultWidgetLayout(): WidgetLayout {
   return {
     version: 1,
     ownCityIds: [],
-    widgets: [pick("realm-clock"), pick("feed-latest"), pick("city-stats"), pick("economy"), pick("news"), pick("standings")],
+    widgets: [pick("realm-clock"), pick("news-day"), pick("feed-latest"), pick("city-stats"), pick("economy"), pick("news"), pick("standings")],
   };
 }
 
@@ -159,6 +160,7 @@ export function generateWidgetConfig(request: string): AgentResult {
   if (/econom|gdp|treasury|debt|credit|rubar|money/.test(q)) return mk("economy", "Economy snapshot", {}, "Realm GDP and per-city credit/stability from reported figures.");
   if (/map|where|border|territor/.test(q)) return mk("map-mini", "Map mini", {}, "City vibrancy map; full BlueMap loads on click (free-tier).");
   if (/standing|league|rfl|cascade|sport/.test(q)) return mk("standings", "Standings", {}, "RFL titles mirrored from Instagram; Cascade is in-sim.");
+  if (/headline|news of the day|today|daily news/.test(q)) return mk("news-day", "News of the Day", { limit: 6 }, "GM-written daily headlines from the feed and logs; the feed itself is unchanged.");
   if (/news|journal|week/.test(q)) return mk("news", "News of the Week", {}, "Latest Saturday journal edition.", "s");
   if (/building|restaurant|house|apartment|registry/.test(q)) return mk("buildings", "Buildings", cityId ? { cityId } : {}, "Building registry counts by city/type.");
   if (/situation|decision|pending|approval|clarif/.test(q)) return mk("approvals", "Approvals & clarifications", {}, "Things awaiting your decision.");
