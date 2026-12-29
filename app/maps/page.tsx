@@ -74,6 +74,7 @@ export default function RealmMapPage() {
       {loadError && (
         <p className="px-3 py-2 text-sm font-bold" role="alert">{loadError}</p>
       )}
+      <p className="px-3 py-2 text-sm">Inferred borders/buildings/occupancy layer: <a className="underline" href="/data?view=map">Data → Inferred realm map</a> (dashed = disputed, not canon).</p>
       <div className="w-full min-w-0">
         <RealmMap
           imageUrl={imageUrl}

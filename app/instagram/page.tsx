@@ -1,11 +1,13 @@
-import { InstagramFeed } from "@/components/instagram/InstagramFeed";
+import { redirect } from "next/navigation";
 
 /**
- * The realm's Instagram accounts as one feed (sim build Phase A):
- * embedded 476-post backfill plus live monitor-ingested items.
- * Member gating comes from MembershipGate in the root layout, same as
- * the other tabs.
+ * Instagram merged into the unified feed: /instagram now lands on the
+ * same stream pre-filtered to Instagram items. Server redirect (the
+ * next.config.ts redirects table covers renamed sections the same
+ * way; this keeps the mapping next to the route it retires). Existing
+ * /instagram links elsewhere (dashboard, guide, widgets) keep working
+ * through this redirect.
  */
 export default function InstagramPage() {
-  return <InstagramFeed />;
+  redirect("/feed?source=instagram");
 }

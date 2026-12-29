@@ -67,6 +67,11 @@ export interface PanelRegistryEntry {
   guestVisible: boolean;
 }
 
+// Cleaner base dashboard (CJ): contests, npc-team, sports and
+// lore-highlights ship hidden (defaultVisible: false) — still fully
+// restorable/movable/resizable from Customize. Members with saved prefs
+// keep whatever visibility they stored; only fresh/guest/reset layouts
+// get the trimmed base.
 export const PANEL_REGISTRY: PanelRegistryEntry[] = [
   {
     panelId: "world-strip",
@@ -151,7 +156,7 @@ export const PANEL_REGISTRY: PanelRegistryEntry[] = [
       { id: "compact", label: "Compact" },
     ],
     defaultVariant: "standard",
-    defaultVisible: true,
+    defaultVisible: false,
     defaultOrder: 5,
     shipsInPhase: 3,
     reserve: false,
@@ -181,7 +186,7 @@ export const PANEL_REGISTRY: PanelRegistryEntry[] = [
       { id: "realm", label: "Realm teams" },
     ],
     defaultVariant: "mine",
-    defaultVisible: true,
+    defaultVisible: false,
     defaultOrder: 7,
     shipsInPhase: 3,
     reserve: false,
@@ -196,7 +201,7 @@ export const PANEL_REGISTRY: PanelRegistryEntry[] = [
       { id: "scores-only", label: "Scores only" },
     ],
     defaultVariant: "standard",
-    defaultVisible: true,
+    defaultVisible: false,
     defaultOrder: 8,
     shipsInPhase: 3,
     reserve: false,
@@ -211,7 +216,7 @@ export const PANEL_REGISTRY: PanelRegistryEntry[] = [
       { id: "intertwined", label: "Intertwined cities" },
     ],
     defaultVariant: "recent",
-    defaultVisible: true,
+    defaultVisible: false,
     defaultOrder: 9,
     shipsInPhase: 3,
     reserve: false,

@@ -1,10 +1,19 @@
-import { GlobalFeed } from "@/components/posts/GlobalFeed";
+import { Suspense } from "react";
+import { UnifiedFeed } from "@/components/feed/UnifiedFeed";
 
 /**
- * The community feed's preserved home after Phase 3 made `/` the
- * dashboard (brief §4.1, P3-D1): same component, same behavior, new
- * route. Posts also remain reachable at their /posts routes.
+ * The one feed: app posts + Instagram + News in a single chronological
+ * stream (components/feed/UnifiedFeed.tsx), source-filtered via
+ * ?source=all|instagram|app|news. Suspense boundary is required for
+ * useSearchParams. Posts also remain reachable at their /posts routes;
+ * the News journal archive stays at /news.
  */
 export default function FeedPage() {
-  return <GlobalFeed />;
+  return (
+    <Suspense
+      fallback={<div className="text-center py-16 text-text-muted">Loading…</div>}
+    >
+      <UnifiedFeed />
+    </Suspense>
+  );
 }

@@ -13,7 +13,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { getClientDb } from "@/lib/firebase";
 import summary from "@/lib/dashboard/widget-summary.json";
 import {
-  WIDGET_CATALOG, defaultWidgetLayout, normalizeWidgetLayout, instantiate,
+  WIDGET_CATALOG, defaultWidgetLayout, normalizeWidgetLayout, instantiate, cycleWidgetSize,
   exportPreset, importPreset, generateWidgetConfig, validateCustomStat,
   type WidgetConfig, type WidgetLayout, type AgentResult,
 } from "@/lib/dashboard/widgets";
@@ -46,10 +46,32 @@ function WidgetBody({ w, own }: { w: WidgetConfig; own: string[] }) {
   const metric = String(w.params.metric ?? "gdpRubars") as keyof City;
   switch (w.kind) {
     case "realm-clock":
-      return <p className="text-sm">Now: <strong>SY{summary.syNow}</strong> · 33 human days ≈ 1 realm year · SB20 uncrowned, Season 20 pivots to war. <Link className="underline" href="/data?view=timeline">Master timeline</Link></p>;
+      return (
+        <div>
+          <p className="leading-none"><span className="text-6xl font-black text-accent-gold">SY{summary.syNow}</span></p>
+          <p className="text-xs text-text-muted mt-2">33 human days ≈ 1 realm year · SB20 uncrowned</p>
+          <Link className="inline-block mt-2 text-xs font-bold underline" href="/data?view=timeline">Master timeline →</Link>
+        </div>
+      );
     case "feed-latest":
-      return (<ul className="space-y-2 text-sm">{summary.feedLatest.slice(0, Number(w.params.limit ?? 5)).map((f) => (
-        <li key={f.url}><span className="text-text-muted">@{f.account} · SY{f.sy}</span><br />{f.summary}</li>))}</ul>);
+      return (
+        <ul className="space-y-2">
+          {summary.feedLatest.slice(0, Number(w.params.limit ?? 5)).map((f) => (
+            <li key={f.url}>
+              <Link href="/feed?source=instagram" className="flex gap-2 items-start rounded-lg border border-black/10 p-2 hover:border-accent-gold">
+                <span aria-hidden className="shrink-0 w-8 h-8 rounded-full bg-accent-gold text-black font-black flex items-center justify-center uppercase">{f.account.replace(/^@/, "").charAt(0)}</span>
+                <span className="min-w-0">
+                  <span className="flex gap-2 items-center text-xs">
+                    <strong className="truncate">@{f.account}</strong>
+                    <span className="shrink-0 rounded-full bg-black/10 px-2 py-0.5 font-bold">SY{f.sy}</span>
+                  </span>
+                  <span className="block text-sm leading-snug line-clamp-2 mt-0.5">{f.summary}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      );
     case "city-stats": {
       const rows = [...cities].sort((a, b) => Number(b[metric] ?? 0) - Number(a[metric] ?? 0));
       return (<div className="overflow-x-auto"><table className="text-xs w-full"><thead><tr className="text-left text-text-muted"><th>City</th><th>GDP</th><th>Vibrancy</th><th>Credit</th><th>Stability</th></tr></thead>
@@ -57,41 +79,109 @@ function WidgetBody({ w, own }: { w: WidgetConfig; own: string[] }) {
         <p className="text-xs text-text-muted mt-1">Reported stats only — fog of war. ★ = your city. <Link className="underline" href="/world">Full world</Link></p></div>);
     }
     case "situations":
-      return <p className="text-sm">Open situations live in the Situations panel below and <Link className="underline" href="/situations">/situations</Link>. Secret actions never appear here.</p>;
+      return (
+        <div className="text-center py-2">
+          <p aria-hidden className="text-5xl leading-none">⚑</p>
+          <p className="text-xs text-text-muted mt-2">Decisions waiting on you. Secrets never show here.</p>
+          <Link href="/situations" className="btn btn-primary inline-block text-sm px-4 py-2 mt-3">Open situations</Link>
+        </div>
+      );
     case "approvals":
-      return <p className="text-sm">Outbound posts/DMs and GM clarifications wait for approval — nothing sends itself. <Link className="underline" href="/sheriff">Approval queue</Link> · <Link className="underline" href="/play">Prompt shell</Link></p>;
+      return (
+        <div className="text-center py-2">
+          <p aria-hidden className="text-5xl leading-none">✋</p>
+          <p className="text-xs text-text-muted mt-2">Posts, DMs &amp; GM questions — nothing sends itself.</p>
+          <div className="flex gap-2 justify-center mt-3 flex-wrap">
+            <Link href="/sheriff" className="btn btn-primary text-sm px-4 py-2">Approval queue</Link>
+            <Link href="/play" className="btn btn-secondary text-sm px-4 py-2">Prompt shell</Link>
+          </div>
+        </div>
+      );
     case "economy":
-      return (<div><p className="text-sm mb-2">Known realm GDP <strong>{fmtR(summary.realmGdpRubarsKnown)} Rubars</strong> (SY395 snapshot; current = fog until re-surveyed).</p>
-        <Bars rows={cities.filter((c) => c.gdpRubars).slice(0, 8).map((c) => ({ label: c.name, value: c.gdpRubars!, note: `${fmtR(c.gdpRubars)} R` }))} /></div>);
+      return (
+        <div>
+          <p className="leading-none"><span className="text-4xl font-black text-accent-gold">{fmtR(summary.realmGdpRubarsKnown)}</span>{" "}
+            <span className="text-xs text-text-muted">Rubars known GDP · SY395, current = fog</span></p>
+          <div className="mt-3"><Bars rows={cities.filter((c) => c.gdpRubars).slice(0, 6).map((c) => ({ label: c.name, value: c.gdpRubars!, note: `${fmtR(c.gdpRubars)} R` }))} /></div>
+        </div>
+      );
     case "movement": {
       const mv = summary.movement;
-      return (<div><p className="text-sm mb-2">Modeled/yr: <strong>{mv.touristTripsModeled.toLocaleString()}</strong> tourist trips ·{" "}
-        {mv.grossMigrantsModeled.toLocaleString()} gross migrants · {mv.outCommutersModeled.toLocaleString()} out-commuters ·
-        shadow GDP ≈{mv.shadowSharePctModeled}% (fog band) · crime idx {mv.crimeIndexRealmMeanModeled} · corruption idx {mv.corruptionIndexRealmMeanModeled}.</p>
-        <Bars rows={mv.topTouristCorridors.map((c) => ({ label: c.label, value: c.peopleFlow, note: c.peopleFlow.toLocaleString() }))} />
-        <p className="text-xs text-text-muted mt-1">Top people corridors. Net migration leader:{" "}
-          {mv.netMigration[0]?.city} ({mv.netMigration[0]?.net > 0 ? "+" : ""}{mv.netMigration[0]?.net}/yr modeled).{" "}
-          <Link className="underline" href="/movement">Movement &amp; location</Link> — modeled, not canon.</p></div>);
+      return (<div>
+        <div className="grid grid-cols-3 gap-2 text-center mb-3">
+          {[[mv.touristTripsModeled.toLocaleString(), "tourist trips/yr"], [mv.grossMigrantsModeled.toLocaleString(), "migrants/yr"], [`≈${mv.shadowSharePctModeled}%`, "shadow GDP"]].map(([v, label]) => (
+            <div key={label} className="rounded-lg bg-black/5 py-2"><p className="text-lg font-black text-accent-gold leading-none">{v}</p><p className="text-[11px] text-text-muted mt-1">{label}</p></div>
+          ))}
+        </div>
+        <Bars rows={mv.topTouristCorridors.slice(0, 5).map((c) => ({ label: c.label, value: c.peopleFlow, note: c.peopleFlow.toLocaleString() }))} />
+        <p className="text-xs text-text-muted mt-2">Modeled, not canon. <Link className="underline font-bold" href="/movement">Movement →</Link></p></div>);
     }
     case "map-mini":
-      return (<div><Bars rows={[...cities].sort((a, b) => b.vibrancy - a.vibrancy).slice(0, 10).map((c) => ({ label: `${own.includes(c.id) ? "★ " : ""}${c.name}`, value: c.vibrancy }))} max={100} />
-        <p className="text-xs text-text-muted mt-1">Vibrancy map. <Link className="underline" href="/world">Living map / BlueMap</Link> loads on click.</p></div>);
-    case "standings":
-      return (<ul className="text-sm space-y-1">{summary.standings.map((s) => <li key={s.team}>{s.team} — {s.titles} title{s.titles === 1 ? "" : "s"} <span className="text-text-muted">({s.city})</span></li>)}
-        <li className="text-text-muted text-xs">RFL mirrored, never invented. Cascade is in-sim.</li></ul>);
-    case "news-day":
-      return summary.headlines ? (<div><p className="text-sm font-bold mb-1">{summary.headlines.title}</p>
-        <ul className="space-y-1 text-sm">{summary.headlines.items.slice(0, Number(w.params.limit ?? 6)).map((h) => (
-          <li key={h.url}><a className="hover:underline" href={h.url} target="_blank" rel="noreferrer">{h.headline}</a>{" "}
-            <span className="text-xs text-text-muted">@{h.account} · {h.date}</span></li>))}</ul>
-        <p className="text-xs text-text-muted mt-1">GM-written daily from feed/logs. <Link className="underline" href="/instagram">Full feed</Link> · <Link className="underline" href="/news">Weekly journal</Link></p></div>)
-        : <p className="text-sm">No headlines yet — run scripts/news-of-day.mjs.</p>;
+      return (
+        <div>
+          <Link href="/data?view=map" className="block overflow-hidden rounded-lg border border-black/10 hover:border-accent-gold">
+            {/* Static realm map thumbnail; the living map loads on click (free-tier lazy). */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/realm-map.jpg" alt="Map of the realm" loading="lazy" className="w-full h-44 object-cover" />
+          </Link>
+          <div className="mt-3"><Bars rows={[...cities].sort((a, b) => b.vibrancy - a.vibrancy).slice(0, 6).map((c) => ({ label: `${own.includes(c.id) ? "★ " : ""}${c.name}`, value: c.vibrancy }))} max={100} /></div>
+          <p className="text-xs text-text-muted mt-2">Vibrancy by city. <Link className="underline font-bold" href="/data?view=map">Map &amp; World →</Link></p>
+        </div>
+      );
+    case "standings": {
+      const ranked = [...summary.standings].sort((a, b) => b.titles - a.titles).filter((s) => s.titles > 0).slice(0, 8);
+      return (
+        <div>
+          <Bars rows={ranked.map((s, i) => ({ label: `${i === 0 ? "🏆 " : ""}${s.team}`, value: s.titles, note: `${"🏆".repeat(Math.min(5, s.titles))} ${s.titles}` }))} />
+          <p className="text-xs text-text-muted mt-2">RFL titles, mirrored — never invented.</p>
+        </div>
+      );
+    }
+    case "news-day": {
+      if (!summary.headlines) return <p className="text-sm">No headlines yet — run scripts/news-of-day.mjs.</p>;
+      const items = summary.headlines.items.slice(0, Number(w.params.limit ?? 6));
+      return (
+        <div>
+          <p className="text-xs text-text-muted mb-2">{summary.headlines.title}</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {items.map((h, i) => {
+              const split = h.headline.match(/^([A-Z][A-Z /&-]{2,24}):\s*(.*)$/);
+              const category = split ? split[1].trim() : "Realm";
+              const headline = split ? split[2] : h.headline;
+              return (
+                <Link key={h.url} href="/feed?source=instagram"
+                  className={`block rounded-lg border border-black/10 p-3 hover:border-accent-gold ${i === 0 ? "sm:col-span-2 bg-black/5" : ""}`}>
+                  <span className="inline-block rounded-full bg-accent-gold text-black text-[11px] font-black uppercase tracking-wide px-2 py-0.5">{category}</span>
+                  <span className={`block font-bold leading-snug mt-2 ${i === 0 ? "text-xl" : "text-base"}`}>{headline}</span>
+                  <span className="block text-xs text-text-muted mt-2">@{h.account} · {h.date}</span>
+                </Link>
+              );
+            })}
+          </div>
+          <p className="text-xs text-text-muted mt-2">
+            <Link className="underline font-bold" href="/feed?source=instagram">Full feed →</Link>{" · "}
+            <Link className="underline" href="/news">Weekly journal</Link>
+          </p>
+        </div>
+      );
+    }
     case "news":
-      return summary.newsLatest ? <p className="text-sm">{summary.newsLatest.title}<br /><Link className="underline" href="/news">Journals archive</Link> · Saturdays</p> : <p className="text-sm">No edition yet.</p>;
+      return summary.newsLatest ? (
+        <div className="text-center py-1">
+          <p aria-hidden className="text-4xl leading-none">📰</p>
+          <p className="font-bold text-sm mt-2 leading-snug">{summary.newsLatest.title}</p>
+          <Link className="inline-block mt-2 text-xs font-bold underline" href="/news">Journals archive →</Link>
+        </div>
+      ) : <p className="text-sm">No edition yet.</p>;
     case "buildings":
-      return (<div><p className="text-sm mb-2">{summary.buildings.total} registered buildings.</p>
-        <Bars rows={Object.entries(summary.buildings.byCity).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => ({ label: k, value: v }))} />
-        <Link className="underline text-sm" href="/buildings">Registry</Link></div>);
+      return (
+        <div>
+          <p className="leading-none"><span className="text-4xl font-black text-accent-gold">{summary.buildings.total}</span>{" "}
+            <span className="text-xs text-text-muted">registered buildings</span></p>
+          <div className="mt-3"><Bars rows={Object.entries(summary.buildings.byCity).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => ({ label: k, value: v }))} /></div>
+          <Link className="inline-block mt-2 text-xs font-bold underline" href="/buildings">Registry →</Link>
+        </div>
+      );
     case "chart-timeseries":
       return <Bars rows={summary.timeline.byDecade.filter((d) => d.decade >= 300).map((d) => ({ label: `SY${d.decade}s`, value: d.events }))} />;
     case "chart-comparison":
@@ -111,7 +201,20 @@ function WidgetBody({ w, own }: { w: WidgetConfig; own: string[] }) {
   }
 }
 
-export default function WidgetDashboard() {
+/** Grid span per widget size on the 6-column dashboard grid. */
+const SIZE_SPAN: Record<WidgetConfig["size"], string> = {
+  s: "sm:col-span-1 lg:col-span-2",
+  m: "sm:col-span-1 lg:col-span-3",
+  l: "sm:col-span-2 lg:col-span-4",
+};
+
+/**
+ * `editing` is owned by DashboardHome's Customize toggle: widget chrome
+ * (drag, arrows, resize, share, remove) shows only in edit mode, so the
+ * resting dashboard is visuals, not controls. The marketplace / agent /
+ * stat / preset buttons stay available either way.
+ */
+export default function WidgetDashboard({ editing = false }: { editing?: boolean }) {
   const { user, profile } = useAuth();
   const [layout, setLayout] = useState<WidgetLayout>(() => defaultWidgetLayout());
   const [panel, setPanel] = useState<"none" | "market" | "agent" | "stat" | "preset">("none");
@@ -264,17 +367,27 @@ export default function WidgetDashboard() {
         </div>
       )}
 
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6 items-start">
         {layout.widgets.map((w) => (
-          <article key={w.id} draggable onDragStart={() => setDragId(w.id)} onDragOver={(e) => e.preventDefault()} onDrop={() => dropOn(w.id)}
-            className={`glass-panel p-4 ${w.size === "l" ? "md:col-span-2 xl:col-span-2" : ""}`} aria-label={w.title}>
+          <article key={w.id} draggable={editing}
+            onDragStart={() => setDragId(w.id)} onDragOver={(e) => e.preventDefault()} onDrop={() => dropOn(w.id)}
+            className={`glass-panel p-4 min-w-0 ${SIZE_SPAN[w.size]} ${editing ? "ring-1 ring-accent-gold/50" : ""}`} aria-label={w.title}>
             <div className="flex items-center gap-1 mb-2">
-              <h3 className="font-bold text-sm flex-1 cursor-grab" title="Drag to reorder">{w.title}</h3>
-              <button type="button" className="btn btn-secondary text-xs px-2 py-0.5" aria-label={`Move ${w.title} earlier`} onClick={() => move(w.id, -1)}>←</button>
-              <button type="button" className="btn btn-secondary text-xs px-2 py-0.5" aria-label={`Move ${w.title} later`} onClick={() => move(w.id, 1)}>→</button>
-              <button type="button" className="btn btn-secondary text-xs px-2 py-0.5" onClick={() => shareWidget(w)}>Share</button>
-              <button type="button" className="btn btn-secondary text-xs px-2 py-0.5" aria-label={`Remove ${w.title}`}
-                onClick={() => persist({ ...layout, widgets: layout.widgets.filter((x) => x.id !== w.id) })}>✕</button>
+              <h3 className={`flex-1 text-xs font-black uppercase tracking-wide text-text-muted ${editing ? "cursor-grab" : ""}`}
+                title={editing ? "Drag to reorder" : undefined}>{w.title}</h3>
+              {editing ? (<>
+                <button type="button" className="btn btn-secondary text-xs px-2 py-0.5" aria-label={`Move ${w.title} earlier`} onClick={() => move(w.id, -1)}>←</button>
+                <button type="button" className="btn btn-secondary text-xs px-2 py-0.5" aria-label={`Move ${w.title} later`} onClick={() => move(w.id, 1)}>→</button>
+                <button type="button" className="btn btn-secondary text-xs px-2 py-0.5"
+                  aria-label={`Resize ${w.title}, currently ${w.size.toUpperCase()}`}
+                  title="Resize: S → M → L"
+                  onClick={() => persist({ ...layout, widgets: layout.widgets.map((x) => x.id === w.id ? { ...x, size: cycleWidgetSize(x.size) } : x) })}>
+                  ⇔ {w.size.toUpperCase()}
+                </button>
+                <button type="button" className="btn btn-secondary text-xs px-2 py-0.5" onClick={() => shareWidget(w)}>Share</button>
+                <button type="button" className="btn btn-secondary text-xs px-2 py-0.5" aria-label={`Remove ${w.title}`}
+                  onClick={() => persist({ ...layout, widgets: layout.widgets.filter((x) => x.id !== w.id) })}>✕</button>
+              </>) : null}
             </div>
             <WidgetBody w={w} own={layout.ownCityIds} />
           </article>

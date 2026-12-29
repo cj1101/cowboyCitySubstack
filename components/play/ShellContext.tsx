@@ -202,7 +202,7 @@ export function ShellContext({
             ))}
           </ul>
           <p>
-            <Link href="/instagram" className="underline hover:text-accent-gold">
+            <Link href="/feed?source=instagram" className="underline hover:text-accent-gold">
               Full Instagram feed
             </Link>
           </p>

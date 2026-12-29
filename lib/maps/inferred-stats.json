@@ -1,0 +1,436 @@
+{
+ "schemaVersion": 1,
+ "note": "Slim modeled stats for the INFERRED map. Geometry/pins in lib/maps/inferred.ts are inferred, not canon; population/occupancy inputs are modeled (movement.json), fog cities stay null.",
+ "buildingCount": 119,
+ "cities": {
+  "cowboy-city": {
+   "name": "Cowboy City",
+   "region": "Original city; West (3B) grind culture, East (700M) communal-artist",
+   "populationMid": 305250,
+   "populationRange": [
+    148000,
+    462500
+   ],
+   "daytimePopulationModeled": 305564,
+   "netCommutersModeled": 422,
+   "avgVisitorsPresentModeled": 242,
+   "inboundTripsModeled": 27627,
+   "outboundTripsModeled": 36538,
+   "gdpRubars": 3700000000,
+   "vibrancy": 86.2,
+   "districts": [
+    {
+     "name": "West",
+     "populationSharePctModeled": 30.3,
+     "activitySharePctModeled": 14.9
+    },
+    {
+     "name": "East",
+     "populationSharePctModeled": 4.5,
+     "activitySharePctModeled": 23.9
+    },
+    {
+     "name": "Northeast",
+     "populationSharePctModeled": 24.2,
+     "activitySharePctModeled": 29.9
+    },
+    {
+     "name": "Circle C",
+     "populationSharePctModeled": 36.4,
+     "activitySharePctModeled": 7.5
+    },
+    {
+     "name": "Airport District",
+     "populationSharePctModeled": 4.5,
+     "activitySharePctModeled": 23.9
+    }
+   ]
+  },
+  "cascadia": {
+   "name": "Cascadia",
+   "region": "Southeast coast; seed was CJ City, Gleam epidemic, long silence, reinvention",
+   "populationMid": 272250,
+   "populationRange": [
+    132000,
+    412500
+   ],
+   "daytimePopulationModeled": 269096,
+   "netCommutersModeled": -3207,
+   "avgVisitorsPresentModeled": 528,
+   "inboundTripsModeled": 41006,
+   "outboundTripsModeled": 49577,
+   "gdpRubars": 3300000000,
+   "vibrancy": 85.4,
+   "districts": [
+    {
+     "name": "Leisure Coast",
+     "populationSharePctModeled": 10.8,
+     "activitySharePctModeled": 26.7
+    },
+    {
+     "name": "North End Projects",
+     "populationSharePctModeled": 46.2,
+     "activitySharePctModeled": 16
+    },
+    {
+     "name": "Anchor Districts / Quiet Zones",
+     "populationSharePctModeled": 21.5,
+     "activitySharePctModeled": 9.3
+    },
+    {
+     "name": "Docklands",
+     "populationSharePctModeled": 12.3,
+     "activitySharePctModeled": 21.3
+    },
+    {
+     "name": "Taf Taf Verse",
+     "populationSharePctModeled": 7.7,
+     "activitySharePctModeled": 24
+    },
+    {
+     "name": "Vertical Swamp",
+     "populationSharePctModeled": 1.5,
+     "activitySharePctModeled": 2.7
+    }
+   ]
+  },
+  "evan-city": {
+   "name": "Evan City",
+   "region": "Desert oasis; self-sustaining socialist model, vertical farms, small iron hubs",
+   "populationMid": 82500,
+   "populationRange": [
+    40000,
+    125000
+   ],
+   "daytimePopulationModeled": 82971,
+   "netCommutersModeled": 435,
+   "avgVisitorsPresentModeled": 159,
+   "inboundTripsModeled": 15290,
+   "outboundTripsModeled": 12821,
+   "gdpRubars": 1000000000,
+   "vibrancy": 76.1,
+   "districts": [
+    {
+     "name": "Central Park Grid",
+     "populationSharePctModeled": 100,
+     "activitySharePctModeled": 100
+    }
+   ]
+  },
+  "chess-city": {
+   "name": "Chess City",
+   "region": "Planned Northeast metropolis, giant-square grid, chess-piece towers",
+   "populationMid": 82500,
+   "populationRange": [
+    40000,
+    125000
+   ],
+   "daytimePopulationModeled": 83607,
+   "netCommutersModeled": 1096,
+   "avgVisitorsPresentModeled": 112,
+   "inboundTripsModeled": 14122,
+   "outboundTripsModeled": 10544,
+   "gdpRubars": 1000000000,
+   "vibrancy": 59.1,
+   "districts": [
+    {
+     "name": "Giant-Square Grid",
+     "populationSharePctModeled": 63.8,
+     "activitySharePctModeled": 34.3
+    },
+    {
+     "name": "Bar District",
+     "populationSharePctModeled": 10.6,
+     "activitySharePctModeled": 51.4
+    },
+    {
+     "name": "Suburbs",
+     "populationSharePctModeled": 25.5,
+     "activitySharePctModeled": 14.3
+    }
+   ]
+  },
+  "turtle-shores": {
+   "name": "Turtle Shores",
+   "region": "Exclusive oceanfront retreat; quietest, safest city",
+   "populationMid": 49500,
+   "populationRange": [
+    24000,
+    75000
+   ],
+   "daytimePopulationModeled": 50070,
+   "netCommutersModeled": 505,
+   "avgVisitorsPresentModeled": 149,
+   "inboundTripsModeled": 11337,
+   "outboundTripsModeled": 8806,
+   "gdpRubars": 600000000,
+   "vibrancy": 46.6,
+   "districts": [
+    {
+     "name": "Oceanfront",
+     "populationSharePctModeled": 60,
+     "activitySharePctModeled": 23.8
+    },
+    {
+     "name": "Bay Area",
+     "populationSharePctModeled": 40,
+     "activitySharePctModeled": 76.2
+    }
+   ]
+  },
+  "coronado-springs": {
+   "name": "Coronado Springs",
+   "region": "Western mountain valley; agricultural, communal, tradition-bound",
+   "populationMid": 41250,
+   "populationRange": [
+    20000,
+    62500
+   ],
+   "daytimePopulationModeled": 41382,
+   "netCommutersModeled": 123,
+   "avgVisitorsPresentModeled": 54,
+   "inboundTripsModeled": 6759,
+   "outboundTripsModeled": 4678,
+   "gdpRubars": 500000000,
+   "vibrancy": 64.2,
+   "districts": [
+    {
+     "name": "Citywide (districts unrecorded)",
+     "populationSharePctModeled": 100,
+     "activitySharePctModeled": 100
+    }
+   ]
+  },
+  "heterostine": {
+   "name": "Heterostine",
+   "region": "H-Town Tribune is its state paper (SY394.06)",
+   "populationMid": 33000,
+   "populationRange": [
+    16000,
+    50000
+   ],
+   "daytimePopulationModeled": 33084,
+   "netCommutersModeled": 94,
+   "avgVisitorsPresentModeled": 25,
+   "inboundTripsModeled": 3176,
+   "outboundTripsModeled": 3604,
+   "gdpRubars": 400000000,
+   "vibrancy": 34.5,
+   "districts": [
+    {
+     "name": "Citywide (districts unrecorded)",
+     "populationSharePctModeled": 100,
+     "activitySharePctModeled": 100
+    }
+   ]
+  },
+  "kelpington": {
+   "name": "Kelpington",
+   "region": "Coastal kelp-energy cooperative planted by Evan City",
+   "populationMid": 24750,
+   "populationRange": [
+    12000,
+    37500
+   ],
+   "daytimePopulationModeled": 25152,
+   "netCommutersModeled": 376,
+   "avgVisitorsPresentModeled": 56,
+   "inboundTripsModeled": 6427,
+   "outboundTripsModeled": 3175,
+   "gdpRubars": 300000000,
+   "vibrancy": 62.8,
+   "districts": [
+    {
+     "name": "Coast",
+     "populationSharePctModeled": 46.7,
+     "activitySharePctModeled": 55.6
+    },
+    {
+     "name": "Bay Area",
+     "populationSharePctModeled": 53.3,
+     "activitySharePctModeled": 44.4
+    }
+   ]
+  },
+  "homosrael": {
+   "name": "Homosrael",
+   "region": "Small state; Homossad intelligence service recorded",
+   "populationMid": 6600,
+   "populationRange": [
+    3200,
+    10000
+   ],
+   "daytimePopulationModeled": 6614,
+   "netCommutersModeled": 10,
+   "avgVisitorsPresentModeled": 11,
+   "inboundTripsModeled": 1336,
+   "outboundTripsModeled": 732,
+   "gdpRubars": 80000000,
+   "vibrancy": 22.7,
+   "districts": [
+    {
+     "name": "Citywide (districts unrecorded)",
+     "populationSharePctModeled": 100,
+     "activitySharePctModeled": 100
+    }
+   ]
+  },
+  "birch-springs": {
+   "name": "Birch Springs",
+   "region": "Western mountain retreat, vacation haven (Evan City planners)",
+   "populationMid": 4125,
+   "populationRange": [
+    2000,
+    6250
+   ],
+   "daytimePopulationModeled": 4246,
+   "netCommutersModeled": 98,
+   "avgVisitorsPresentModeled": 30,
+   "inboundTripsModeled": 2475,
+   "outboundTripsModeled": 718,
+   "gdpRubars": 50000000,
+   "vibrancy": 23.5,
+   "districts": [
+    {
+     "name": "Citywide (districts unrecorded)",
+     "populationSharePctModeled": 100,
+     "activitySharePctModeled": 100
+    }
+   ]
+  },
+  "pig-kingdom": {
+   "name": "Pig Kingdom (United)",
+   "region": "Nether colonies origin; caste decrees in ancient strand",
+   "populationMid": 2723,
+   "populationRange": [
+    1320,
+    4125
+   ],
+   "daytimePopulationModeled": 2738,
+   "netCommutersModeled": 6,
+   "avgVisitorsPresentModeled": 12,
+   "inboundTripsModeled": 1634,
+   "outboundTripsModeled": 283,
+   "gdpRubars": 33000000,
+   "vibrancy": 22.4,
+   "districts": [
+    {
+     "name": "East Warpteau",
+     "populationSharePctModeled": 50,
+     "activitySharePctModeled": 50
+    },
+    {
+     "name": "Fort Blazemburg",
+     "populationSharePctModeled": 50,
+     "activitySharePctModeled": 50
+    }
+   ]
+  },
+  "wythria": {
+   "name": "Wythria",
+   "region": "Winter Region",
+   "populationMid": 990,
+   "populationRange": [
+    480,
+    1500
+   ],
+   "daytimePopulationModeled": 1026,
+   "netCommutersModeled": 32,
+   "avgVisitorsPresentModeled": 5,
+   "inboundTripsModeled": 594,
+   "outboundTripsModeled": 119,
+   "gdpRubars": 12000000,
+   "vibrancy": 13.2,
+   "districts": [
+    {
+     "name": "Winter Region",
+     "populationSharePctModeled": 100,
+     "activitySharePctModeled": 100
+    }
+   ]
+  },
+  "smurf-village": {
+   "name": "Smurf Village",
+   "region": "Neutral ground: two Peace Treaties signed here (SY312, Realm War)",
+   "populationMid": 825,
+   "populationRange": [
+    400,
+    1250
+   ],
+   "daytimePopulationModeled": 838,
+   "netCommutersModeled": 10,
+   "avgVisitorsPresentModeled": 4,
+   "inboundTripsModeled": 495,
+   "outboundTripsModeled": 105,
+   "gdpRubars": 10000000,
+   "vibrancy": 16.4,
+   "districts": [
+    {
+     "name": "Citywide (districts unrecorded)",
+     "populationSharePctModeled": 100,
+     "activitySharePctModeled": 100
+    }
+   ]
+  },
+  "nether-city": {
+   "name": "Nether City",
+   "region": "Nether; exists before league founding ~SY365; Blazemburg offset unpinned",
+   "populationMid": null,
+   "populationRange": null,
+   "daytimePopulationModeled": null,
+   "netCommutersModeled": null,
+   "avgVisitorsPresentModeled": null,
+   "inboundTripsModeled": null,
+   "outboundTripsModeled": null,
+   "gdpRubars": null,
+   "vibrancy": 26,
+   "districts": [
+    {
+     "name": "Citywide (districts unrecorded)",
+     "populationSharePctModeled": null,
+     "activitySharePctModeled": null
+    }
+   ]
+  },
+  "mos-eisley": {
+   "name": "Mos Eisley",
+   "region": "Barren desert haven for rogues and free spirits",
+   "populationMid": null,
+   "populationRange": null,
+   "daytimePopulationModeled": null,
+   "netCommutersModeled": null,
+   "avgVisitorsPresentModeled": null,
+   "inboundTripsModeled": null,
+   "outboundTripsModeled": null,
+   "gdpRubars": null,
+   "vibrancy": 22,
+   "districts": [
+    {
+     "name": "Citywide (districts unrecorded)",
+     "populationSharePctModeled": null,
+     "activitySharePctModeled": null
+    }
+   ]
+  },
+  "h-town": {
+   "name": "H-Town",
+   "region": "H-Town Tribune / Heterostine state paper link recorded; GDP unrecorded",
+   "populationMid": null,
+   "populationRange": null,
+   "daytimePopulationModeled": null,
+   "netCommutersModeled": null,
+   "avgVisitorsPresentModeled": null,
+   "inboundTripsModeled": null,
+   "outboundTripsModeled": null,
+   "gdpRubars": null,
+   "vibrancy": 14,
+   "districts": [
+    {
+     "name": "Citywide (districts unrecorded)",
+     "populationSharePctModeled": null,
+     "activitySharePctModeled": null
+    }
+   ]
+  }
+ }
+}

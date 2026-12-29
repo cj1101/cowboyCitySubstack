@@ -15,16 +15,19 @@
  * component the city page mounts (TC-D01).
  *
  * Kept from the lead draft by design: the viewer-kind load, the prefs
- * load/save cycle, the default-city fallback chain (brief §5.3), and
- * the Customize editor (brief §5.2 — explicit mode, explicit
- * Save/Discard; guests get no prefs and no editor, §5.4).
+ * load/save cycle, and the default-city fallback chain (brief §5.3).
+ * Customize (CJ fully-editable pass) is an explicit edit mode where
+ * every block — commons tiles, widget dashboard, each panel incl.
+ * take-action — moves/hides/resizes live, persisting to localStorage +
+ * debounced sim_dashboard_prefs merge-writes; guests get shipped
+ * defaults and no editor (§5.4).
  *
  * Discipline (brief §0.1/§13): one-time reads + explicit reload only —
  * no listeners, no polling, no auto-refetch. Freshness is the seq
  * comparison from the snapshot read path, never a clock.
  */
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { doc, getDoc, type Firestore } from "firebase/firestore";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -41,6 +44,8 @@ import {
   saveDashboardPrefs,
   type DashboardLayout,
   type ResolvedPanel,
+  type SectionLayoutEntry,
+  type SectionSize,
 } from "@/lib/dashboard/prefs";
 import {
   loadDashboardCore,
@@ -81,6 +86,35 @@ type Loadable<T> =
   | { status: "error" };
 
 const DIGEST_SINCE_KEY = "cc.digestSinceSeq";
+/** Section layout local fallback (Firestore merge is the account copy). */
+const SECTION_LS_KEY = "cc.sectionLayout.v1";
+
+/** Realm commons as visual tiles — glyph + label, minimal text. The
+ *  Instagram link is gone: feed + Instagram merged, Feed is the door. */
+const COMMONS_TILES: { href: string; label: string; glyph: string }[] = [
+  { href: "/feed", label: "Feed", glyph: "🗞" },
+  { href: "/forum", label: "Forum", glyph: "💬" },
+  { href: "/treaties", label: "Treaties", glyph: "🤝" },
+  { href: "/situations", label: "Situations", glyph: "⚑" },
+  { href: "/news", label: "Journals", glyph: "📰" },
+  { href: "/cities", label: "Cities", glyph: "🏙" },
+  { href: "/data?view=timeline", label: "Timeline", glyph: "⏳" },
+  { href: "/data?view=map", label: "Map & World", glyph: "🗺" },
+];
+
+/** Section width on the 6-column dashboard grid. */
+const SECTION_SPAN: Record<SectionSize, string> = {
+  s: "sm:col-span-1 lg:col-span-2",
+  m: "sm:col-span-1 lg:col-span-3",
+  l: "sm:col-span-2 lg:col-span-4",
+  full: "sm:col-span-2 lg:col-span-6",
+};
+
+function sectionTitle(id: SectionLayoutEntry["id"]): string {
+  if (id === "commons") return "Realm commons";
+  if (id === "widgets") return "Widget dashboard";
+  return PANEL_BY_ID[id as PanelId]?.title ?? id;
+}
 
 function toPanelState<T>(
   loadable: Loadable<T> | undefined,
@@ -137,8 +171,8 @@ export default function DashboardHome() {
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState<DashboardLayout | null>(null);
-  const [saveError, setSaveError] = useState<string | null>(null);
+  const [saveNote, setSaveNote] = useState<string | null>(null);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [selectedCityId, setSelectedCityId] = useState<string | null>(null);
   const [fabric, setFabric] = useState<Loadable<WorldStripData["fabricStatus"]>>();
   const [situations, setSituations] =
@@ -168,7 +202,16 @@ export default function DashboardHome() {
         resolved = defaultLayout(); // §5.4: shipped defaults, no saved prefs
       } else {
         const prefsSnap = await getDoc(doc(db, "sim_dashboard_prefs", user.uid));
-        resolved = normalizePrefs(prefsSnap.exists() ? prefsSnap.data() : null);
+        const stored = prefsSnap.exists() ? prefsSnap.data() : null;
+        if (stored && !stored.sectionLayout) {
+          // Account copy wins; localStorage only fills the gap (e.g. a
+          // rules-denied merge write saved on this device).
+          try {
+            const local = window.localStorage.getItem(SECTION_LS_KEY);
+            if (local) stored.sectionLayout = JSON.parse(local);
+          } catch { /* ignore */ }
+        }
+        resolved = normalizePrefs(stored);
       }
       setLayout(resolved);
       setCore(await loadDashboardCore(db));
@@ -301,13 +344,6 @@ export default function DashboardHome() {
     status: "ready",
     data,
     ...(stale ? { stale: true } : {}),
-  });
-
-  const visiblePanels = layout.panels.filter((p) => {
-    const def = PANEL_BY_ID[p.panelId as PanelId];
-    if (!def || def.reserve || def.shipsInPhase > 3 || !p.visible) return false;
-    if (isGuest && !def.guestVisible) return false;
-    return true;
   });
 
   const viewerCities = isGuest
@@ -544,11 +580,100 @@ export default function DashboardHome() {
     }
   }
 
-  const editLayout = draft ?? layout;
+  // --- Section editing (CJ fully-editable dashboard) -------------------
+  // Every block — commons tiles, widget dashboard, each panel incl.
+  // take-action — moves / hides / resizes live in edit mode. Changes
+  // persist immediately to localStorage and debounced merge-writes to
+  // sim_dashboard_prefs (sectionLayout + panel sync; widgetLayout in
+  // the same doc is preserved by the merge). Guests never edit.
+  const currentLayout = layout; // non-null past the guard above; alias keeps narrowing in closures
+  const panelById = new Map(currentLayout.panels.map((p) => [p.panelId, p]));
+
+  function persistLayout(next: DashboardLayout) {
+    setLayout(next);
+    try {
+      window.localStorage.setItem(SECTION_LS_KEY, JSON.stringify(next.sectionLayout));
+    } catch { /* ignore */ }
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = setTimeout(() => {
+      saveDashboardPrefs(getClientDb(), uid, next)
+        .then(() => setSaveNote(null))
+        .catch(() =>
+          setSaveNote("Saved on this device; account sync needs the updated Firestore rules deployed.")
+        );
+    }, 600);
+  }
+
+  /** Apply a sectionLayout change, mirroring panel visible/order. */
+  function applySections(sectionLayout: SectionLayoutEntry[]) {
+    const resequenced = sectionLayout.map((sec, order) => ({ ...sec, order }));
+    const byId = new Map(resequenced.map((sec) => [sec.id, sec]));
+    persistLayout({
+      ...currentLayout,
+      sectionLayout: resequenced,
+      panels: currentLayout.panels.map((p) => {
+        const sec = byId.get(p.panelId as SectionLayoutEntry["id"]);
+        return sec ? { ...p, visible: sec.visible, order: sec.order } : p;
+      }),
+    });
+  }
+
+  function patchSection(id: SectionLayoutEntry["id"], patch: Partial<SectionLayoutEntry>) {
+    applySections(currentLayout.sectionLayout.map((sec) => (sec.id === id ? { ...sec, ...patch } : sec)));
+  }
+
+  function moveSection(id: SectionLayoutEntry["id"], delta: number) {
+    const sections = [...currentLayout.sectionLayout];
+    const index = sections.findIndex((sec) => sec.id === id);
+    const target = index + delta;
+    if (index < 0 || target < 0 || target >= sections.length) return;
+    const [item] = sections.splice(index, 1);
+    sections.splice(target, 0, item);
+    applySections(sections);
+  }
+
+  function cycleSectionSize(id: SectionLayoutEntry["id"], size: SectionSize) {
+    const order: SectionSize[] = ["s", "m", "l", "full"];
+    patchSection(id, { size: order[(order.indexOf(size) + 1) % order.length] });
+  }
+
+  function renderSectionBody(sec: SectionLayoutEntry) {
+    if (sec.id === "commons") {
+      return (
+        <nav aria-label="Realm commons" className="glass-panel p-3">
+          <div className="grid grid-cols-4 lg:grid-cols-8 gap-2">
+            {COMMONS_TILES.map((tile) => (
+              <Link key={tile.href} href={tile.href}
+                className="flex flex-col items-center gap-1 rounded-lg border border-black/10 py-3 px-1 text-center hover:border-accent-gold">
+                <span aria-hidden className="text-3xl leading-none">{tile.glyph}</span>
+                <span className="text-xs font-bold">{tile.label}</span>
+              </Link>
+            ))}
+          </div>
+        </nav>
+      );
+    }
+    if (sec.id === "widgets") return <WidgetDashboard editing={editing && !isGuest} />;
+    const panel = panelById.get(sec.id);
+    return panel ? renderPanel(panel) : null;
+  }
+
+  /** Blocks in section order. Guests: shipped defaults, guest-visible
+   *  panels only, no chrome. Edit mode: hidden blocks stay as dashed
+   *  placeholders so their place (and restore) is visible. */
+  const sections = [...currentLayout.sectionLayout]
+    .sort((a, b) => a.order - b.order)
+    .filter((sec) => {
+      if (sec.id === "commons" || sec.id === "widgets") return true;
+      const def = PANEL_BY_ID[sec.id as PanelId];
+      if (!def || def.reserve || def.shipsInPhase > 3) return false;
+      if (isGuest && !def.guestVisible) return false;
+      return true;
+    });
 
   return (
     <div className="wood-texture min-h-[calc(100vh-4rem)] p-4 sm:p-6">
-      <div className="max-w-5xl mx-auto space-y-4">
+      <div className="max-w-6xl mx-auto space-y-4">
         <div className="flex items-baseline justify-between flex-wrap gap-2">
           <h1 className="text-2xl font-bold text-accent-gold">The Realm</h1>
           <div className="flex gap-3 items-baseline">
@@ -558,104 +683,66 @@ export default function DashboardHome() {
             <button type="button" className="btn btn-secondary text-sm px-3 py-1" onClick={retry}>
               Reload
             </button>
-            {!isGuest && !editing ? (
+            {!isGuest ? (
               <button
                 type="button"
                 className="btn btn-secondary text-sm px-3 py-1"
-                onClick={() => {
-                  setDraft(layout);
-                  setSaveError(null);
-                  setEditing(true);
-                }}
+                aria-pressed={editing}
+                onClick={() => { setSaveNote(null); setEditing(!editing); }}
               >
-                Customize
+                {editing ? "Done" : "Customize"}
               </button>
             ) : null}
           </div>
         </div>
 
-        <nav aria-label="Realm commons" className="glass-panel p-4 flex gap-3 flex-wrap text-sm">
-          <span className="font-bold text-accent-gold">Realm commons:</span>
-          <Link href="/feed" className="hover:text-accent-gold underline">Feed</Link>
-          <Link href="/forum" className="hover:text-accent-gold underline">Forum</Link>
-          <Link href="/treaties" className="hover:text-accent-gold underline">Treaties</Link>
-          <Link href="/situations" className="hover:text-accent-gold underline">Situations</Link>
-          <Link href="/news" className="hover:text-accent-gold underline">Journals</Link>
-          <Link href="/instagram" className="hover:text-accent-gold underline">Instagram</Link>
-          <Link href="/cities" className="hover:text-accent-gold underline">Cities</Link>
-          <Link href="/data?view=timeline" className="hover:text-accent-gold underline">Timeline</Link>
-          <Link href="/data?view=map" className="hover:text-accent-gold underline">Map &amp; World</Link>
-        </nav>
         {editing && !isGuest ? (
           <section className="glass-panel p-5" aria-label="Customize your dashboard">
             <h2 className="hud-title">Customize your dashboard</h2>
             <p className="text-sm text-text-muted mt-1">
-              You&apos;re rearranging your dashboard — this changes only what{" "}
-              <em>you</em> see.
+              Every block moves, resizes and hides — including the commons,
+              the widgets and Take an action. Changes save as you go and
+              change only what <em>you</em> see. Hidden blocks stay listed
+              here so you can bring them back.
             </p>
             <div className="mt-3">
-              {editLayout.panels.map((p, index) => {
-                const def = PANEL_BY_ID[p.panelId as PanelId];
-                if (!def || def.reserve || def.shipsInPhase > 3) return null;
-                const update = (patch: Partial<ResolvedPanel>) =>
-                  setDraft({
-                    ...editLayout,
-                    panels: editLayout.panels.map((q) =>
-                      q.panelId === p.panelId ? { ...q, ...patch } : q
-                    ),
-                  });
-                const move = (delta: number) => {
-                  const panels = [...editLayout.panels];
-                  const target = index + delta;
-                  if (target < 0 || target >= panels.length) return;
-                  const [item] = panels.splice(index, 1);
-                  panels.splice(target, 0, item);
-                  setDraft({
-                    ...editLayout,
-                    panels: panels.map((q, i) => ({ ...q, order: i })),
-                  });
-                };
+              {sections.map((sec) => {
+                const def = sec.id === "commons" || sec.id === "widgets"
+                  ? null
+                  : PANEL_BY_ID[sec.id as PanelId];
+                const panel = panelById.get(sec.id);
                 return (
-                  <div
-                    key={p.panelId}
-                    className="flex gap-2 items-center flex-wrap py-2 border-t border-black/5"
-                  >
-                    <span className="min-w-32 text-sm">{def.title}</span>
-                    <button
-                      type="button"
-                      className="btn btn-secondary text-xs px-2 py-1"
-                      onClick={() => move(-1)}
-                      aria-label={`Move ${def.title} up`}
-                    >
-                      ↑
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-secondary text-xs px-2 py-1"
-                      onClick={() => move(1)}
-                      aria-label={`Move ${def.title} down`}
-                    >
-                      ↓
-                    </button>
+                  <div key={sec.id}
+                    className={`flex gap-2 items-center flex-wrap py-2 border-t border-black/5 ${sec.visible ? "" : "opacity-60"}`}>
+                    <span className="min-w-36 text-sm font-bold">{sectionTitle(sec.id)}</span>
+                    <button type="button" className="btn btn-secondary text-xs px-2 py-1"
+                      onClick={() => moveSection(sec.id, -1)} aria-label={`Move ${sectionTitle(sec.id)} up`}>↑</button>
+                    <button type="button" className="btn btn-secondary text-xs px-2 py-1"
+                      onClick={() => moveSection(sec.id, 1)} aria-label={`Move ${sectionTitle(sec.id)} down`}>↓</button>
                     <label className="text-xs">
-                      <input
-                        type="checkbox"
-                        checked={p.visible}
-                        onChange={(e) => update({ visible: e.target.checked })}
-                      />{" "}
-                      Visible
+                      <input type="checkbox" checked={sec.visible}
+                        onChange={(e) => patchSection(sec.id, { visible: e.target.checked })} />{" "}
+                      {sec.visible ? "Visible" : "Hidden — tick to restore"}
                     </label>
-                    {def.variants.length > 0 ? (
-                      <select
-                        className="form-input text-xs w-auto"
-                        value={p.variant ?? def.defaultVariant ?? ""}
-                        onChange={(e) => update({ variant: e.target.value })}
-                        aria-label={`${def.title} style`}
-                      >
+                    <select className="form-input text-xs w-auto" value={sec.size}
+                      onChange={(e) => patchSection(sec.id, { size: e.target.value as SectionSize })}
+                      aria-label={`${sectionTitle(sec.id)} width`}>
+                      <option value="s">Small</option>
+                      <option value="m">Medium</option>
+                      <option value="l">Large</option>
+                      <option value="full">Full width</option>
+                    </select>
+                    {def && panel && def.variants.length > 0 ? (
+                      <select className="form-input text-xs w-auto"
+                        value={panel.variant ?? def.defaultVariant ?? ""}
+                        onChange={(e) => persistLayout({
+                          ...currentLayout,
+                          panels: currentLayout.panels.map((q) =>
+                            q.panelId === panel.panelId ? { ...q, variant: e.target.value } : q),
+                        })}
+                        aria-label={`${def.title} style`}>
                         {def.variants.map((v) => (
-                          <option key={v.id} value={v.id}>
-                            {v.label}
-                          </option>
+                          <option key={v.id} value={v.id}>{v.label}</option>
                         ))}
                       </select>
                     ) : null}
@@ -666,82 +753,70 @@ export default function DashboardHome() {
             <div className="flex gap-2 mt-3 flex-wrap items-center">
               <label className="text-xs">
                 Default city:{" "}
-                <select
-                  className="form-input text-xs w-auto"
-                  value={editLayout.defaultCityId ?? ""}
-                  onChange={(e) =>
-                    setDraft({
-                      ...editLayout,
-                      defaultCityId: e.target.value || null,
-                    })
-                  }
-                >
+                <select className="form-input text-xs w-auto"
+                  value={currentLayout.defaultCityId ?? ""}
+                  onChange={(e) => persistLayout({ ...currentLayout, defaultCityId: e.target.value || null })}>
                   <option value="">Automatic</option>
                   {snapshot.cityCards.map((c) => (
-                    <option key={c.factionId} value={c.factionId}>
-                      {c.name}
-                    </option>
+                    <option key={c.factionId} value={c.factionId}>{c.name}</option>
                   ))}
                 </select>
               </label>
-            </div>
-            {saveError ? <p className="text-sm mt-2" style={{ color: "#a33" }}>{saveError}</p> : null}
-            <div className="flex gap-2 mt-3">
-              <button
-                type="button"
-                className="btn btn-primary text-sm px-4 py-2"
-                onClick={async () => {
-                  try {
-                    await saveDashboardPrefs(getClientDb(), user.uid, editLayout);
-                    setLayout(editLayout);
-                    setDraft(null);
-                    setEditing(false);
-                  } catch (err) {
-                    setSaveError(
-                      err instanceof Error
-                        ? err.message
-                        : "Saving failed — your changes are still here."
-                    );
-                  }
-                }}
-              >
-                Save
-              </button>
-              <button
-                type="button"
-                className="btn btn-secondary text-sm px-4 py-2"
-                onClick={() => {
-                  setDraft(null);
-                  setEditing(false);
-                }}
-              >
-                Discard
-              </button>
-              <button
-                type="button"
-                className="btn btn-secondary text-sm px-4 py-2"
-                onClick={async () => {
-                  const fresh = defaultLayout();
-                  try {
-                    await saveDashboardPrefs(getClientDb(), user.uid, fresh);
-                    setLayout(fresh);
-                    setDraft(null);
-                    setEditing(false);
-                  } catch (err) {
-                    setSaveError(
-                      err instanceof Error ? err.message : "Reset failed."
-                    );
-                  }
-                }}
-              >
+              <button type="button" className="btn btn-secondary text-sm px-4 py-2 ml-auto"
+                onClick={() => persistLayout(defaultLayout())}>
                 Reset to the standard layout
               </button>
+              <button type="button" className="btn btn-primary text-sm px-4 py-2"
+                onClick={() => setEditing(false)}>
+                Done
+              </button>
             </div>
+            {saveNote ? <p className="text-xs text-text-muted mt-2" role="status">{saveNote}</p> : null}
           </section>
         ) : null}
 
-        <WidgetDashboard />
-        {visiblePanels.map((p) => renderPanel(p))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-start">
+          {sections.map((sec) => {
+            if (!sec.visible && !(editing && !isGuest)) return null;
+            return (
+              <div key={sec.id} className={`min-w-0 ${SECTION_SPAN[sec.size]}`}>
+                {editing && !isGuest ? (
+                  <div className="flex items-center gap-1 mb-1 px-1">
+                    <span className="flex-1 text-xs font-black uppercase tracking-wide text-text-muted truncate">
+                      {sectionTitle(sec.id)}
+                    </span>
+                    <button type="button" className="btn btn-secondary text-xs px-2 py-0.5"
+                      onClick={() => moveSection(sec.id, -1)} aria-label={`Move ${sectionTitle(sec.id)} up`}>↑</button>
+                    <button type="button" className="btn btn-secondary text-xs px-2 py-0.5"
+                      onClick={() => moveSection(sec.id, 1)} aria-label={`Move ${sectionTitle(sec.id)} down`}>↓</button>
+                    <button type="button" className="btn btn-secondary text-xs px-2 py-0.5"
+                      onClick={() => cycleSectionSize(sec.id, sec.size)}
+                      aria-label={`Resize ${sectionTitle(sec.id)}, currently ${sec.size}`}
+                      title="Resize: S → M → L → Full">⇔ {sec.size === "full" ? "FULL" : sec.size.toUpperCase()}</button>
+                    <button type="button" className="btn btn-secondary text-xs px-2 py-0.5"
+                      onClick={() => patchSection(sec.id, { visible: !sec.visible })}
+                      aria-label={`${sec.visible ? "Hide" : "Show"} ${sectionTitle(sec.id)}`}>
+                      {sec.visible ? "✕" : "Show"}
+                    </button>
+                  </div>
+                ) : null}
+                {sec.visible ? (
+                  <div className={editing && !isGuest ? "ring-1 ring-accent-gold/50 rounded-lg" : undefined}>
+                    {renderSectionBody(sec)}
+                  </div>
+                ) : (
+                  <div className="glass-panel p-4 border-dashed text-center text-sm text-text-muted">
+                    {sectionTitle(sec.id)} is hidden.{" "}
+                    <button type="button" className="underline font-bold"
+                      onClick={() => patchSection(sec.id, { visible: true })}>
+                      Bring it back
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

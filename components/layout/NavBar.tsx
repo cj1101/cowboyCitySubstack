@@ -26,6 +26,9 @@ const NAV_LINKS = [
 const TAB_LINKS = NAV_LINKS;
 
 const SECTION_OF: Record<string, string> = {
+  // Unified feed: /feed is the one stream (app + Instagram + News);
+  // /instagram is a legacy redirect to /feed?source=instagram and /news
+  // is the journal the feed's news cards link into — all Dashboard section.
   "/feed": "/", "/forum": "/", "/treaties": "/", "/situations": "/", "/news": "/", "/instagram": "/", "/cities": "/", "/posts": "/", "/messages": "/play",
   "/economy": "/data", "/movement": "/data", "/buildings": "/data", "/world": "/data", "/maps": "/data", "/timeline": "/data", "/master-timeline": "/data", "/lore-graph": "/data",
   "/information": "/guide",

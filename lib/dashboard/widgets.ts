@@ -73,14 +73,36 @@ export function instantiate(entry: CatalogEntry): WidgetConfig {
   return { id: newWidgetId(entry.kind), kind: entry.kind, title: entry.title, params: { ...entry.defaultParams }, size: entry.defaultSize };
 }
 
-/** Clear, easy base dashboard (CJ): realm-first, expand from here. */
+/**
+ * Clear, easy base dashboard (CJ, visuals first): clock + News of the
+ * Day headline boxes on row one, feed + economy on row two, map +
+ * standings on row three (6-column grid: s=2, m=3, l=4). Everything
+ * else is one marketplace install away. This only seeds NEW layouts —
+ * normalizeWidgetLayout preserves a stored layout's widgets/sizes
+ * exactly, so existing users are never wiped or rearranged.
+ */
 export function defaultWidgetLayout(): WidgetLayout {
-  const pick = (kind: WidgetKind) => instantiate(WIDGET_CATALOG.find((c) => c.kind === kind)!);
+  const pick = (kind: WidgetKind, size: WidgetConfig["size"]) => ({
+    ...instantiate(WIDGET_CATALOG.find((c) => c.kind === kind)!),
+    size,
+  });
   return {
     version: 1,
     ownCityIds: [],
-    widgets: [pick("realm-clock"), pick("news-day"), pick("feed-latest"), pick("city-stats"), pick("economy"), pick("news"), pick("standings")],
+    widgets: [
+      pick("realm-clock", "s"),
+      pick("news-day", "l"),
+      pick("feed-latest", "m"),
+      pick("economy", "m"),
+      pick("map-mini", "l"),
+      pick("standings", "s"),
+    ],
   };
+}
+
+/** Resize cycle for the edit-mode size button: s → m → l → s. */
+export function cycleWidgetSize(size: WidgetConfig["size"]): WidgetConfig["size"] {
+  return size === "s" ? "m" : size === "m" ? "l" : "s";
 }
 
 const KINDS = new Set(WIDGET_CATALOG.map((c) => c.kind).concat(["custom-stat", "custom"]));

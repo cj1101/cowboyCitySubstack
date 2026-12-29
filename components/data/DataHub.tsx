@@ -15,6 +15,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { getClientDb } from "@/lib/firebase";
 
 const MasterTimeline = dynamic(() => import("@/components/timeline/MasterTimeline").then(m => m.MasterTimeline), { ssr: false, loading: () => <p className="text-text-muted">Loading timeline…</p> });
+const InferredRealmMap = dynamic(() => import("@/components/maps/InferredRealmMap").then(m => m.InferredRealmMap), { ssr: false, loading: () => <p className="text-text-muted">Loading inferred map…</p> });
 const LoreGraph = dynamic(() => import("@/app/lore-graph/page"), { ssr: false, loading: () => <p className="text-text-muted">Loading lore graph…</p> });
 
 export type Row = Record<string, string | number | null>;
@@ -89,7 +90,7 @@ export function DataHub({ datasets, view }: { datasets: Dataset[]; view: string 
     <div className="space-y-4">
       {view === "timeline" && <section className="glass-panel p-4"><h2 className="hud-title">Timeline — settlement posts + master lore, one stream</h2><p className="text-sm text-text-muted mb-2">Compressed/complete toggle inside. Settlement-post chronicle remains at <a className="underline" href="/timeline">/timeline</a>.</p><MasterTimeline /></section>}
       {view === "lore" && <section className="glass-panel p-4"><h2 className="hud-title">Lore graph (data view)</h2><LoreGraph /></section>}
-      {view === "map" && <section className="glass-panel p-4"><h2 className="hud-title">Realm map + world stat layers</h2><p className="text-sm text-text-muted">City GDP layer below; full world stats and BlueMap embed live in the selector datasets. Interactive pin/border map: <a className="underline" href="/maps">Realm Map</a> · <a className="underline" href="/world">World</a>.</p></section>}
+      {view === "map" && <section className="glass-panel p-4"><h2 className="hud-title">Inferred realm map — borders, buildings, occupancy</h2><p className="text-sm text-text-muted mb-2">Hand-drawn inferred borders (dashed = disputed) + every registered building + modeled occupancy at current realm time. Not canon. Editable pin/border map: <a className="underline" href="/maps">Realm Map</a> · <a className="underline" href="/world">World</a>.</p><InferredRealmMap /></section>}
 
       <section className="glass-panel p-4" aria-label="Data agent">
         <h2 className="hud-title">Data agent</h2>

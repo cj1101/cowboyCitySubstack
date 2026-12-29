@@ -148,7 +148,7 @@ const HOW_TO: { title: string; body: string[] }[] = [
   {
     title: "3. The feed is the public record",
     body: [
-      "Consequences that affect others appear in the feed — declarations, treaties, results, scandals. Instagram posts from the realm's accounts appear here too (the full 476-post backfill is under Instagram), and approved app posts can go out to Instagram, deduped both ways.",
+      "Consequences that affect others appear in the feed — declarations, treaties, results, scandals. Instagram posts from the realm's accounts appear here too (the full 476-post backfill is under the feed's Instagram filter, /feed?source=instagram), and approved app posts can go out to Instagram, deduped both ways.",
       "Secret actions never appear in the feed. Only you and the GM see them — until they fail, leak, or are confessed.",
     ],
   },
@@ -231,6 +231,67 @@ const HOW_TO: { title: string; body: string[] }[] = [
   },
 ];
 
+// --- Your two agents + interface tour (static, compiled in) ---------------
+const DASH_EXAMPLES: [string, string][] = [
+  ["“Heatmap of vibrancy across all cities”", "Preview of a large city × metric heat grid from reported stats → Approve & add puts it on your dashboard."],
+  ["“Compare Cascadia vs Kelpington GDP”", "Bar comparison by GDP with the named city highlighted. Say “over time” and you get a trend line instead."],
+  ["“Latest feed on my dashboard”", "A Feed-latest widget with the newest mirrored posts, so home doubles as your newspaper."],
+  ["“Economy snapshot — debt and credit”", "Realm GDP plus per-city credit/stability from reported figures (fog stays fog)."],
+  ["“Show me the map / borders”", "A mini realm map widget; the full map loads on click."],
+  ["“RFL standings and titles”", "Standings widget — RFL titles mirrored from Instagram, Cascade played in-sim."],
+  ["“What needs my decision?”", "Approvals & clarifications widget: pending confirmations and GM questions in one place."],
+  ["“Something about my harbor…”", "Too vague to build exactly: the agent asks a clarification question (“which data — a city, a metric, the feed, or something new?”) and saves it as a custom widget request for the agent/GM to build out. Nothing is added until you approve."],
+];
+
+const DATA_EXAMPLES: [string, string][] = [
+  ["“Bar chart of institution revenue”", "Picks the Institutions dataset + revenue field, bar chart. Preview first: Approve & apply, save privately, request public sharing, or discard."],
+  ["“GDP per capita table”", "Generates a derived per-capita field. Generated fields are private by default — public only after GM verification."],
+  ["“Table of buildings by city”", "Buildings dataset as a sheet: type, status, confidence. Export it as CSV/JSON from the same panel."],
+  ["“Trade routes by volume, bar chart”", "Trade-routes dataset ranked by volume in Rubars, confidence column attached."],
+  ["“History observations as a line trend”", "Public/reported SY observations over time. Fog/private rows never reach the agent."],
+  ["“Vibrancy index for cities”", "A generated index field over reported city stats — saved private, shareable publicly only once the GM verifies it is fair."],
+  ["“Tourist share of institution revenue”", "Derived share/ratio field (tourist vs local revenue). Same rule: private until verified."],
+];
+
+const SECTIONS_TOUR: [string, string, string][] = [
+  ["Dashboard", "/", "Home: realm-first widgets, your cities marked ★, the unified feed, commons and Take-action. Fully editable — see below."],
+  ["Play", "/play", "The prompt shell: act in plain language, take a structured suggestion, confirm the GM's restatement. Messages and situations live here too."],
+  ["Data", "/data", "Data agent + dataset/field/chart selector + exports, beside the timeline, lore graph, and map views."],
+  ["Guide", "/guide", "This page: how to play, your two agents, the interface tour, the action catalog, lore documents."],
+];
+
+function PromptExamples({ rows }: { rows: [string, string][] }) {
+  return (
+    <ul className="mt-3 space-y-2">
+      {rows.map(([prompt, happens]) => (
+        <li key={prompt} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+          <span className="shrink-0 rounded-full border border-black/20 px-3 py-0.5 text-sm font-medium">{prompt}</span>
+          <span className="text-sm text-text-muted">→ {happens}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CanCant({ can, cant }: { can: string[]; cant: string[] }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-sm">
+      <div className="border border-black/10 rounded p-3">
+        <p className="font-bold text-accent-gold">Can</p>
+        <ul className="mt-1 space-y-1 list-disc pl-5 text-text-muted">
+          {can.map((c) => <li key={c}>{c}</li>)}
+        </ul>
+      </div>
+      <div className="border border-black/10 rounded p-3">
+        <p className="font-bold text-accent-gold">Can&apos;t</p>
+        <ul className="mt-1 space-y-1 list-disc pl-5 text-text-muted">
+          {cant.map((c) => <li key={c}>{c}</li>)}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export default function GuidePage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>("All");
@@ -263,11 +324,182 @@ export default function GuidePage() {
             <Link href="/guide/actions" className="hover:text-accent-gold underline">Confirmed actions &amp; consequences</Link>.{" "}
             Companion pages: <Link href="/play" className="hover:text-accent-gold underline">Prompt Shell (act now)</Link>,{" "}
             <Link href="/data?view=timeline" className="hover:text-accent-gold underline">Timeline</Link>,{" "}
-            <Link href="/instagram" className="hover:text-accent-gold underline">Instagram feed</Link>,{" "}
+            <Link href="/guide#agents" className="hover:text-accent-gold underline">Your two agents</Link>,{" "}
+            <Link href="/guide#interface" className="hover:text-accent-gold underline">Using the interface</Link>,{" "}
+            <Link href="/feed?source=instagram" className="hover:text-accent-gold underline">Instagram in the feed</Link>,{" "}
             <Link href="/treaties" className="hover:text-accent-gold underline">Treaties</Link>,{" "}
             <Link href="/guide#information" className="hover:text-accent-gold underline">Information</Link>.
           </p>
         </div>
+
+        <section id="agents" className="glass-panel p-6">
+          <h2 className="text-2xl font-bold text-accent-gold">Your two agents</h2>
+          <p className="text-text-muted mt-2">
+            Two helpers, two jobs. The <strong>dashboard agent</strong> builds views for your home
+            page; the <strong>data agent</strong> answers questions over the realm&apos;s datasets.
+            Neither acts in the simulation, neither publishes anything, and both follow the same
+            rule: <strong>preview first — nothing is added, saved publicly, or shared until you
+            approve it</strong>, and anything you create stays private until the GM verifies it is
+            fair. Fog of war applies to both: they only ever see reported/public data.
+          </p>
+
+          <div className="border border-black/10 rounded p-4 mt-4">
+            <h3 className="text-lg font-bold">🧩 Dashboard agent <span className="text-sm font-normal text-text-muted">— on <Link href="/" className="underline hover:text-accent-gold">Dashboard (home)</Link>, “Dashboard agent” panel</span></h3>
+            <p className="text-text-muted mt-1 text-sm">
+              Describe a widget in plain language and hit <strong>Preview</strong>. You get the
+              widget&apos;s title, type, and a plain explanation of what it shows — then{" "}
+              <strong>Approve &amp; add</strong> or <strong>Discard</strong>. If your request is
+              ambiguous, it asks a clarification question instead of guessing; if nothing standard
+              matches, it saves a custom widget request for the agent/GM to build out.
+            </p>
+            <CanCant
+              can={[
+                "Build comparison/trend charts, heatmaps, city-stat tables (GDP, vibrancy, titles)",
+                "Add feed, news-of-the-day/week, standings, map, movement, buildings, economy, realm-clock, chatter, and approvals widgets",
+                "Highlight a named city (★ your cities) inside a realm-wide view",
+                "Feed the widget marketplace: Share any widget; install others' from the marketplace",
+                "Work with layout presets: export your whole dashboard as JSON, import someone else's",
+                "Take custom stats you define (name, unit, definition, formula) and queue them for GM fairness verification",
+              ]}
+              cant={[
+                "Show fog/private data — true treasuries, secret military strength, other rulers' secrets stay hidden in every widget",
+                "Publish your widget or stat publicly on its own: shared widgets and custom stats are private until GM-verified and curated (ratings/installs show after that)",
+                "Take game actions, spend Rubars, or message anyone — it only arranges your view",
+                "Add anything without your Approve & add click",
+              ]}
+            />
+            <p className="font-bold mt-4 text-sm">Try asking:</p>
+            <PromptExamples rows={DASH_EXAMPLES} />
+          </div>
+
+          <div className="border border-black/10 rounded p-4 mt-4">
+            <h3 className="text-lg font-bold">📊 Data agent <span className="text-sm font-normal text-text-muted">— on <Link href="/data" className="underline hover:text-accent-gold">Data</Link>, beside the exports</span></h3>
+            <p className="text-text-muted mt-1 text-sm">
+              Ask for a graph, table, sheet, or generated field. The agent proposes a view —
+              dataset, field, chart type — and you <strong>Approve &amp; apply</strong>,{" "}
+              <strong>Save private view</strong>, <strong>Save + request public sharing</strong>,
+              or <strong>Discard</strong>. Prefer clicking? The selector right below it does the
+              same job by hand: category → dataset → field → bar / line / table, with search.
+            </p>
+            <CanCant
+              can={[
+                "Chart the datasets: Cities, Institutions, Trade routes, Buildings, History observations",
+                "Generate derived fields — per-capita, ratio, share, index, score — over reported data",
+                "Save views privately and re-apply them later; request public sharing of a saved view",
+                "Sit beside one-click CSV/JSON export of exactly the rows you're looking at",
+              ]}
+              cant={[
+                "Act proactively — it is reactive only: it answers when asked, never messages, posts, or alerts on its own",
+                "Include fog/private rows: they are excluded before the data ever reaches the agent, and confidence/visibility labels travel with every view and export",
+                "Make a generated field or saved view public by itself — private by default, shareable only after GM verification",
+                "Invent numbers: unknown stays “unknown”, modeled figures stay labeled modeled",
+              ]}
+            />
+            <p className="font-bold mt-4 text-sm">Try asking:</p>
+            <PromptExamples rows={DATA_EXAMPLES} />
+          </div>
+        </section>
+
+        <section id="interface" className="glass-panel p-6">
+          <h2 className="text-2xl font-bold text-accent-gold">Using the interface</h2>
+
+          <h3 className="text-lg font-bold mt-4">Four sections</h3>
+          <p className="text-text-muted mt-1 text-sm">
+            Everything lives under four tabs — on mobile they are the bottom nav bar, always
+            thumb-reachable. Deep pages (treaties, buildings, economy, maps…) still exist; they
+            light up the tab they belong to.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+            {SECTIONS_TOUR.map(([name, href, blurb]) => (
+              <div key={name} className="border border-black/10 rounded p-3">
+                <p className="font-bold"><Link href={href} className="underline hover:text-accent-gold">{name}</Link></p>
+                <p className="text-sm text-text-muted mt-1">{blurb}</p>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="text-lg font-bold mt-6">Editing your dashboard</h3>
+          <ol className="mt-2 space-y-1 list-decimal pl-5 text-text-muted text-sm">
+            <li>On <Link href="/" className="underline hover:text-accent-gold">Dashboard</Link>, turn on <strong>edit mode</strong>. Every section becomes movable — widgets, the feed, commons, Take-action, all of it; nothing is pinned in place by the app.</li>
+            <li><strong>Move</strong> a section by dragging it (or with its ←/→ buttons), <strong>resize</strong> it between small/medium/large, or <strong>hide</strong> it entirely — hidden sections can be brought back from edit mode, nothing is deleted by hiding.</li>
+            <li>Add more from the <strong>Widget marketplace</strong>, ask the <strong>dashboard agent</strong> to build one, or <strong>Create a stat</strong> of your own (private until GM-verified).</li>
+            <li>Mark your cities with the <strong>★ my city</strong> picker so they stand out in every realm-wide widget.</li>
+            <li>Happy with it? <strong>Layout presets</strong> exports your arrangement as shareable JSON; paste someone else&apos;s preset to import theirs, or reset to the base dashboard. Your layout is yours — it never changes anyone else&apos;s view or the realm itself.</li>
+          </ol>
+
+          <h3 className="text-lg font-bold mt-6">The feed &amp; its filters</h3>
+          <p className="text-text-muted mt-1 text-sm">
+            One unified feed is the public record. Filter it by source:
+          </p>
+          <div className="flex flex-wrap gap-2 mt-2 text-sm">
+            {["All — everything, newest first", "Instagram — mirrored realm posts (incl. the 476-post backfill)", "App — actions & consequences from the prompt shell", "News — GM daily headlines & the weekly journal"].map((f) => (
+              <span key={f} className="rounded-full border border-black/20 px-3 py-0.5">{f}</span>
+            ))}
+          </div>
+          <p className="text-text-muted mt-2 text-sm">
+            Deep link: <Link href="/feed?source=instagram" className="underline hover:text-accent-gold">/feed?source=instagram</Link>{" "}
+            opens the feed pre-filtered to Instagram. <strong>Secret actions never appear in any
+            filter</strong> — espionage, bribery, covert strikes stay between you and the GM until
+            discovered in-world.
+          </p>
+
+          <h3 className="text-lg font-bold mt-6">The prompt shell, step by step</h3>
+          <ol className="mt-2 space-y-1 list-decimal pl-5 text-text-muted text-sm">
+            <li><strong>Say it plainly</strong> in <Link href="/play" className="underline hover:text-accent-gold">Play</Link>: “Offer Kelpington a kelp-for-timber trade pact, 5 years.” Free text is the interface — the action catalog below is inspiration, not a menu you must pick from.</li>
+            <li><strong>Structured suggestion:</strong> if your words imply something formal, the shell offers it as a structure — a deal becomes a treaty draft, a promise a logged commitment, spending a budget line. Take it or keep your wording.</li>
+            <li><strong>GM clarification:</strong> anything unclear (target, cost, public or secret, timing) comes back as a question. Answer it; guessing is not part of the game.</li>
+            <li><strong>No-drift confirmation:</strong> the GM restates exactly what it understood. Nothing enters the simulation until you confirm that exact restatement — what you confirm is what happens.</li>
+            <li><strong>Consequences:</strong> public outcomes land in the feed and history; secret ones stay off-feed. Dice are shown, numbers bind, outcomes persist.</li>
+          </ol>
+
+          <h3 className="text-lg font-bold mt-6">Approvals: nothing sends itself</h3>
+          <ul className="mt-2 space-y-1 list-disc pl-5 text-text-muted text-sm">
+            <li>Agent previews (widgets, data views) wait for your Approve click — Discard costs nothing.</li>
+            <li>Outbound Instagram posts and DMs queue for CJ&apos;s approval before sending; you&apos;ll see them queued, never silently dropped. Adjudicated in-sim consequences are not re-approved — the gate is what leaves the app, not your decisions.</li>
+            <li>Anything you create (widget, stat, data view) is private until the GM verifies it fair; only then can it go public or into the marketplace.</li>
+            <li>Feature suggestions queue for CJ to confirm before they reach #swe-room or the pod queue.</li>
+          </ul>
+
+          <h3 className="text-lg font-bold mt-6">The map &amp; confidence flags</h3>
+          <p className="text-text-muted mt-1 text-sm">
+            Two doors: <Link href="/data?view=map" className="underline hover:text-accent-gold">Data → map view</Link>{" "}
+            (realm map with world-stat layers) and the interactive{" "}
+            <Link href="/maps" className="underline hover:text-accent-gold">Realm Map</Link> (pins
+            and city borders you can place and edit). Read the flags before you trust a line:
+          </p>
+          <div className="overflow-x-auto mt-2">
+            <table className="text-sm w-full">
+              <tbody className="text-text-muted">
+                {[
+                  ["Owner-drawn border / pin", "Authoritative — the city's owner placed it. Land is still disputable and conquerable in play."],
+                  ["Inferred border / pin", "Reconstructed from lore and records; confidence-flagged on the map. Treat as a claim, not a survey."],
+                  ["Modeled occupancy / movement", "Simulated estimates (who lives/works/travels where), labeled modeled — useful for planning, never canon."],
+                  ["Blank / unknown", "Genuinely unreported (e.g. Nether City's GDP). Nobody invents it; verify it in-world with research or espionage."],
+                ].map(([flag, meaning]) => (
+                  <tr key={flag} className="border-b border-black/10">
+                    <td className="py-1 pr-4 font-bold whitespace-nowrap">{flag}</td>
+                    <td className="py-1">{meaning}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 className="text-lg font-bold mt-6">Exports &amp; taking data with you</h3>
+          <ul className="mt-2 space-y-1 list-disc pl-5 text-text-muted text-sm">
+            <li><Link href="/data" className="underline hover:text-accent-gold">Data</Link>: Export CSV or JSON of the dataset rows in front of you — confidence/visibility columns included, fog/private excluded.</li>
+            <li>Dashboard: export/import layout presets as JSON; share a single widget to the marketplace with its Share button.</li>
+            <li>Feed, timeline, cities, stats, and the action schema also export from the world pages / CLI for your own analysis.</li>
+          </ul>
+
+          <h3 className="text-lg font-bold mt-6">Bugs &amp; feature ideas</h3>
+          <p className="text-text-muted mt-1 text-sm">
+            <strong>Report a bug</strong> (footer) routes straight to <strong>#bug-fixes</strong>{" "}
+            with page, build, browser, and viewport attached automatically — just say what broke.{" "}
+            <strong>Suggest a feature</strong> queues your idea; CJ confirms before it goes to{" "}
+            <strong>#swe-room</strong> or the pod queue, so half-formed ideas are safe to send.
+          </p>
+        </section>
 
         {HOW_TO.map((section) => (
           <section key={section.title} className="glass-panel p-6">

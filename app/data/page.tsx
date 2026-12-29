@@ -7,6 +7,7 @@ import world from "@/lib/world/world-state.json";
 import economy from "@/lib/world/economy.json";
 import buildings from "@/lib/world/buildings.json";
 import history from "@/lib/world/history.json";
+import rescaled from "@/lib/world/rescaled.json";
 import { DataHub, type Dataset, type Row } from "@/components/data/DataHub";
 
 const slim = (rows: Record<string, unknown>[], keys: string[]): Row[] =>
@@ -23,6 +24,8 @@ export default async function DataPage({ searchParams }: { searchParams: Promise
       rows: slim(economy.tradeRoutes as Record<string, unknown>[], ["id", "fromCity", "toCity", "goods", "volumeRubarsPerYear", "confidence"]) },
     { id: "buildings", label: "Buildings", category: "World", description: "Building registry with type, status, confidence.",
       rows: slim(buildings.buildings as Record<string, unknown>[], ["name", "city", "type", "status", "confidence", "scale"]) },
+    { id: "rescaled-beds", label: "Rescaled to beds", category: "World", description: "Population = housing capacity (1 bed = 1 person, big bed = 2; mayor-commissioned only). GDP/economy/movement scaled by the same factor; 0 = no standing registered homes yet.",
+      rows: rescaled.cities.map((c) => ({ city: c.city, beds: c.bedsStanding, population: c.population, referencePopulation: c.referencePopulationMid, gdpRescaledRubars: c.gdpRubarsRescaled, gdpSnapshotSY395: c.gdpRubarsSnapshotSY395, jobsRescaled: c.institutionJobsRescaled })) },
     { id: "history", label: "History observations", category: "History", description: "SY-timestamped canonical observations (public/reported only).",
       rows: slim((history.observations as Record<string, unknown>[]).filter((o) => o.visibility === "public" || o.visibility === "reported"), ["entityId", "metric", "sy", "value", "unit", "confidence", "visibility"]) },
   ];
