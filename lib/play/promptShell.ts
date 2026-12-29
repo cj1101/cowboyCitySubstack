@@ -45,13 +45,11 @@ import type { ClarificationThread } from "./clarification";
 
 export { newClientRequestId };
 
-/** Realm clock (GM-DESIGN §2): 33 human days = 1 Settlement Year,
- * SY415 at 2026-12-28. Display/interpretation only — the GM stamps
- * authoritative SY on adjudication. */
-export function currentSY(now: Date = new Date()): number {
-  const anchor = Date.UTC(2026, 11, 28);
-  return 415 + (now.getTime() - anchor) / (33 * 24 * 60 * 60 * 1000);
-}
+/** Realm clock: canonical lib/realm-time.ts (SY415.0 = 2026-12-28
+ * 00:00 PT, 33 human days = 1 SY). Display/interpretation only — the
+ * GM stamps authoritative SY on adjudication. */
+import { currentSY } from "../realm-time";
+export { currentSY };
 
 export interface ShellDraft {
   uid: string;

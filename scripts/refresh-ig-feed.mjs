@@ -12,25 +12,17 @@
 // with no section line falls back to a <=90-char title-like snippet of
 // its caption's first line plus a "[summary pending]" marker.
 //
-// Settlement Year: 33 human days = 1 realm year. Anchor: the latest
-// archived post, 2026-12-19, is SY 415.0, so
-//   sy = 415 - (days between the post date and 2026-12-19) / 33
-// stored rounded to 1 decimal; the UI displays floor(sy) as the year.
-// New posts ingested later (scripts/ig-ingest.mjs) use the same formula
-// and anchor, so SY keeps advancing past 415 as real time passes.
+// Settlement Year: canonical scripts/realm-time.mjs — SY415.0 =
+// 2026-12-28 00:00 PT, 33 human days = 1 SY, stored to 2 decimals
+// (2026-12-28 23:12 PT = SY415.03). Full created_at timestamps are
+// PT wall time; date-only falls back to midnight PT.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
 const src = process.argv[2] ?? join(homedir(), "workspace/cowboy-city/instagram-summary");
-const ANCHOR_DATE = "2026-12-19";
-const ANCHOR_SY = 415;
-const DAYS_PER_SY = 33;
-
-export function settlementYear(dateStr) {
-  const days = (Date.parse(`${ANCHOR_DATE}T00:00:00Z`) - Date.parse(`${dateStr}T00:00:00Z`)) / 86400000;
-  return Math.round((ANCHOR_SY - days / DAYS_PER_SY) * 10) / 10;
-}
+import { settlementYear } from "./realm-time.mjs";
+export { settlementYear };
 
 function shortcode(url) {
   return url?.match(/instagram\.com\/(?:p|reels?)\/([^/]+)/)?.[1] ?? null;
@@ -83,14 +75,16 @@ for (const p of posts) {
   const id = String(p.post_id ?? shortcode(p.url) ?? "");
   if (!id || seen.has(id)) continue; // dedupe key: post id (shortcode fallback)
   seen.add(id);
-  const date = String(p.created_at ?? "").slice(0, 10);
+  const timestamp = String(p.created_at ?? "");
+  const date = timestamp.slice(0, 10);
   const summary = paraphrases.get(shortcode(p.url)) ?? (pending++, fallbackSummary(p.post_caption));
   out.push({
     id,
     account: p.username ?? "",
     author: p.author_name ?? "",
     date,
-    sy: settlementYear(date),
+    timestamp,
+    sy: settlementYear(timestamp || date),
     media: p.media_type ?? "image",
     url: p.url ?? "",
     summary,

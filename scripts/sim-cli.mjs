@@ -31,6 +31,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { datasets, render } from "./sim-data.mjs";
+import { currentSY, roundSY } from "./realm-time.mjs";
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -110,7 +111,7 @@ else if (cmd === "actions" && sub === "submit") {
   const city = datasets.cities().find((c) => c.id === cityId);
   if (cityId && !city) problems.push(`unknown city "${cityId}" (see: sim-cli cities)`);
   if (problems.length) { console.error(JSON.stringify({ dryRun: true, problems })); process.exit(1); }
-  const sy = Math.round((415 + (Date.now() - Date.UTC(2026, 11, 28)) / (33 * 86400000)) * 100) / 100;
+  const sy = roundSY(currentSY());
   console.log(JSON.stringify({
     dryRun: true, wouldSubmit: {
       actorUid: opt("uid", "(your app uid)"), cityId: cityId ?? null,

@@ -1,6 +1,7 @@
 // Regenerate lib/dashboard/widget-summary.json — tiny static slice for dashboard widgets.
 // Keeps home bundle free of the full 477-post feed / 119-building registry (free-tier latency).
 import { readFileSync, writeFileSync } from "node:fs";
+import { currentSY } from "./realm-time.mjs";
 const read=(p)=>JSON.parse(readFileSync(p,"utf8"));
 const world=read("lib/world/world-state.json"), feed=read("lib/instagram/feed-items.json"),
  news=read("lib/news/editions.json"), buildings=read("lib/world/buildings.json"),
@@ -9,7 +10,7 @@ let headlines=null; try{headlines=read("lib/news/headlines.json");}catch{}
 const ev=Array.isArray(events)?events:events.events||[];
 const byDecade={}; for(const e of ev){const sy=e.syYear??e.sy_year??e.sy; if(typeof sy!=="number")continue; const d=Math.floor(sy/10)*10; byDecade[d]=(byDecade[d]||0)+1;}
 const bByCity={},bByType={}; for(const b of buildings.buildings){bByCity[b.cityId]=(bByCity[b.cityId]||0)+1;bByType[b.type]=(bByType[b.type]||0)+1;}
-const out={generatedAt:new Date().toISOString().slice(0,10),syNow:world.syNow,realmGdpRubarsKnown:world.realmGdpRubarsKnown,
+const out={generatedAt:new Date().toISOString().slice(0,10),syNow:Math.floor(currentSY()),realmGdpRubarsKnown:world.realmGdpRubarsKnown,
  cities:world.cities.map(c=>({id:c.id,name:c.name,region:c.region,...c.simple})),
  chatter:world.chatter.slice(0,12),
  feedLatest:feed.slice(0,8).map(f=>({account:f.account,date:f.date,sy:f.sy,summary:f.summary,category:f.category,url:f.url})),

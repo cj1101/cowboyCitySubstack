@@ -98,7 +98,7 @@ export function ShellContext({
           {founding ? "Founding a new city" : city ? city.name : "Realm context"}
         </h2>
         <p className="text-text-muted">
-          Now ≈ <strong>SY{sy.toFixed(1)}</strong> · 33 human days = 1 realm year ·
+          Now ≈ <strong>SY{sy.toFixed(2)}</strong> · 33 human days = 1 realm year ·
           realm GDP ≈ 11B Rubars
         </p>
         {founding ? (

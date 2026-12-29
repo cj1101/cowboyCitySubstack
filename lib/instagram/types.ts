@@ -8,22 +8,14 @@
  * ~/workspace/cowboy-city/sim-build/MONITOR.md) and are merged over the
  * backfill by dedupe key (`id` = Instagram post id).
  *
- * Settlement Year: 33 human days = 1 realm year, anchored so the latest
- * backfilled post (2026-12-19) is SY 415.0:
- *   sy = 415 - (days before 2026-12-19) / 33, stored to 1 decimal.
- * The UI displays floor(sy) as the year.
+ * Settlement Year: canonical realm clock in lib/realm-time.ts —
+ * SY415.0 = 2026-12-28 00:00 PT, 33 human days = 1 realm year,
+ * stored to 2 decimals (2026-12-28 23:12 PT = SY415.03).
  */
 
-export const SY_ANCHOR_DATE = "2026-12-19";
+export { settlementYear, REALM_TIME } from "../realm-time";
 export const SY_ANCHOR_YEAR = 415;
 export const DAYS_PER_SY = 33;
-
-export function settlementYear(dateStr: string): number {
-  const days =
-    (Date.parse(`${SY_ANCHOR_DATE}T00:00:00Z`) - Date.parse(`${dateStr}T00:00:00Z`)) /
-    86400000;
-  return Math.round((SY_ANCHOR_YEAR - days / DAYS_PER_SY) * 10) / 10;
-}
 
 export type IgMediaType = "image" | "carousel" | "video";
 
@@ -36,7 +28,9 @@ export interface IgFeedItem {
   author: string;
   /** Real-world post date, YYYY-MM-DD. */
   date: string;
-  /** Settlement Year to 1 decimal (see formula above). */
+  /** Settlement Year to 2 decimals (lib/realm-time.ts). */
+  /** Full PT timestamp when known; SY derives from it, else from date. */
+  timestamp?: string;
   sy: number;
   media: IgMediaType | string;
   /** Canonical Instagram post URL. */

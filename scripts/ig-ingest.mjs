@@ -34,13 +34,9 @@ const dryRun = args.includes("--dry-run");
 const update = args.includes("--update");
 const inputPath = args.find((a) => !a.startsWith("--")) ?? "-";
 
-// Settlement Year — keep in sync with lib/instagram/types.ts and
-// scripts/refresh-ig-feed.mjs: 33 human days = 1 realm year,
-// 2026-12-19 (latest backfilled post) = SY 415.0.
-function settlementYear(dateStr) {
-  const days = (Date.parse("2026-12-19T00:00:00Z") - Date.parse(`${dateStr}T00:00:00Z`)) / 86400000;
-  return Math.round((415 - days / 33) * 10) / 10;
-}
+// Settlement Year: canonical scripts/realm-time.mjs (SY415.0 =
+// 2026-12-28 00:00 PT, 33 human days = 1 SY, 2 decimals).
+import { settlementYear } from "./realm-time.mjs";
 
 function shortcode(url) {
   return url?.match(/instagram\.com\/(?:p|reels?)\/([^/]+)/)?.[1] ?? null;
@@ -73,7 +69,8 @@ function normalize(raw) {
   const url = String(raw.url ?? "");
   const id = String(raw.id ?? raw.post_id ?? shortcode(url) ?? "");
   const account = String(raw.account ?? raw.username ?? "").replace(/^@/, "").trim();
-  const date = String(raw.date ?? raw.created_at ?? "").slice(0, 10);
+  const timestamp = String(raw.timestamp ?? raw.created_at ?? raw.date ?? "");
+  const date = timestamp.slice(0, 10);
   const summary = String(raw.summary ?? "").trim() || fallbackSummary(raw.caption);
   const problems = [];
   if (!id) problems.push("missing id/post_id and no shortcode in url");
@@ -90,7 +87,8 @@ function normalize(raw) {
       account,
       author: String(raw.author ?? raw.author_name ?? ""),
       date,
-      sy: settlementYear(date),
+      timestamp,
+      sy: settlementYear(timestamp || date),
       media: String(raw.media ?? raw.media_type ?? "image"),
       url,
       summary,

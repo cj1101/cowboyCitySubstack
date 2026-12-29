@@ -17,6 +17,7 @@
  */
 import registry from "@/lib/world/buildings.json";
 import statsJson from "./inferred-stats.json";
+import { REALM_TIME, SY_ANCHOR_MS, settlementYearAt } from "@/lib/realm-time";
 
 export type GeometryConfidence = "inferred" | "uncertain";
 export type Pt = [number, number];
@@ -159,7 +160,7 @@ export const UNCERTAIN_QUESTIONS: UncertainQuestion[] = [
     question: "Which checker squares are towers vs reserved growth squares vs stadium/bar/suburbs?" },
   { cityId: "realm", city: "Realm clock", disputed: true, kind: "placement",
     where: "occupancy model anchor", askWho: "CJ",
-    question: "Realm clock anchor assumed SY415.0 = 2026-12-28 00:00 PT, 33 human days = 1 realm year (365 realm days): confirm anchor + realm days/year so time-of-day occupancy is right." },
+    question: "Realm days/year assumed 365 for time-of-day occupancy (anchor SY415.0 = 2026-12-28 00:00 PT confirmed by CJ): confirm realm days/year." },
 ];
 
 /* ---------------- building pins (seeded, reproducible) ---------------- */
@@ -261,16 +262,14 @@ export interface CityStats {
 export const CITY_STATS = (statsJson as unknown as { cities: Record<string, CityStats> }).cities;
 
 /**
- * Realm clock: 33 human days = 1 realm year (CJ canon, Dec 28 2026),
- * anchored SY415.0 = 2026-12-28T08:00:00Z (midnight PT, "now ≈ SY415").
+ * Realm clock: canonical lib/realm-time.ts (SY415.0 = 2026-12-28
+ * 00:00 PT confirmed by CJ, 33 human days = 1 realm year).
  * 365 realm days/year assumed => 1 realm day ≈ 2.17 human hours.
- * Anchor + days/year are flagged in UNCERTAIN_QUESTIONS for CJ to confirm.
  */
-export const REALM_ANCHOR = { sy: 415, humanMs: Date.UTC(2026, 11, 28, 8, 0, 0), humanDaysPerRealmYear: 33, realmDaysPerYear: 365 };
+export const REALM_ANCHOR = { sy: REALM_TIME.anchorSy, humanMs: SY_ANCHOR_MS, humanDaysPerRealmYear: REALM_TIME.humanDaysPerRealmYear, realmDaysPerYear: REALM_TIME.realmDaysPerYear };
 export interface RealmTime { sy: number; dayOfYear: number; hour: number; minute: number; label: string }
 export function realmTimeAt(nowMs: number): RealmTime {
-  const realmYears = (nowMs - REALM_ANCHOR.humanMs) / (REALM_ANCHOR.humanDaysPerRealmYear * 86400000);
-  const sy = REALM_ANCHOR.sy + realmYears;
+  const sy = settlementYearAt(nowMs);
   const dayFloat = (sy - Math.floor(sy)) * REALM_ANCHOR.realmDaysPerYear;
   const dayOfYear = Math.floor(dayFloat) + 1;
   const hourFloat = (dayFloat - Math.floor(dayFloat)) * 24;

@@ -258,7 +258,7 @@
   {
    "account": "evan.city",
    "date": "2026-12-28",
-   "sy": 415.3,
+   "sy": 415.03,
    "summary": "Mayor Stein returns to Evan City, calls Greater East to unity against western exploitation, promising announcements on new Eastern partners, collaboration forums and revitalization initiatives after months travelling the East. GM clarification pending; simulation effect not yet submitted.",
    "category": "politics",
    "url": "https://www.instagram.com/p/DhhgynUFZc9LUei24ITn4bIVtqUqCh061LoBvs0/"
@@ -266,7 +266,7 @@
   {
    "account": "realcowboy_city",
    "date": "2026-12-19",
-   "sy": 415,
+   "sy": 414.74,
    "summary": "Vice Mayor returns in a personal photo carousel: a meal at Katz's, support for the J's, a Never Forget note, and an East Cowboy tour ending with a dip at Barton Springs.",
    "category": "politics",
    "url": "https://www.instagram.com/p/DhJLAiNo5g1cE_Nkgij3NV260aOmpSo_gKiPrE0/"
@@ -274,7 +274,7 @@
   {
    "account": "evan.city",
    "date": "2026-11-12",
-   "sy": 413.9,
+   "sy": 413.61,
    "summary": "Image honouring Evan City's veterans of the Great Realm War.",
    "category": "war",
    "url": "https://www.instagram.com/p/Dfo1lYKI2zt1PgczDa5jxSIcCSXpqiLJf0YLmE0/"
@@ -282,7 +282,7 @@
   {
    "account": "corals.corner_",
    "date": "2026-11-11",
-   "sy": 413.8,
+   "sy": 413.59,
    "summary": "Armistice Day remembrance honouring Kelpington armed forces' sacrifices, especially in the Great Realm War.",
    "category": "war",
    "url": "https://www.instagram.com/p/Dfnln6KK9Ni6iC3XAZzCJObH1xXjbjsS4mCMSI0/"
@@ -290,7 +290,7 @@
   {
    "account": "evan.city",
    "date": "2026-11-06",
-   "sy": 413.7,
+   "sy": 413.43,
    "summary": "Party cleansing: four former senators (Hollander, Vasilev, Monroe, Cruise) and former Treasury and Trade director Beaumont are expelled and convicted of corruption, facing prison.",
    "category": "economy",
    "url": "https://www.instagram.com/p/DfZV6NSmwdN3P7bF9mIRtxvyXR0h7IvcL3Whk40/"
@@ -298,7 +298,7 @@
   {
    "account": "evan.city",
    "date": "2026-11-06",
-   "sy": 413.7,
+   "sy": 413.44,
    "summary": "Portrait of the High Council's Second Order, introducing Maxima Xiaodong, eldest daughter of Kelp Factory architect Cato Xiaodong, alongside Gregorovitch, Burke, Senior Councilor Petrov, and Delacroix.",
    "category": "announcement",
    "url": "https://www.instagram.com/p/Dfa3Uw-o_W8CY0uthVGGi_TBkZTskKYozoMATg0/"
@@ -306,7 +306,7 @@
   {
    "account": "evan.city",
    "date": "2026-11-05",
-   "sy": 413.7,
+   "sy": 413.42,
    "summary": "Inaugural photo of the Fifth Session senators and the Deputy of the Senate; caption gives no names.",
    "category": "politics",
    "url": "https://www.instagram.com/p/DfYfrGWIPqYBBZmC1OfdMlwNnrFQuWTBUCcEtg0/"
@@ -314,7 +314,7 @@
   {
    "account": "evan.city",
    "date": "2026-11-04",
-   "sy": 413.6,
+   "sy": 413.38,
    "summary": "Election results: the Eddie's Party sweeps all nine Fifth Session Senate seats in a self-described green wave.",
    "category": "politics",
    "url": "https://www.instagram.com/p/DfVaTljEkpEb3cywCe8tP-ujhI4E_P8aVIu-pU0/"
@@ -323,70 +323,70 @@
  "feedCount": 477,
  "newsLatest": {
   "id": "news-2025-10-20",
-  "title": "News of the Week — week ending 2025-10-20 (SY402)",
+  "title": "News of the Week — week ending 2025-10-20 (SY401)",
   "weekEnding": "2025-10-20",
-  "sy": 402
+  "sy": 401
  },
  "headlines": {
   "title": "News of the Day — 2026-12-28 (SY415)",
   "date": "2026-12-28",
-  "sy": 415.3,
+  "sy": 415.03,
   "quiet": false,
   "items": [
    {
     "headline": "POLITICS: Mayor Stein returns to Evan City, calls Greater East to unity against western exploitation, promising annou…",
     "account": "evan.city",
     "date": "2026-12-28",
-    "sy": 415.3,
+    "sy": 415.03,
     "url": "https://www.instagram.com/p/DhhgynUFZc9LUei24ITn4bIVtqUqCh061LoBvs0/"
    },
    {
     "headline": "POLITICS: Vice Mayor returns in a personal photo carousel: a meal at Katz's, support for the J's, a Never Forget note…",
     "account": "realcowboy_city",
     "date": "2026-12-19",
-    "sy": 415,
+    "sy": 414.74,
     "url": "https://www.instagram.com/p/DhJLAiNo5g1cE_Nkgij3NV260aOmpSo_gKiPrE0/"
    },
    {
     "headline": "WAR: Image honouring Evan City's veterans of the Great Realm War",
     "account": "evan.city",
     "date": "2026-11-12",
-    "sy": 413.9,
+    "sy": 413.61,
     "url": "https://www.instagram.com/p/Dfo1lYKI2zt1PgczDa5jxSIcCSXpqiLJf0YLmE0/"
    },
    {
     "headline": "WAR: Armistice Day remembrance honouring Kelpington armed forces' sacrifices, especially in the Great Realm War",
     "account": "corals.corner_",
     "date": "2026-11-11",
-    "sy": 413.8,
+    "sy": 413.59,
     "url": "https://www.instagram.com/p/Dfnln6KK9Ni6iC3XAZzCJObH1xXjbjsS4mCMSI0/"
    },
    {
     "headline": "ECONOMY: Party cleansing: four former senators (Hollander, Vasilev, Monroe, Cruise) and former Treasury and Trade di…",
     "account": "evan.city",
     "date": "2026-11-06",
-    "sy": 413.7,
+    "sy": 413.43,
     "url": "https://www.instagram.com/p/DfZV6NSmwdN3P7bF9mIRtxvyXR0h7IvcL3Whk40/"
    },
    {
     "headline": "ANNOUNCEMENT: Portrait of the High Council's Second Order, introducing Maxima Xiaodong, eldest daughter of Kelp Factory a…",
     "account": "evan.city",
     "date": "2026-11-06",
-    "sy": 413.7,
+    "sy": 413.44,
     "url": "https://www.instagram.com/p/Dfa3Uw-o_W8CY0uthVGGi_TBkZTskKYozoMATg0/"
    },
    {
     "headline": "POLITICS: Inaugural photo of the Fifth Session senators and the Deputy of the Senate; caption gives no names",
     "account": "evan.city",
     "date": "2026-11-05",
-    "sy": 413.7,
+    "sy": 413.42,
     "url": "https://www.instagram.com/p/DfYfrGWIPqYBBZmC1OfdMlwNnrFQuWTBUCcEtg0/"
    },
    {
     "headline": "POLITICS: Election results: the Eddie's Party sweeps all nine Fifth Session Senate seats in a self-described green wave",
     "account": "evan.city",
     "date": "2026-11-04",
-    "sy": 413.6,
+    "sy": 413.38,
     "url": "https://www.instagram.com/p/DfVaTljEkpEb3cywCe8tP-ujhI4E_P8aVIu-pU0/"
    }
   ]

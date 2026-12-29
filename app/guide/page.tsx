@@ -155,7 +155,7 @@ const HOW_TO: { title: string; body: string[] }[] = [
   {
     title: "4. Time: 33 days = 1 year, now is SY415",
     body: [
-      "33 human days equal one realm year (Settlement Year). Now is SY415; Genevieve's execution was SY410; Super Block 20's playoffs were SY404. A human month of play is roughly a year of history — plan in years, not days.",
+      "33 human days equal one realm year (Settlement Year); SY415.0 was exactly 2026-12-28 00:00 PT, the same anchor on every surface. Now is SY415; Genevieve's execution was SY410; Super Block 20's playoffs were SY404. A human month of play is roughly a year of history — plan in years, not days.",
       "An RFL season is one in-world year with long off-seasons. Ancient history counts backward past zero: over 400 years Cowboy City was built, then the founders split — Evan City, Coronado Springs, Turtle Shores, then CJ City, which became Cascadia.",
     ],
   },

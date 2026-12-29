@@ -28,7 +28,7 @@ const SECTIONS: { id: string; title: string; body: string[]; tips?: string[] }[]
     ],
     tips: [
       "Make the dashboard yours early: put your city and the feed at the top, hide anything you never read.",
-      "The realm clock shows Settlement Year time — 33 real days = 1 realm year, now ≈ SY415. Small real-world dates are just reference; realm time is the real clock.",
+      "The realm clock shows Settlement Year time — SY415.0 was exactly 2026-12-28 00:00 PT and 33 real days = 1 realm year everywhere (feed, timeline, headlines, map). Small real-world dates are just reference; realm time is the real clock.",
     ],
   },
   {

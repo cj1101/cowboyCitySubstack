@@ -119,10 +119,12 @@ const plainMeta = buildShellStructuredAction({
 assert.equal(plainMeta.costBand, "gm-prices");
 assert.equal(plainMeta.suggestionKind, null);
 
-// Realm clock: SY415 at the 2026-12-28 anchor, +1 SY per 33 days.
-assert.equal(Math.round(currentSY(new Date(Date.UTC(2026, 11, 28)))), 415);
+// Realm clock: canonical anchor SY415.0 = 2026-12-28 00:00 PT
+// (2026-12-28T08:00Z), +1 SY per 33 human days, all surfaces.
+assert.equal(currentSY(new Date(Date.UTC(2026, 11, 28, 8))), 415);
+assert.equal(Math.round(currentSY(new Date("2026-12-28T23:12:10-08:00")) * 100) / 100, 415.03);
 assert.equal(
-  Math.round(currentSY(new Date(Date.UTC(2027, 0, 30)))),
+  Math.round(currentSY(new Date(Date.UTC(2027, 0, 30, 8)))),
   416
 );
 

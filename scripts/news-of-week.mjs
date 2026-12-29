@@ -11,6 +11,7 @@
  * Deterministic, paraphrase-only: headlines derive from stored summaries.
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { settlementYear } from "./realm-time.mjs";
 const args = process.argv.slice(2);
 const dry = args.includes("--dry-run");
 const endArg = args.includes("--end") ? args[args.indexOf("--end") + 1] : null;
@@ -22,7 +23,7 @@ const inWindow = feed.filter((f) => Date.parse(f.date) >= startMs && Date.parse(
   .sort((a, b) => b.date.localeCompare(a.date));
 const byCat = {};
 for (const f of inWindow) (byCat[f.category] ??= []).push(f);
-const sy = inWindow[0]?.sy ?? 415;
+const sy = inWindow[0]?.sy ?? settlementYear(end);
 const edition = {
   id: `news-${end}`, weekEnding: end, sy: Math.floor(sy),
   title: `News of the Week — week ending ${end} (SY${Math.floor(sy)})`,

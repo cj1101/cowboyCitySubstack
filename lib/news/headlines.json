@@ -2,13 +2,13 @@
  "generatedBy": "scripts/news-of-day.mjs (GM-written, deterministic voice over paraphrased feed/log summaries)",
  "schedule": "daily, after Instagram monitor ingest; idempotent per date",
  "date": "2026-12-28",
- "sy": 415.3,
+ "sy": 415.03,
  "title": "News of the Day — 2026-12-28 (SY415)",
  "quiet": false,
  "note": "Headlines only — full record stays in the feed. Secret actions never headline.",
  "weekEdition": {
   "id": "news-2025-10-20",
-  "title": "News of the Week — week ending 2025-10-20 (SY402)"
+  "title": "News of the Week — week ending 2025-10-20 (SY401)"
  },
  "headlines": [
   {
@@ -16,7 +16,7 @@
    "account": "evan.city",
    "author": "Evan City",
    "date": "2026-12-28",
-   "sy": 415.3,
+   "sy": 415.03,
    "category": "politics",
    "url": "https://www.instagram.com/p/DhhgynUFZc9LUei24ITn4bIVtqUqCh061LoBvs0/",
    "sameDay": true
@@ -26,7 +26,7 @@
    "account": "realcowboy_city",
    "author": "Cowboy City",
    "date": "2026-12-19",
-   "sy": 415,
+   "sy": 414.74,
    "category": "politics",
    "url": "https://www.instagram.com/p/DhJLAiNo5g1cE_Nkgij3NV260aOmpSo_gKiPrE0/",
    "sameDay": false
@@ -36,7 +36,7 @@
    "account": "evan.city",
    "author": "Evan City",
    "date": "2026-11-12",
-   "sy": 413.9,
+   "sy": 413.61,
    "category": "war",
    "url": "https://www.instagram.com/p/Dfo1lYKI2zt1PgczDa5jxSIcCSXpqiLJf0YLmE0/",
    "sameDay": false
@@ -46,7 +46,7 @@
    "account": "corals.corner_",
    "author": "",
    "date": "2026-11-11",
-   "sy": 413.8,
+   "sy": 413.59,
    "category": "war",
    "url": "https://www.instagram.com/p/Dfnln6KK9Ni6iC3XAZzCJObH1xXjbjsS4mCMSI0/",
    "sameDay": false
@@ -56,7 +56,7 @@
    "account": "evan.city",
    "author": "Evan City",
    "date": "2026-11-06",
-   "sy": 413.7,
+   "sy": 413.43,
    "category": "economy",
    "url": "https://www.instagram.com/p/DfZV6NSmwdN3P7bF9mIRtxvyXR0h7IvcL3Whk40/",
    "sameDay": false
@@ -66,7 +66,7 @@
    "account": "evan.city",
    "author": "Evan City",
    "date": "2026-11-06",
-   "sy": 413.7,
+   "sy": 413.44,
    "category": "announcement",
    "url": "https://www.instagram.com/p/Dfa3Uw-o_W8CY0uthVGGi_TBkZTskKYozoMATg0/",
    "sameDay": false
@@ -76,7 +76,7 @@
    "account": "evan.city",
    "author": "Evan City",
    "date": "2026-11-05",
-   "sy": 413.7,
+   "sy": 413.42,
    "category": "politics",
    "url": "https://www.instagram.com/p/DfYfrGWIPqYBBZmC1OfdMlwNnrFQuWTBUCcEtg0/",
    "sameDay": false
@@ -86,7 +86,7 @@
    "account": "evan.city",
    "author": "Evan City",
    "date": "2026-11-04",
-   "sy": 413.6,
+   "sy": 413.38,
    "category": "politics",
    "url": "https://www.instagram.com/p/DfVaTljEkpEb3cywCe8tP-ujhI4E_P8aVIu-pU0/",
    "sameDay": false

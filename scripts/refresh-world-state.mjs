@@ -31,6 +31,7 @@
 // --check exits 1 if the committed JSON differs from a fresh render.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { currentSY } from "./realm-time.mjs";
 
 const root = process.cwd();
 const readJson = (p) => JSON.parse(readFileSync(resolve(root, p), "utf8"));
@@ -38,7 +39,7 @@ const events = readJson("lib/timeline/master-events.json");
 const feed = readJson("lib/instagram/feed-items.json");
 const guideSrc = readFileSync(resolve(root, "app/guide/page.tsx"), "utf8");
 
-const SY_NOW = 415;
+const SY_NOW = Math.floor(currentSY()); // canonical realm clock: lib/realm-time.json
 const GDP_AS_OF = 395; // pre-collapse snapshot in the chronology
 
 // Curated seed: only evidenced facts. `gdp: null` = blank/unknown in
