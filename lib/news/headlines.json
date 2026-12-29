@@ -1,9 +1,9 @@
 {
  "generatedBy": "scripts/news-of-day.mjs (GM-written, deterministic voice over paraphrased feed/log summaries)",
  "schedule": "daily, after Instagram monitor ingest; idempotent per date",
- "date": "2026-12-19",
- "sy": 415,
- "title": "News of the Day — 2026-12-19 (SY415)",
+ "date": "2026-12-28",
+ "sy": 415.3,
+ "title": "News of the Day — 2026-12-28 (SY415)",
  "quiet": false,
  "note": "Headlines only — full record stays in the feed. Secret actions never headline.",
  "weekEdition": {
@@ -12,6 +12,16 @@
  },
  "headlines": [
   {
+   "headline": "POLITICS: Mayor Stein returns to Evan City, calls Greater East to unity against western exploitation, promising annou…",
+   "account": "evan.city",
+   "author": "Evan City",
+   "date": "2026-12-28",
+   "sy": 415.3,
+   "category": "politics",
+   "url": "https://www.instagram.com/p/DhhgynUFZc9LUei24ITn4bIVtqUqCh061LoBvs0/",
+   "sameDay": true
+  },
+  {
    "headline": "POLITICS: Vice Mayor returns in a personal photo carousel: a meal at Katz's, support for the J's, a Never Forget note…",
    "account": "realcowboy_city",
    "author": "Cowboy City",
@@ -19,7 +29,7 @@
    "sy": 415,
    "category": "politics",
    "url": "https://www.instagram.com/p/DhJLAiNo5g1cE_Nkgij3NV260aOmpSo_gKiPrE0/",
-   "sameDay": true
+   "sameDay": false
   },
   {
    "headline": "WAR: Image honouring Evan City's veterans of the Great Realm War",
@@ -79,16 +89,6 @@
    "sy": 413.6,
    "category": "politics",
    "url": "https://www.instagram.com/p/DfVaTljEkpEb3cywCe8tP-ujhI4E_P8aVIu-pU0/",
-   "sameDay": false
-  },
-  {
-   "headline": "ANNOUNCEMENT: Thanks Fortnite for a Chess City collaboration skin for Cavaliers fans",
-   "account": "keatonthemayor",
-   "author": "Mayor of Cowboy City & Commissioner of the RFL",
-   "date": "2026-07-26",
-   "sy": 410.6,
-   "category": "announcement",
-   "url": "https://www.instagram.com/p/DbRxk11sFDmc65KwF5Pnla2oI2UecwBLgH7mSQ0/",
    "sameDay": false
   }
  ]

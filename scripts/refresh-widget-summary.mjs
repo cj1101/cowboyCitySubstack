@@ -1,5 +1,5 @@
 // Regenerate lib/dashboard/widget-summary.json — tiny static slice for dashboard widgets.
-// Keeps home bundle free of the full 476-post feed / 119-building registry (free-tier latency).
+// Keeps home bundle free of the full 477-post feed / 119-building registry (free-tier latency).
 import { readFileSync, writeFileSync } from "node:fs";
 const read=(p)=>JSON.parse(readFileSync(p,"utf8"));
 const world=read("lib/world/world-state.json"), feed=read("lib/instagram/feed-items.json"),

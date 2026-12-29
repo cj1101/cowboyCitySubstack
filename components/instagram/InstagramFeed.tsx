@@ -1,6 +1,6 @@
 "use client";
 
-// Instagram feed: the embedded 476-post backfill (lib/instagram/
+// Instagram feed: the embedded 477-post backfill (lib/instagram/
 // feed-items.json, refreshed by scripts/refresh-ig-feed.mjs) merged with
 // live items from the Firestore `igFeedItems` collection, which the
 // monitor ingestion script writes (sim-build/MONITOR.md). Live items win

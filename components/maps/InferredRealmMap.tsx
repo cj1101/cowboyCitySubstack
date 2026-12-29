@@ -238,7 +238,7 @@ export function InferredRealmMap() {
 
       <details className="glass-panel p-3" open>
         <summary className="hud-title cursor-pointer">🗺 Border decisions — what we decided, why, who to ask</summary>
-        <p className="text-sm mt-2">Every border below is our best guess from the map image + each city's buildings — inferred, not canon. Beds = max(registered-home beds, inferred neighborhood beds from standing-building jobs ×1.6) so job-center cities aren't zero just because their homes weren't registered. Dashed/disputed = needs an owner ruling; tell us where we're wrong and the border moves.</p>
+        <p className="text-sm mt-2">Every border below is our best guess from the map image + each city&apos;s buildings — inferred, not canon. Beds = max(registered-home beds, inferred neighborhood beds from standing-building jobs ×1.6) so job-center cities aren&apos;t zero just because their homes weren&apos;t registered. Dashed/disputed = needs an owner ruling; tell us where we&apos;re wrong and the border moves.</p>
         <div className="overflow-x-auto mt-2">
           <table className="text-sm w-full">
             <thead><tr className="text-left border-b border-black/20">

@@ -7,7 +7,7 @@ const DOCS = [
     href: "/master-timeline",
     external: false,
     description:
-      "The living chronicle: 316 events in one stream, anchored by Super Block championships, with search and category filters. Compressed 80-event cut by default.",
+      "The living chronicle: 317 events in one stream, anchored by Super Block championships, with search and category filters. Compressed 81-event cut by default.",
   },
   {
     title: "Master Chronology of the Lore (Google Doc)",
@@ -23,7 +23,7 @@ const DOCS = [
     external: true,
     docId: "1F9rjwCAuz625cFfer_hdFVwy1QCFHM1-",
     description:
-      "Every post from @real_cascadia and the five accounts it follows (476 posts), summarized per account and in one unified timeline, with visual and carousel-slide readings.",
+      "Every post from @real_cascadia and the five accounts it follows (477 posts), summarized per account and in one unified timeline, with visual and carousel-slide readings.",
   },
   {
     title: "Complete Timeline (visual, Drive)",
