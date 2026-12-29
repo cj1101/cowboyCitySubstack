@@ -11,6 +11,7 @@ import { PostModeration } from "@/components/sheriff/PostModeration";
 import { UserManagement } from "@/components/sheriff/UserManagement";
 import { FactionManagement } from "@/components/sheriff/FactionManagement";
 import { ReportsPanel } from "@/components/sheriff/ReportsPanel";
+import { ApprovalQueue } from "@/components/instagram/ApprovalQueue";
 
 export default function SheriffDashboardPage() {
   const { user, profile, loading } = useAuth();
@@ -95,6 +96,17 @@ export default function SheriffDashboardPage() {
             View and delete factions. Deleting a faction removes owner memberships but not posts.
           </p>
           <FactionManagement />
+        </section>
+
+        <section className="glass-panel p-6 md:p-8">
+          <h2 className="text-xl font-bold text-accent-gold mb-4">
+            Instagram Approval Queue
+          </h2>
+          <p className="text-text-muted text-sm mb-6">
+            Outbound Instagram posts and DMs wait here for approval. Approving marks an
+            item ready — nothing is sent from this dashboard yet.
+          </p>
+          <ApprovalQueue />
         </section>
 
         {/* Bug reports triage + on-demand backup (Phase 3 brief §9). */}

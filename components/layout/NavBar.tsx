@@ -25,6 +25,7 @@ const NAV_LINKS = [
   { href: "/situations", label: "Situations" },
   { href: "/timeline", label: "Timeline" },
   { href: "/master-timeline", label: "Master Timeline" },
+  { href: "/instagram", label: "Instagram" },
   { href: "/information", label: "Information" },
   { href: "/lore-graph", label: "Lore Graph" },
   { href: "/search", label: "Search" },

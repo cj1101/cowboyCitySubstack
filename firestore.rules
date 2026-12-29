@@ -772,6 +772,48 @@ service cloud.firestore {
         request.resource.data.read == true;
     }
 
+    // Instagram feed (sim build Phase A). Live items are written only by
+    // the monitor ingestion script via the Admin SDK (which bypasses
+    // rules); client writes stay admin/fabric-only as a backstop. The
+    // historical backfill is embedded in the app bundle, not stored here.
+    match /igFeedItems/{itemId} {
+      allow read: if isMember();
+      allow create, update: if (isAdmin() || isFabricCommitter()) &&
+        request.resource.data.account is string &&
+        request.resource.data.account.size() > 0 &&
+        request.resource.data.account.size() <= 100 &&
+        request.resource.data.date is string &&
+        request.resource.data.date.size() == 10 &&
+        request.resource.data.url is string &&
+        request.resource.data.url.size() <= 500 &&
+        request.resource.data.summary is string &&
+        request.resource.data.summary.size() <= 1000;
+      allow delete: if isAdmin();
+    }
+
+    // Outbound Instagram approval queue (sim build Phase A): posts/DMs
+    // proposed for CJ's approval. Sheriff-only end to end; the Phase D
+    // sender runs server-side and bypasses rules via the Admin SDK.
+    match /igApprovalQueue/{itemId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() &&
+        request.resource.data.kind in ['post', 'dm'] &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.fromAccount is string &&
+        request.resource.data.fromAccount.size() > 0 &&
+        request.resource.data.fromAccount.size() <= 100 &&
+        request.resource.data.toAccount is string &&
+        request.resource.data.toAccount.size() <= 100 &&
+        request.resource.data.text is string &&
+        request.resource.data.text.size() > 0 &&
+        request.resource.data.text.size() <= 4000;
+      allow update: if isAdmin() &&
+        request.resource.data.kind == resource.data.kind &&
+        request.resource.data.text == resource.data.text &&
+        request.resource.data.status in ['pending', 'approved', 'rejected'];
+      allow delete: if isAdmin();
+    }
+
     function treatyPath(treatyId) {
       return /databases/$(database)/documents/treaties/$(treatyId);
     }
