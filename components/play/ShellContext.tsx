@@ -153,7 +153,7 @@ export function ShellContext({
         ) : null}
         <p className="flex flex-wrap gap-3 pt-1">
           <Link href="/maps" className="underline hover:text-accent-gold">Realm map</Link>
-          <Link href="/master-timeline" className="underline hover:text-accent-gold">Timeline</Link>
+          <Link href="/data?view=timeline" className="underline hover:text-accent-gold">Timeline</Link>
           <Link href="/treaties" className="underline hover:text-accent-gold">Treaties</Link>
           {city ? (
             <Link href={`/cities/${city.slug}`} className="underline hover:text-accent-gold">
@@ -225,7 +225,7 @@ export function ShellContext({
             ))}
           </ul>
           <p>
-            <Link href="/master-timeline" className="underline hover:text-accent-gold">
+            <Link href="/data?view=timeline" className="underline hover:text-accent-gold">
               Master timeline
             </Link>
           </p>

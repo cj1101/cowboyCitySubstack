@@ -46,7 +46,7 @@ function WidgetBody({ w, own }: { w: WidgetConfig; own: string[] }) {
   const metric = String(w.params.metric ?? "gdpRubars") as keyof City;
   switch (w.kind) {
     case "realm-clock":
-      return <p className="text-sm">Now: <strong>SY{summary.syNow}</strong> · 33 human days ≈ 1 realm year · SB20 uncrowned, Season 20 pivots to war. <Link className="underline" href="/master-timeline">Master timeline</Link></p>;
+      return <p className="text-sm">Now: <strong>SY{summary.syNow}</strong> · 33 human days ≈ 1 realm year · SB20 uncrowned, Season 20 pivots to war. <Link className="underline" href="/data?view=timeline">Master timeline</Link></p>;
     case "feed-latest":
       return (<ul className="space-y-2 text-sm">{summary.feedLatest.slice(0, Number(w.params.limit ?? 5)).map((f) => (
         <li key={f.url}><span className="text-text-muted">@{f.account} · SY{f.sy}</span><br />{f.summary}</li>))}</ul>);

@@ -574,6 +574,18 @@ export default function DashboardHome() {
           </div>
         </div>
 
+        <nav aria-label="Realm commons" className="glass-panel p-4 flex gap-3 flex-wrap text-sm">
+          <span className="font-bold text-accent-gold">Realm commons:</span>
+          <Link href="/feed" className="hover:text-accent-gold underline">Feed</Link>
+          <Link href="/forum" className="hover:text-accent-gold underline">Forum</Link>
+          <Link href="/treaties" className="hover:text-accent-gold underline">Treaties</Link>
+          <Link href="/situations" className="hover:text-accent-gold underline">Situations</Link>
+          <Link href="/news" className="hover:text-accent-gold underline">Journals</Link>
+          <Link href="/instagram" className="hover:text-accent-gold underline">Instagram</Link>
+          <Link href="/cities" className="hover:text-accent-gold underline">Cities</Link>
+          <Link href="/data?view=timeline" className="hover:text-accent-gold underline">Timeline</Link>
+          <Link href="/data?view=map" className="hover:text-accent-gold underline">Map &amp; World</Link>
+        </nav>
         {editing && !isGuest ? (
           <section className="glass-panel p-5" aria-label="Customize your dashboard">
             <h2 className="hud-title">Customize your dashboard</h2>

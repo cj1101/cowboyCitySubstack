@@ -29,6 +29,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: "/master-timeline", destination: "/data?view=timeline", permanent: false },
+      { source: "/information", destination: "/guide#information", permanent: false },
+      { source: "/lore-graph", destination: "/data?view=lore", permanent: false },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/cities", destination: "/factions" },

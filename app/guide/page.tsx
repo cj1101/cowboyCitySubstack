@@ -262,10 +262,10 @@ export default function GuidePage() {
             <Link href="/guide/books" className="hover:text-accent-gold underline">Guidebooks</Link>,{" "}
             <Link href="/guide/actions" className="hover:text-accent-gold underline">Confirmed actions &amp; consequences</Link>.{" "}
             Companion pages: <Link href="/play" className="hover:text-accent-gold underline">Prompt Shell (act now)</Link>,{" "}
-            <Link href="/master-timeline" className="hover:text-accent-gold underline">Master Timeline</Link>,{" "}
+            <Link href="/data?view=timeline" className="hover:text-accent-gold underline">Timeline</Link>,{" "}
             <Link href="/instagram" className="hover:text-accent-gold underline">Instagram feed</Link>,{" "}
             <Link href="/treaties" className="hover:text-accent-gold underline">Treaties</Link>,{" "}
-            <Link href="/information" className="hover:text-accent-gold underline">Information</Link>.
+            <Link href="/guide#information" className="hover:text-accent-gold underline">Information</Link>.
           </p>
         </div>
 
@@ -382,6 +382,15 @@ export default function GuidePage() {
             <li><strong>Bound by canon:</strong> the chronology stands; disputed things stay disputed.</li>
             <li><strong>RFL is mirrored, never invented; Cascade is played.</strong></li>
             <li><strong>Permanent:</strong> consequences persist and become the next era&apos;s history.</li>
+          </ul>
+        </section>
+        <section id="information" className="glass-panel p-6">
+          <h2 className="text-xl font-bold text-accent-gold">Information &amp; lore documents</h2>
+          <p className="text-text-muted mt-2 text-sm">Master chronology, Instagram summary, and timeline visuals — formerly the Information tab, now part of the Guide.</p>
+          <ul className="mt-2 space-y-1 text-sm">
+            <li><a className="underline hover:text-accent-gold" href="https://docs.google.com/document/d/18KTJgBiimBiG0KtTx75OUTvubOIcrTkW7DEST2H4U0Y/edit?usp=drivesdk" target="_blank" rel="noreferrer">Master Chronology of the Lore (Google Doc) ↗</a></li>
+            <li><a className="underline hover:text-accent-gold" href="https://docs.google.com/document/d/1F9rjwCAuz625cFfer_hdFVwy1QCFHM1-/edit?usp=drivesdk" target="_blank" rel="noreferrer">Instagram — Massive Summary and Timeline (Google Doc) ↗</a></li>
+            <li><Link className="underline hover:text-accent-gold" href="/data?view=timeline">Timeline in this app</Link></li>
           </ul>
         </section>
       </div>
