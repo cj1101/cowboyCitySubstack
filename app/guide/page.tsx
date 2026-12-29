@@ -325,7 +325,7 @@ export default function GuidePage() {
             Companion pages: <Link href="/play" className="hover:text-accent-gold underline">Prompt Shell (act now)</Link>,{" "}
             <Link href="/data?view=timeline" className="hover:text-accent-gold underline">Timeline</Link>,{" "}
             <Link href="/guide#agents" className="hover:text-accent-gold underline">Your two agents</Link>,{" "}
-            <Link href="/guide#interface" className="hover:text-accent-gold underline">Using the interface</Link>,{" "}
+            <Link href="/guide/interface" className="hover:text-accent-gold underline">Using the interface (full guide)</Link>,{" "}
             <Link href="/feed?source=instagram" className="hover:text-accent-gold underline">Instagram in the feed</Link>,{" "}
             <Link href="/treaties" className="hover:text-accent-gold underline">Treaties</Link>,{" "}
             <Link href="/guide#information" className="hover:text-accent-gold underline">Information</Link>.

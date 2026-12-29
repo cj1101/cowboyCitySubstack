@@ -77,17 +77,25 @@ const SCALE_MULT = { small: 0.4, medium: 1, large: 2.5, landmark: 5 };
 const bedsOf = (b) => (b.simEffects && typeof b.simEffects.populationCapacity === "number")
   ? b.simEffects.populationCapacity
   : Math.round((TYPE_BEDS[b.type] ?? 0) * (SCALE_MULT[b.scale] ?? 1));
+const INFERRED_RESIDENTS_PER_JOB = 1.6; // mirrors lib/maps/inferred.ts
 const rescaleCities = {};
 for (const c of movement.citySummaries) {
   const pins = buildings.buildings.filter((b) => b.cityId === c.cityId);
   const beds = (status) => pins.filter((b) => b.status === status).reduce((a, b) => a + bedsOf(b), 0);
-  const capacityPopulation = beds("standing");
+  const bedsRegisteredStanding = beds("standing");
+  const standingJobs = pins.filter((b) => b.status === "standing")
+    .reduce((a, b) => a + (b.simEffects?.jobs ?? 0), 0);
+  // Registry is mostly landmarks: inferred neighborhood housing around
+  // standing-building jobs (workers imply unregistered homes nearby).
+  const bedsInferredNeighborhood = Math.round(standingJobs * INFERRED_RESIDENTS_PER_JOB);
+  const capacityPopulation = Math.max(bedsRegisteredStanding, bedsInferredNeighborhood);
   const referencePopulationMid = c.populationMid ?? null;
   rescaleCities[c.cityId] = {
     city: c.city, capacityPopulation, referencePopulationMid,
     scaleFactor: referencePopulationMid ? capacityPopulation / referencePopulationMid : null,
     occupancyScalingFactor: capacityPopulation && referencePopulationMid ? referencePopulationMid / capacityPopulation : null,
-    bedsStanding: capacityPopulation, bedsPlannedPipeline: beds("planned"), bedsRuined: beds("ruined"),
+    bedsStanding: capacityPopulation, bedsRegisteredStanding, bedsInferredNeighborhood, standingJobs,
+    bedsPlannedPipeline: beds("planned"), bedsRuined: beds("ruined"),
     registeredHomesStanding: pins.filter((b) => (b.type === "house" || b.type === "apartment") && b.status === "standing").length,
     apartmentsStanding: pins.filter((b) => b.type === "apartment" && b.status === "standing").length,
     housesStanding: pins.filter((b) => b.type === "house" && b.status === "standing").length,
@@ -99,8 +107,8 @@ for (const c of movement.citySummaries) {
 }
 const rescale = {
   schemaVersion: 1, generatedBy: "scripts/build-inferred-map.mjs",
-  warning: "scaleFactor is 0 for cities with no standing registered homes (most cities): applying it zeroes GDP/economy/movement absolutes. That is the literal capacity rule — mayor must commission housing capacity (builder) / register existing stock first — no auto-housing, or CJ/GM seeds unregistered housing stock. Do not apply blindly without that ruling.",
-  rule: "CJ 2026-12-29: rescale everything consistent — population derived from housing capacity (beds); GDP/economy/movement absolutes scale by scaleFactor; old populationMid reference only; unset population starts fresh from capacity; hard cap 1 bed = 1 person (big bed = 2), population capped at beds, no auto-housing — capacity grows only by mayor commission (bedsPlannedPipeline = commissioned only). Modeled, not canon.",
+  warning: "Beds = max(registered-home beds, inferred neighborhood beds = standing-building jobs x1.6, low confidence). Inferred beds keep job-center cities nonzero until the world-backup scan / mayor registration replaces them; scaleFactor is 0 only for cities with no standing buildings/jobs at all.",
+  rule: "CJ 2026-12-29: rescale everything consistent — population derived from housing capacity (beds = max(registered, inferred neighborhood from jobs x1.6)); GDP/economy/movement absolutes scale by scaleFactor; old populationMid reference only; unset population starts fresh from capacity; hard cap 1 bed = 1 person (big bed = 2), population capped at beds, no auto-housing — capacity grows only by mayor commission (bedsPlannedPipeline = commissioned only). Modeled, not canon.",
   cities: rescaleCities,
 };
 const rescaleText = JSON.stringify(rescale, null, 1) + "\n";

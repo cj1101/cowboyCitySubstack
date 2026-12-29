@@ -6,8 +6,8 @@
  * per-city scaleFactor (capacityPopulation / referencePopulationMid) so
  * per-capita figures stay consistent. Canon SY395 GDP snapshot in
  * world-state.json is NOT overwritten — this writes the derived present-day
- * rescaled layer to lib/world/rescaled.json. Cities with no standing
- * registered homes scale to 0 until a mayor commissions/registers housing.
+ * rescaled layer to lib/world/rescaled.json. Beds = max(registered-home
+ * beds, inferred neighborhood beds from standing-building jobs x1.6).
  * Flow absolutes (tourist/migrant/commuter between two cities) scale by
  * sqrt(factorA * factorB); fog/unset cities start fresh from capacity
  * (factor null -> treated as capacity-based, flows scaled by the known end).
@@ -38,7 +38,9 @@ const cities = world.cities.map((c) => {
   const summary = movement.citySummaries.find((s) => s.cityId === c.id);
   return {
     cityId: c.id, city: c.name,
-    bedsStanding: r.bedsStanding ?? 0, bedsPlannedPipeline: r.bedsPlannedPipeline ?? 0,
+    bedsStanding: r.bedsStanding ?? 0, bedsRegisteredStanding: r.bedsRegisteredStanding ?? 0,
+    bedsInferredNeighborhood: r.bedsInferredNeighborhood ?? 0, standingJobs: r.standingJobs ?? 0,
+    bedsPlannedPipeline: r.bedsPlannedPipeline ?? 0,
     population: r.capacityPopulation ?? 0, // hard cap: beds
     referencePopulationMid: r.referencePopulationMid ?? null,
     scaleFactor: f, populationUnset: r.populationUnset ?? false,
@@ -47,7 +49,7 @@ const cities = world.cities.map((c) => {
     institutionRevenueRubarsRescaled: scale(sum("revenueRubarsPerYearMid"), f),
     institutionJobsRescaled: scale(sum("employment"), f),
     shadowGdpRubarsRescaled: scale(summary?.gdpDecomposition?.shadowGdpRubarsModeled, f),
-    note: f === 0 ? "No standing registered homes: population/GDP/economy/movement rescale to 0 until mayor commissions or registers housing (no auto-housing)."
+    note: f === 0 ? "No standing buildings/jobs: population/GDP/economy/movement rescale to 0 until mayor commissions housing (no auto-housing)."
       : f == null ? "Population unset/fog: starts fresh from housing capacity; absolutes unscaled until reference exists."
       : "Scaled consistently by beds/reference population; per-capita preserved.",
   };

@@ -8,7 +8,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  BUILDING_PINS, CITY_STATS, HOUSING_MISMATCH_QUESTIONS, INFERRED_CITIES,
+  BORDER_DECISIONS, BUILDING_PINS, CITY_STATS, HOUSING_MISMATCH_QUESTIONS, INFERRED_CITIES,
   TYPE_COLOR, TYPE_ICON, UNCERTAIN_QUESTIONS, buildingOccupancy,
   cityById, cityOccupancy, housingCapacity, realmTimeAt,
   type BuildingPin, type InferredCity,
@@ -231,11 +231,36 @@ export function InferredRealmMap() {
           <p>Border: solid = inferred, dashed = <strong>disputed/uncertain</strong>. Pin: filled = standing, hollow/dashed = planned, faded = ruined, white dashed ring = registry confidence uncertain. Orange glow + bars = modeled occupancy / capacity population.</p>
           <p className="flex flex-wrap gap-x-3 gap-y-1">{Object.entries(TYPE_COLOR).map(([t, col]) => (
             <span key={t}><span className="inline-block w-3 h-3 rounded-full align-middle" style={{ background: col }} /> {TYPE_ICON[t]} {t}</span>))}</p>
-          <p>Occupancy (modeled estimate, not canon): realm clock 33 human days = 1 realm year, anchor SY415.0 = 2026-12-28 00:00 PT (confirm — see questions). Displayed population = housing capacity (standing registered beds, modeled); reference populationMid kept for comparison; occupancy scaling = reference ÷ capacity. Present ≈ capacity population × presence(realm hour) + visitors + net commuters (both scaled vs reference); active ≈ present × activity(realm hour). Building occupancy = city active × 35% at registered buildings × type/scale/status share. Fog/unset population starts fresh from capacity. HARD CAP: 1 bed = 1 person, big bed = 2; population capped at beds; no auto-housing — capacity grows only when a mayor commissions it (builder). Planned beds in city detail are commissioned pipeline only, never auto-grown.</p>
+          <p>Occupancy (modeled estimate, not canon): realm clock 33 human days = 1 realm year, anchor SY415.0 = 2026-12-28 00:00 PT (confirm — see questions). Displayed population = housing capacity (beds = max(registered-home beds, inferred neighborhood beds from standing-building jobs ×1.6, low confidence), modeled); reference populationMid kept for comparison; occupancy scaling = reference ÷ capacity. Present ≈ capacity population × presence(realm hour) + visitors + net commuters (both scaled vs reference); active ≈ present × activity(realm hour). Building occupancy = city active × 35% at registered buildings × type/scale/status share. Fog/unset population starts fresh from capacity. HARD CAP: 1 bed = 1 person, big bed = 2; population capped at beds; no auto-housing — capacity grows only when a mayor commissions it (builder). Planned beds in city detail are commissioned pipeline only, never auto-grown.</p>
         </div>
       </details>
 
+
       <details className="glass-panel p-3" open>
+        <summary className="hud-title cursor-pointer">🗺 Border decisions — what we decided, why, who to ask</summary>
+        <p className="text-sm mt-2">Every border below is our best guess from the map image + each city's buildings — inferred, not canon. Beds = max(registered-home beds, inferred neighborhood beds from standing-building jobs ×1.6) so job-center cities aren't zero just because their homes weren't registered. Dashed/disputed = needs an owner ruling; tell us where we're wrong and the border moves.</p>
+        <div className="overflow-x-auto mt-2">
+          <table className="text-sm w-full">
+            <thead><tr className="text-left border-b border-black/20">
+              <th className="py-1 pr-2">City</th><th className="py-1 pr-2">Border decision (why)</th>
+              <th className="py-1 pr-2">Buildings</th><th className="py-1 pr-2">Beds reg / inferred / total</th>
+              <th className="py-1">Status · ask</th></tr></thead>
+            <tbody>
+              {BORDER_DECISIONS.map((d) => (
+                <tr key={d.cityId} className="border-b border-black/10 align-top">
+                  <td className="py-1.5 pr-2 font-semibold whitespace-nowrap">{d.city}</td>
+                  <td className="py-1.5 pr-2">{d.decision}{d.question ? <><br /><span className="text-text-muted">⚠ {d.question}</span></> : null}</td>
+                  <td className="py-1.5 pr-2 whitespace-nowrap">{d.buildingsStanding} standing / {d.buildingsTotal}</td>
+                  <td className="py-1.5 pr-2 whitespace-nowrap">{fmt(d.bedsRegistered)} / {fmt(d.bedsInferred)} / <strong>{fmt(d.bedsTotal)}</strong></td>
+                  <td className="py-1.5">{d.placement !== "map" ? d.placement : d.disputed ? "⚠ disputed" : d.confidence}<br /><span className="text-text-muted">Ask: {d.askWho}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details className="glass-panel p-3">
         <summary className="hud-title cursor-pointer">⚠ Disputed / uncertain — who to talk to ({UNCERTAIN_QUESTIONS.length + HOUSING_MISMATCH_QUESTIONS.length})</summary>
         <ul className="text-sm mt-2 space-y-2">
           {[...UNCERTAIN_QUESTIONS, ...HOUSING_MISMATCH_QUESTIONS].map((q, i) => (
@@ -285,7 +310,7 @@ function Detail({ sel, realmHour, onCity, onPin }: {
           <li>Displayed population (capacity-based, modeled): <strong>{fmt(h.displayedPopulation)}</strong> beds</li>
           <li>Reference populationMid: {fmt(h.referencePopulationMid)}{h.populationMid == null ? " (unset/fog — started fresh from capacity)" : ""}</li>
           <li>Occupancy scaling factor: {h.occupancyScalingFactor == null ? "—" : `×${h.occupancyScalingFactor.toFixed(1)}`} · reference people/home (diagnostic, exceeds hard bed cap): {fmt(h.scaledPeoplePerHome)}</li>
-          <li>Homes registered: {h.registeredHomes} ({h.apartments} apartments, {h.houses} houses) · beds standing {fmt(h.bedsCapacityStanding)} · mayor-commissioned pipeline +{fmt(h.bedsCapacityPlanned)} planned beds (no auto-housing) · ruined {fmt(h.bedsCapacityRuined)}</li>
+          <li>Homes registered: {h.registeredHomes} ({h.apartments} apartments, {h.houses} houses) · beds {fmt(h.bedsCapacityStanding)} = max({fmt(h.bedsRegisteredStanding)} registered, {fmt(h.bedsInferredNeighborhood)} inferred neighborhood from {fmt(h.standingJobs)} jobs ×1.6) · mayor-commissioned pipeline +{fmt(h.bedsCapacityPlanned)} planned beds (no auto-housing) · ruined {fmt(h.bedsCapacityRuined)}</li>
           <li>Capacity headroom vs reference: {fmt(h.headroomBeds)} beds · shortage {fmt(h.shortageBeds)} · mismatch: {h.mismatch}</li>
           <li className="text-text-muted">{h.note}</li>
         </ul>

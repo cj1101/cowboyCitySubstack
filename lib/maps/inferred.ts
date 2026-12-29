@@ -40,14 +40,14 @@ export interface InferredCity {
 }
 
 export const INFERRED_CITIES: InferredCity[] = [
-  { cityId: "cowboy-city", name: "Cowboy City", center: [0.375, 0.365], color: "#b45309", confidence: "inferred", disputed: false, placement: "map",
-    polygon: [[0.315,0.315],[0.40,0.31],[0.435,0.345],[0.43,0.41],[0.375,0.43],[0.32,0.415],[0.305,0.36]],
-    basis: "Densest built cluster on the continent (x.32-.43/y.31-.42), directly south of the north green square; original city, West/East/Northeast/Circle C districts all fit one contiguous urban mass.",
+  { cityId: "cowboy-city", name: "Cowboy City", center: [0.372, 0.362], color: "#b45309", confidence: "inferred", disputed: false, placement: "map",
+    polygon: [[0.328,0.318],[0.395,0.312],[0.42,0.34],[0.418,0.398],[0.378,0.418],[0.333,0.408],[0.322,0.36]],
+    basis: "Tightened to the building cluster: densest built mass on the continent (x.33-.42/y.31-.42) holding its 19 standing buildings (towers, stadiums, airport, wall, jail, UR/ICTC seats), directly south of Evan City's green square; West/East/Northeast/Circle C districts inside one contiguous urban mass. Surrounding forest/farmland excluded until owners claim it.",
     askWho: "Keaton (West) + Wes (West) + Evan Stein (East/airport) + CJ (Northeast)",
     question: "Is the central dense cluster Cowboy City, and where do West/East/Northeast/Circle C split inside it? Is the airport the pale strip east of the cluster?" },
-  { cityId: "cascadia", name: "Cascadia", center: [0.60, 0.52], color: "#7c3aed", confidence: "uncertain", disputed: true, placement: "map",
-    polygon: [[0.50,0.40],[0.585,0.395],[0.625,0.435],[0.65,0.50],[0.635,0.60],[0.60,0.645],[0.545,0.625],[0.505,0.55]],
-    basis: "Region text: southeast coast. The built white coast strip on the continent's southeast (x.59-.63/y.43-.63) + forest interior is the only southeast-coast urban strip; border follows that coast.",
+  { cityId: "cascadia", name: "Cascadia", center: [0.605, 0.53], color: "#7c3aed", confidence: "uncertain", disputed: true, placement: "map",
+    polygon: [[0.578,0.435],[0.612,0.428],[0.632,0.475],[0.63,0.56],[0.612,0.632],[0.585,0.62],[0.572,0.54],[0.57,0.47]],
+    basis: "Tightened to the building cluster: region text says southeast coast, and the built white coast strip (x.57-.63/y.43-.63) is where its 33 standing buildings sit (8 Cascade venues, Docklands port, North End Projects housing, metro/railway, bank, government). Deep forest interior west of the strip excluded — Cascadia is the coast city, not the whole southeast forest, until CJ claims inland.",
     askWho: "CJ (Cascadia / CJ City origin)",
     question: "Is Cascadia the east/southeast snow-coast strip, or is that strip Wythria/another city and Cascadia sits elsewhere (e.g. SW coast city)? How far inland does Cascadia run?" },
   { cityId: "evan-city", name: "Evan City", center: [0.375, 0.265], color: "#15803d", confidence: "inferred", disputed: false, placement: "map",
@@ -70,9 +70,9 @@ export const INFERRED_CITIES: InferredCity[] = [
     basis: "Western gray mountain/valley built sprawl (x.16-.30/y.32-.45) = western mountain valley, agricultural/communal. Border follows the gray highland edge.",
     askWho: "unknown owner in data — ask CJ",
     question: "Is the west gray sprawl Coronado, and where does it end vs Birch Springs / Cowboy City's west?" },
-  { cityId: "birch-springs", name: "Birch Springs", center: [0.17, 0.545], color: "#65a30d", confidence: "uncertain", disputed: true, placement: "map",
-    polygon: [[0.105,0.48],[0.235,0.475],[0.25,0.56],[0.20,0.615],[0.12,0.60],[0.095,0.53]],
-    basis: "SW forest/mountain land south of Coronado, small scattered builds = western mountain retreat (Evan City planners); placed adjacent-but-south of Coronado as the second western mountain city.",
+  { cityId: "birch-springs", name: "Birch Springs", center: [0.145, 0.555], color: "#65a30d", confidence: "uncertain", disputed: true, placement: "map",
+    polygon: [[0.108,0.515],[0.172,0.508],[0.188,0.555],[0.165,0.598],[0.118,0.592],[0.102,0.55]],
+    basis: "Tightened to the building cluster: only 2 standing buildings (Retreat Lodges + Bobcats Stadium) = a small western mountain retreat (Evan City planners), so the border wraps the small SW forest clearing builds south of Coronado instead of claiming the whole SW forest.",
     askWho: "Evan Stein (Evan City planners) — confirm owner",
     question: "Is Birch Springs the SW forest, or a small retreat inside/near Coronado or Evan City? Which visible cluster is it?" },
   { cityId: "kelpington", name: "Kelpington", center: [0.165, 0.255], color: "#059669", confidence: "uncertain", disputed: true, placement: "map",
@@ -174,6 +174,8 @@ export interface BuildingPin {
   /** Modeled beds/housing capacity (simEffects.populationCapacity; type/scale model when null, e.g. planned). */
   bedsCapacity: number;
   capacityBasis: "registry-simEffects" | "type-scale-model";
+  /** Modeled jobs supported (registry simEffects.jobs; 0 when null). */
+  jobs: number;
 }
 const TYPE_DIR: Record<string, number> = { // sub-cluster bearing per type (rad)
   stadium: -0.6, landmark: 0.2, government: -1.4, market: 0.9, factory: 2.4,
@@ -242,6 +244,7 @@ export const BUILDING_PINS: BuildingPin[] = (() => {
       scale: String(b.scale), purpose: String(b.purpose ?? ""),
       x, y, trayX, trayY, placement: city?.placement ?? "tray",
       bedsCapacity: bedsOf(b), capacityBasis: bedsBasisOf(b),
+      jobs: ((b.simEffects as { jobs?: number } | null)?.jobs) ?? 0,
     };
   });
 })();
@@ -290,10 +293,30 @@ export function presenceFactor(realmHour: number): number {
   const a = activityFactor(realmHour);
   return 0.99 - 0.09 * a; // ~0.99 asleep at home, ~0.90 at peak activity
 }
-/** Capacity-based displayed population: standing registered beds (modeled). */
-export function capacityPopulation(cityId: string): number {
+/**
+ * Inferred neighborhood housing (CJ fix, 2026-12-29): the registry lists
+ * mostly landmarks/stadiums/government, so registered homes alone zeroed
+ * 10 cities. But every standing building with jobs implies workers, and
+ * workers imply homes around it that nobody registered. Inferred beds =
+ * standing jobs x 1.6 residents per job (labor force ~62% of residents).
+ * Confidence-flagged inferred/modeled, never canon; replaced by the
+ * world-backup scan / mayor registration when those land.
+ */
+export const INFERRED_RESIDENTS_PER_JOB = 1.6;
+export function standingJobs(cityId: string): number {
+  return BUILDING_PINS.filter((p) => p.cityId === cityId && p.status === "standing")
+    .reduce((a, p) => a + p.jobs, 0);
+}
+export function inferredNeighborhoodBeds(cityId: string): number {
+  return Math.round(standingJobs(cityId) * INFERRED_RESIDENTS_PER_JOB);
+}
+export function registeredBeds(cityId: string): number {
   return BUILDING_PINS.filter((p) => p.cityId === cityId && p.status === "standing")
     .reduce((a, p) => a + p.bedsCapacity, 0);
+}
+/** Capacity-based displayed population: max(registered beds, inferred neighborhood beds). */
+export function capacityPopulation(cityId: string): number {
+  return Math.max(registeredBeds(cityId), inferredNeighborhoodBeds(cityId));
 }
 export interface Occupancy { present: number; active: number; visitors: number; formula: string }
 export function cityOccupancy(cityId: string, realmHour: number): Occupancy | null {
@@ -348,7 +371,10 @@ export interface HousingCapacity {
   cityId: string;
   registeredHomes: number;          // standing house+apartment buildings
   apartments: number; houses: number;
-  bedsCapacityStanding: number;     // modeled beds in standing registered homes
+  bedsCapacityStanding: number;     // total beds = max(registered, inferred neighborhood)
+  bedsRegisteredStanding: number;   // modeled beds in standing registered homes
+  bedsInferredNeighborhood: number; // inferred beds from standing-building jobs x1.6 (low confidence)
+  standingJobs: number;             // modeled jobs in standing buildings (basis for inferred beds)
   bedsCapacityPlanned: number;      // builder pipeline: planned homes' beds
   bedsCapacityRuined: number;
   populationMid: number | null;     // reference only; null = unset/fog
@@ -369,7 +395,9 @@ export function housingCapacity(cityId: string): HousingCapacity {
   const pins = BUILDING_PINS.filter((p) => p.cityId === cityId);
   const homes = pins.filter((p) => p.type === "house" || p.type === "apartment");
   const sum = (status: string) => homes.filter((p) => p.status === status).reduce((a, p) => a + p.bedsCapacity, 0);
-  const standing = sum("standing"), planned = sum("planned"), ruined = sum("ruined");
+  const registered = sum("standing"), planned = sum("planned"), ruined = sum("ruined");
+  const inferred = inferredNeighborhoodBeds(cityId);
+  const standing = Math.max(registered, inferred);
   const pop = CITY_STATS[cityId]?.populationMid ?? null;
   const standingHomes = homes.filter((p) => p.status === "standing").length;
   const factor = pop != null && standing > 0 ? pop / standing : null;
@@ -380,7 +408,9 @@ export function housingCapacity(cityId: string): HousingCapacity {
     cityId, registeredHomes: standingHomes,
     apartments: homes.filter((p) => p.type === "apartment" && p.status === "standing").length,
     houses: homes.filter((p) => p.type === "house" && p.status === "standing").length,
-    bedsCapacityStanding: standing, bedsCapacityPlanned: planned, bedsCapacityRuined: ruined,
+    bedsCapacityStanding: standing, bedsRegisteredStanding: registered,
+    bedsInferredNeighborhood: inferred, standingJobs: standingJobs(cityId),
+    bedsCapacityPlanned: planned, bedsCapacityRuined: ruined,
     populationMid: pop, displayedPopulation: standing, referencePopulationMid: pop, occupancyScalingFactor: factor,
     scaledPeoplePerHome: pop != null && standingHomes > 0 ? pop / standingHomes : null,
     headroomBeds: pop != null ? standing + planned - pop : null,
@@ -390,8 +420,8 @@ export function housingCapacity(cityId: string): HousingCapacity {
     note: pop == null
       ? `Population unset/fog: starts fresh from housing capacity — displayed population ${standing} (standing beds) + builder pipeline ${planned} beds. Capacity grows only when the mayor commissions it (builder) — no auto-housing; population capped at beds, flagged modeled.`
       : standing === 0
-        ? `Displayed population rescaled to housing capacity: 0 standing beds (reference popMid ${pop.toLocaleString()}). All reference residents are in unregistered housing; commissioned pipeline adds ${planned} modeled beds only if/when the mayor commissions it — no auto-housing, population capped at beds.`
-        : `Displayed population rescaled to housing capacity: ${standing.toLocaleString()} standing beds (reference popMid ${pop.toLocaleString()}, occupancy scaling ×${factor!.toFixed(1)}, ${Math.round(pop / Math.max(standingHomes,1)).toLocaleString()} reference people per registered home). Commissioned pipeline +${planned} beds (mayor-commissioned only, no auto-housing); population hard-capped at beds.`,
+        ? `Displayed population rescaled to housing capacity: 0 beds — no standing buildings/jobs registered (reference popMid ${pop.toLocaleString()}). Commissioned pipeline adds ${planned} modeled beds only if/when the mayor commissions it — no auto-housing, population capped at beds.`
+        : `Displayed population rescaled to housing capacity: ${standing.toLocaleString()} beds = max(${registered.toLocaleString()} registered-home beds, ${inferred.toLocaleString()} inferred neighborhood beds from ${standingJobs(cityId).toLocaleString()} standing-building jobs ×${INFERRED_RESIDENTS_PER_JOB}, low confidence) vs reference popMid ${pop.toLocaleString()} (occupancy scaling ×${factor!.toFixed(1)}). Commissioned pipeline +${planned} beds (mayor-commissioned only, no auto-housing); population hard-capped at beds.`,
   };
 }
 export const HOUSING_MISMATCH_QUESTIONS: UncertainQuestion[] = INFERRED_CITIES
@@ -422,3 +452,28 @@ export const CAPACITY_RESCALE: CapacityRescale[] = INFERRED_CITIES
     occupancyScalingFactor: h.occupancyScalingFactor,
     bedsPlannedPipeline: h.bedsCapacityPlanned, populationUnset: h.referencePopulationMid == null,
   }; });
+
+/* ---------------- border decision table (CJ: "show me what you've decided") ---------------- */
+export interface BorderDecision {
+  cityId: string; city: string; placement: InferredCity["placement"];
+  confidence: GeometryConfidence; disputed: boolean;
+  /** Short plain-language border decision + why (full basis on the city). */
+  decision: string;
+  buildingsStanding: number; buildingsTotal: number;
+  bedsRegistered: number; bedsInferred: number; bedsTotal: number;
+  askWho: string; question?: string;
+}
+export const BORDER_DECISIONS: BorderDecision[] = INFERRED_CITIES.map((c) => {
+  const h = housingCapacity(c.cityId);
+  const pins = BUILDING_PINS.filter((p) => p.cityId === c.cityId);
+  return {
+    cityId: c.cityId, city: c.name, placement: c.placement,
+    confidence: c.confidence, disputed: c.disputed,
+    decision: c.basis,
+    buildingsStanding: pins.filter((p) => p.status === "standing").length,
+    buildingsTotal: pins.length,
+    bedsRegistered: h.bedsRegisteredStanding, bedsInferred: h.bedsInferredNeighborhood,
+    bedsTotal: h.bedsCapacityStanding,
+    askWho: c.askWho, question: c.question,
+  };
+});
