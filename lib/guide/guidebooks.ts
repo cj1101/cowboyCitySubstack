@@ -132,7 +132,7 @@ export const STORY_GUIDE: { title: string; intro: string; chapters: StoryChapter
       title: "9 — The endless part",
       paragraphs: [
         "No win condition, no action cap. Commission custom works, invent festivals, create your own stats (private until GM-verified fair), ask the dashboard agent for any widget, export everything as CSV/JSON, drive it from the CLI. Decisions are not limited to any guide: the catalog is a menu of precedents, not a cage. If it can be attempted with reasonable effort, describe it — the GM prices it, adjudicates it, records it. New brainstormed actions that pass fairness verification join the confirmed registry for everyone.",
-        "Saturday mornings bring News of the Week; every day, GM-written headlines from the feed and logs tell you what the realm did while you slept. Your story joins 477 mirrored posts and four centuries of chronology. It starts the same way every era did: one plain sentence, confirmed exactly, with consequences.",
+        "Saturday mornings bring News of the Week; every day, GM-written headlines from the feed and logs tell you what the realm did while you slept. Your story joins 478 mirrored posts and four centuries of chronology. It starts the same way every era did: one plain sentence, confirmed exactly, with consequences.",
       ],
       tryIt: ["“Commission a shallow-draft survey boat; quote feasibility first.”", "“Create stat: Port Throughput Index from ship calls and tariff receipts.”"],
       detailedExamples: [

@@ -1,5 +1,5 @@
 // Regenerate lib/dashboard/widget-summary.json — tiny static slice for dashboard widgets.
-// Keeps home bundle free of the full 477-post feed / 119-building registry (free-tier latency).
+// Keeps home bundle free of the full 478-post feed / 119-building registry (free-tier latency).
 import { readFileSync, writeFileSync } from "node:fs";
 import { currentSY } from "./realm-time.mjs";
 const read=(p)=>JSON.parse(readFileSync(p,"utf8"));

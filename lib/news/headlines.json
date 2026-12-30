@@ -1,9 +1,9 @@
 {
  "generatedBy": "scripts/news-of-day.mjs (GM-written, deterministic voice over paraphrased feed/log summaries)",
  "schedule": "daily, after Instagram monitor ingest; idempotent per date",
- "date": "2026-12-28",
- "sy": 415.03,
- "title": "News of the Day — 2026-12-28 (SY415)",
+ "date": "2026-12-29",
+ "sy": 415.05,
+ "title": "News of the Day — 2026-12-29 (SY415)",
  "quiet": false,
  "note": "Headlines only — full record stays in the feed. Secret actions never headline.",
  "weekEdition": {
@@ -12,6 +12,16 @@
  },
  "headlines": [
   {
+   "headline": "POLITICS: Eastern Desert Pillager and Villager communities agree to open relations and build toward lasting peace aft…",
+   "account": "evan.city",
+   "author": "Evan City",
+   "date": "2026-12-29",
+   "sy": 415.05,
+   "category": "politics",
+   "url": "https://www.instagram.com/p/Dhi4vJ9GN1EgiBXwbayfiBkxITbU1Swe43ZYCo0/",
+   "sameDay": true
+  },
+  {
    "headline": "POLITICS: Mayor Stein returns to Evan City, calls Greater East to unity against western exploitation, promising annou…",
    "account": "evan.city",
    "author": "Evan City",
@@ -19,7 +29,7 @@
    "sy": 415.03,
    "category": "politics",
    "url": "https://www.instagram.com/p/DhhgynUFZc9LUei24ITn4bIVtqUqCh061LoBvs0/",
-   "sameDay": true
+   "sameDay": false
   },
   {
    "headline": "POLITICS: Vice Mayor returns in a personal photo carousel: a meal at Katz's, support for the J's, a Never Forget note…",
@@ -79,16 +89,6 @@
    "sy": 413.42,
    "category": "politics",
    "url": "https://www.instagram.com/p/DfYfrGWIPqYBBZmC1OfdMlwNnrFQuWTBUCcEtg0/",
-   "sameDay": false
-  },
-  {
-   "headline": "POLITICS: Election results: the Eddie's Party sweeps all nine Fifth Session Senate seats in a self-described green wave",
-   "account": "evan.city",
-   "author": "Evan City",
-   "date": "2026-11-04",
-   "sy": 413.38,
-   "category": "politics",
-   "url": "https://www.instagram.com/p/DfVaTljEkpEb3cywCe8tP-ujhI4E_P8aVIu-pU0/",
    "sameDay": false
   }
  ]
