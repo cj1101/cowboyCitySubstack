@@ -4,8 +4,8 @@
  * Client islands for /world (Phase D). The page itself is a static
  * server component; these three small islands are its only JS:
  * city comparison, the click-to-load BlueMap placeholder, and export
- * downloads (datasets lazy-imported on click, so the 478-post feed and
- * 318-event timeline never ride the /world first load).
+ * downloads (datasets lazy-imported on click, so the 479-post feed and
+ * 319-event timeline never ride the /world first load).
  */
 import { useMemo, useState } from "react";
 import { BLUEMAP_URL } from "@/lib/world/config";
@@ -109,8 +109,8 @@ function download(name: string, text: string, type: string) {
 }
 
 const DATASETS: { id: string; label: string; load: () => Promise<Row[]> }[] = [
-  { id: "feed", label: "Feed (478 IG posts)", load: async () => (await import("@/lib/instagram/feed-items.json")).default as Row[] },
-  { id: "timeline", label: "Timeline (318 events)", load: async () => (await import("@/lib/timeline/master-events.json")).default as Row[] },
+  { id: "feed", label: "Feed (479 IG posts)", load: async () => (await import("@/lib/instagram/feed-items.json")).default as Row[] },
+  { id: "timeline", label: "Timeline (319 events)", load: async () => (await import("@/lib/timeline/master-events.json")).default as Row[] },
   {
     id: "cities", label: "Cities (simple overlay)",
     load: async () => ((await import("@/lib/world/world-state.json")).default.cities as Row[]).map(

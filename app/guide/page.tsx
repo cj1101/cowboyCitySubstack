@@ -148,7 +148,7 @@ const HOW_TO: { title: string; body: string[] }[] = [
   {
     title: "3. The feed is the public record",
     body: [
-      "Consequences that affect others appear in the feed — declarations, treaties, results, scandals. Instagram posts from the realm's accounts appear here too (the full 478-post backfill is under the feed's Instagram filter, /feed?source=instagram), and approved app posts can go out to Instagram, deduped both ways.",
+      "Consequences that affect others appear in the feed — declarations, treaties, results, scandals. Instagram posts from the realm's accounts appear here too (the full 479-post backfill is under the feed's Instagram filter, /feed?source=instagram), and approved app posts can go out to Instagram, deduped both ways.",
       "Secret actions never appear in the feed. Only you and the GM see them — until they fail, leak, or are confessed.",
     ],
   },
@@ -432,7 +432,7 @@ export default function GuidePage() {
             One unified feed is the public record. Filter it by source:
           </p>
           <div className="flex flex-wrap gap-2 mt-2 text-sm">
-            {["All — everything, newest first", "Instagram — mirrored realm posts (incl. the 478-post backfill)", "App — actions & consequences from the prompt shell", "News — GM daily headlines & the weekly journal"].map((f) => (
+            {["All — everything, newest first", "Instagram — mirrored realm posts (incl. the 479-post backfill)", "App — actions & consequences from the prompt shell", "News — GM daily headlines & the weekly journal"].map((f) => (
               <span key={f} className="rounded-full border border-black/20 px-3 py-0.5">{f}</span>
             ))}
           </div>

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30",
+ "generatedAt": "2026-12-31",
  "syNow": 415,
  "realmGdpRubarsKnown": 10985000000,
  "cities": [
@@ -257,6 +257,14 @@
  "feedLatest": [
   {
    "account": "evan.city",
+   "date": "2026-12-30",
+   "sy": 415.08,
+   "summary": "Golem immigrants found Golem Sing Se, a new fortified city in the North East Desert meant as a safe haven for golem populations across the Realm; after talks with Ambassador Gonglu, Mayor Stein fully recognises Golem self-determination and pledges Evan City support for its sovereign efforts. GM clarification pending; simulation effect not yet submitted.",
+   "category": "politics",
+   "url": "https://www.instagram.com/p/DhlnMsgmAy-QutaYucICbq7sBXqQzFbyb6pxY00/"
+  },
+  {
+   "account": "evan.city",
    "date": "2026-12-29",
    "sy": 415.05,
    "summary": "Eastern Desert Pillager and Villager communities agree to open relations and build toward lasting peace after negotiations; Evan City will keep facilitating transport, communication and trade networks among Eastern Illager populations toward a strong, united East. GM clarification pending; simulation effect not yet submitted.",
@@ -310,17 +318,9 @@
    "summary": "Portrait of the High Council's Second Order, introducing Maxima Xiaodong, eldest daughter of Kelp Factory architect Cato Xiaodong, alongside Gregorovitch, Burke, Senior Councilor Petrov, and Delacroix.",
    "category": "announcement",
    "url": "https://www.instagram.com/p/Dfa3Uw-o_W8CY0uthVGGi_TBkZTskKYozoMATg0/"
-  },
-  {
-   "account": "evan.city",
-   "date": "2026-11-05",
-   "sy": 413.42,
-   "summary": "Inaugural photo of the Fifth Session senators and the Deputy of the Senate; caption gives no names.",
-   "category": "politics",
-   "url": "https://www.instagram.com/p/DfYfrGWIPqYBBZmC1OfdMlwNnrFQuWTBUCcEtg0/"
   }
  ],
- "feedCount": 478,
+ "feedCount": 479,
  "newsLatest": {
   "id": "news-2025-10-20",
   "title": "News of the Week — week ending 2025-10-20 (SY401)",
@@ -328,11 +328,18 @@
   "sy": 401
  },
  "headlines": {
-  "title": "News of the Day — 2026-12-29 (SY415)",
-  "date": "2026-12-29",
-  "sy": 415.05,
+  "title": "News of the Day — 2026-12-30 (SY415)",
+  "date": "2026-12-30",
+  "sy": 415.08,
   "quiet": false,
   "items": [
+   {
+    "headline": "POLITICS: Golem immigrants found Golem Sing Se, a new fortified city in the North East Desert meant as a safe haven f…",
+    "account": "evan.city",
+    "date": "2026-12-30",
+    "sy": 415.08,
+    "url": "https://www.instagram.com/p/DhlnMsgmAy-QutaYucICbq7sBXqQzFbyb6pxY00/"
+   },
    {
     "headline": "POLITICS: Eastern Desert Pillager and Villager communities agree to open relations and build toward lasting peace aft…",
     "account": "evan.city",
@@ -381,13 +388,6 @@
     "date": "2026-11-06",
     "sy": 413.44,
     "url": "https://www.instagram.com/p/Dfa3Uw-o_W8CY0uthVGGi_TBkZTskKYozoMATg0/"
-   },
-   {
-    "headline": "POLITICS: Inaugural photo of the Fifth Session senators and the Deputy of the Senate; caption gives no names",
-    "account": "evan.city",
-    "date": "2026-11-05",
-    "sy": 413.42,
-    "url": "https://www.instagram.com/p/DfYfrGWIPqYBBZmC1OfdMlwNnrFQuWTBUCcEtg0/"
    }
   ]
  },
@@ -431,7 +431,7 @@
   }
  },
  "timeline": {
-  "total": 318,
+  "total": 319,
   "byDecade": [
    {
     "decade": -20,
@@ -523,7 +523,7 @@
    },
    {
     "decade": 410,
-    "events": 15
+    "events": 16
    },
    {
     "decade": 420,

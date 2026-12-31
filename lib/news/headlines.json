@@ -1,9 +1,9 @@
 {
  "generatedBy": "scripts/news-of-day.mjs (GM-written, deterministic voice over paraphrased feed/log summaries)",
  "schedule": "daily, after Instagram monitor ingest; idempotent per date",
- "date": "2026-12-29",
- "sy": 415.05,
- "title": "News of the Day — 2026-12-29 (SY415)",
+ "date": "2026-12-30",
+ "sy": 415.08,
+ "title": "News of the Day — 2026-12-30 (SY415)",
  "quiet": false,
  "note": "Headlines only — full record stays in the feed. Secret actions never headline.",
  "weekEdition": {
@@ -12,6 +12,16 @@
  },
  "headlines": [
   {
+   "headline": "POLITICS: Golem immigrants found Golem Sing Se, a new fortified city in the North East Desert meant as a safe haven f…",
+   "account": "evan.city",
+   "author": "Evan City",
+   "date": "2026-12-30",
+   "sy": 415.08,
+   "category": "politics",
+   "url": "https://www.instagram.com/p/DhlnMsgmAy-QutaYucICbq7sBXqQzFbyb6pxY00/",
+   "sameDay": true
+  },
+  {
    "headline": "POLITICS: Eastern Desert Pillager and Villager communities agree to open relations and build toward lasting peace aft…",
    "account": "evan.city",
    "author": "Evan City",
@@ -19,7 +29,7 @@
    "sy": 415.05,
    "category": "politics",
    "url": "https://www.instagram.com/p/Dhi4vJ9GN1EgiBXwbayfiBkxITbU1Swe43ZYCo0/",
-   "sameDay": true
+   "sameDay": false
   },
   {
    "headline": "POLITICS: Mayor Stein returns to Evan City, calls Greater East to unity against western exploitation, promising annou…",
@@ -79,16 +89,6 @@
    "sy": 413.44,
    "category": "announcement",
    "url": "https://www.instagram.com/p/Dfa3Uw-o_W8CY0uthVGGi_TBkZTskKYozoMATg0/",
-   "sameDay": false
-  },
-  {
-   "headline": "POLITICS: Inaugural photo of the Fifth Session senators and the Deputy of the Senate; caption gives no names",
-   "account": "evan.city",
-   "author": "Evan City",
-   "date": "2026-11-05",
-   "sy": 413.42,
-   "category": "politics",
-   "url": "https://www.instagram.com/p/DfYfrGWIPqYBBZmC1OfdMlwNnrFQuWTBUCcEtg0/",
    "sameDay": false
   }
  ]

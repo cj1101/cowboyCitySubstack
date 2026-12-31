@@ -10,7 +10,7 @@
  * Sources (all public-only by construction — secret actions never
  * enter any of these datasets, and nothing private is added here):
  *   - app posts      Firestore `posts` page (member posts, PostCard)
- *   - instagram      embedded 478-post backfill + live `igFeedItems`
+ *   - instagram      embedded 479-post backfill + live `igFeedItems`
  *   - news           static lib/news/headlines.json (News of the Day)
  *                    + lib/news/editions.json (News of the Week)
  *

@@ -3,7 +3,7 @@
 /**
  * The one feed (Feed + Instagram + News combined): a single
  * chronological stream interleaving app posts (Firestore, PostCard),
- * Instagram items (478-post embedded backfill + live monitor items),
+ * Instagram items (479-post embedded backfill + live monitor items),
  * and News cards (static News of the Day headlines + News of the Week
  * editions, linking to /news). Source filter via ?source=
  * (all | instagram | app | news, default all); /instagram redirects to
